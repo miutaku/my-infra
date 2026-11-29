@@ -46,7 +46,7 @@
   {
     "id": "disk-warn",
     "title": "Persistent filesystem capacity warn",
-    "expression": "((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",mountpoint=\"/mnt/pve/hdd\"}) < bool 53687091200 and ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",mountpoint=\"/mnt/pve/hdd\"}) >= 32212254720)) or ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type=\"raspberry-pi\",mountpoint=\"/\"}) < bool 536870912 and ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type=\"raspberry-pi\",mountpoint=\"/\"}) >= 214748365)) or ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type!=\"raspberry-pi\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd|/mnt/datastore/hdd|/etc/pve|/boot.*\"}) < bool 5368709120 and ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type!=\"raspberry-pi\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd|/mnt/datastore/hdd|/etc/pve|/boot.*\"}) >= 2147483648)) or vector(0)",
+    "expression": "((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type=\"raspberry-pi\",mountpoint=\"/\"}) < bool 536870912 and ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type=\"raspberry-pi\",mountpoint=\"/\"}) >= 214748365)) or ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type!=\"raspberry-pi\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd|/mnt/datastore/hdd|/etc/pve|/boot.*\"}) < bool 5368709120 and ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type!=\"raspberry-pi\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd|/mnt/datastore/hdd|/etc/pve|/boot.*\"}) >= 2147483648)) or vector(0)",
     "duration": "15m",
     "severity": "warn",
     "service": "storage",
@@ -57,7 +57,7 @@
   {
     "id": "inode-warn",
     "title": "Persistent filesystem inode capacity warn",
-    "expression": "((100 * (1 - node_filesystem_files_free{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"} / node_filesystem_files{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"}) > bool 80) and (100 * (1 - node_filesystem_files_free{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"} / node_filesystem_files{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"}) <= 90)) or vector(0)",
+    "expression": "((100 * (1 - node_filesystem_files_free{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"} / node_filesystem_files{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"}) > bool 80) and (100 * (1 - node_filesystem_files_free{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"} / node_filesystem_files{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"}) <= 90)) or vector(0)",
     "duration": "15m",
     "severity": "warn",
     "service": "storage",
@@ -68,7 +68,7 @@
   {
     "id": "disk-critical",
     "title": "Persistent filesystem capacity critical",
-    "expression": "((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",mountpoint=\"/mnt/pve/hdd\"}) < bool 32212254720) or ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type=\"raspberry-pi\",mountpoint=\"/\"}) < bool 214748365) or ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type!=\"raspberry-pi\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd|/mnt/datastore/hdd|/etc/pve|/boot.*\"}) < bool 2147483648) or vector(0)",
+    "expression": "((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type=\"raspberry-pi\",mountpoint=\"/\"}) < bool 214748365) or ((node_filesystem_avail_bytes{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs|fuse.*\",machine_type!=\"raspberry-pi\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd|/mnt/datastore/hdd|/etc/pve|/boot.*\"}) < bool 2147483648) or vector(0)",
     "duration": "5m",
     "severity": "critical",
     "service": "storage",
@@ -79,7 +79,7 @@
   {
     "id": "inode-critical",
     "title": "Persistent filesystem inode capacity critical",
-    "expression": "((100 * (1 - node_filesystem_files_free{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"} / node_filesystem_files{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"}) > bool 90)) or vector(0)",
+    "expression": "((100 * (1 - node_filesystem_files_free{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"} / node_filesystem_files{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"}) > bool 90)) or vector(0)",
     "duration": "5m",
     "severity": "critical",
     "service": "storage",
@@ -90,7 +90,7 @@
   {
     "id": "filesystem-readonly",
     "title": "Persistent filesystem read-only",
-    "expression": "(node_filesystem_readonly{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*\"} == bool 1) or vector(0)",
+    "expression": "(node_filesystem_readonly{job=~\"node_vm|node_kubernetes\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|nsfs|ramfs|rootfs\",mountpoint!~\"/run.*|/var/lib/kubelet/pods/.*|/mnt/pve/hdd\"} == bool 1) or vector(0)",
     "duration": "0s",
     "severity": "critical",
     "service": "storage",
@@ -1703,39 +1703,6 @@
     "description": "前回のリストア検証成功から14日を超えています。週次の隔離リストアジョブを確認してください。"
   },
   {
-    "id": "backup-restore-stale-pbs-vm-13201",
-    "title": "pbs-vm-13201 restore test overdue",
-    "expression": "(time() - (max(max_over_time(home_backup_restore_timestamp_seconds{backup=\"pbs-vm-13201\"}[120d]))) > bool 8640000) or vector(0)",
-    "duration": "15m",
-    "severity": "warn",
-    "service": "backups",
-    "group": "backups",
-    "feature": "backup_integrity",
-    "description": "前回のリストア検証成功から100日を超えています。一時ノードなど隔離環境へ復元し、起動と必要なデータを確認してください。"
-  },
-  {
-    "id": "backup-restore-stale-pbs-vm-60000",
-    "title": "pbs-vm-60000 restore test overdue",
-    "expression": "(time() - (max(max_over_time(home_backup_restore_timestamp_seconds{backup=\"pbs-vm-60000\"}[120d]))) > bool 8640000) or vector(0)",
-    "duration": "15m",
-    "severity": "warn",
-    "service": "backups",
-    "group": "backups",
-    "feature": "backup_integrity",
-    "description": "前回のリストア検証成功から100日を超えています。一時ノードなど隔離環境へ復元し、起動と必要なデータを確認してください。"
-  },
-  {
-    "id": "backup-restore-stale-pbs-vm-40000",
-    "title": "pbs-vm-40000 restore test overdue",
-    "expression": "(time() - (max(max_over_time(home_backup_restore_timestamp_seconds{backup=\"pbs-vm-40000\"}[120d]))) > bool 8640000) or vector(0)",
-    "duration": "15m",
-    "severity": "warn",
-    "service": "backups",
-    "group": "backups",
-    "feature": "backup_integrity",
-    "description": "前回のリストア検証成功から100日を超えています。一時ノードなど隔離環境へ復元し、起動と必要なデータを確認してください。"
-  },
-  {
     "id": "node-certificate-request-denied",
     "title": "Node certificate request denied or failed",
     "expression": "(home_csr_denied{job=\"home-service-monitor\"} > bool 0) or vector(0)",
@@ -1913,25 +1880,25 @@
   },
   {
     "id": "pbs-hdd-capacity",
-    "title": "PBS HDD capacity reserve low",
-    "expression": "(home_pbs_local_available_bytes{job=\"home-service-monitor\"} < bool 53687091200 and home_pbs_local_available_bytes{job=\"home-service-monitor\"} >= 32212254720) or vector(0)",
+    "title": "PBS local datastore usage high",
+    "expression": "((home_pbs_local_used_bytes{job=\"home-service-monitor\"} > bool 332859965440) and (home_pbs_local_used_bytes{job=\"home-service-monitor\"} < 354334801920)) or vector(0)",
     "duration": "10m",
     "severity": "warn",
     "service": "backups",
     "group": "backups",
     "feature": "backup_integrity",
-    "description": "PBS HDDの空き容量が30GiB以上50GiB未満です。"
+    "description": "PBSのローカルdatastoreの使用量が310 GiB超330 GiB未満です。"
   },
   {
     "id": "pbs-hdd-capacity-critical",
-    "title": "PBS HDD capacity reserve critical",
-    "expression": "(home_pbs_local_available_bytes{job=\"home-service-monitor\"} < bool 32212254720) or vector(0)",
+    "title": "PBS local datastore usage critical",
+    "expression": "(home_pbs_local_used_bytes{job=\"home-service-monitor\"} >= bool 354334801920) or vector(0)",
     "duration": "10m",
     "severity": "critical",
     "service": "backups",
     "group": "backups",
     "feature": "backup_integrity",
-    "description": "PBS HDDの空き容量が30GiB未満です。"
+    "description": "PBSのローカルdatastoreの使用量が330 GiB以上です。新規バックアップを抑止する上限です。"
   },
   {
     "id": "backup-restore-missing-nas",
@@ -1948,39 +1915,6 @@
     "id": "backup-restore-missing-database",
     "title": "database restore test result missing",
     "expression": "absent(max_over_time(home_backup_restore_timestamp_seconds{backup=\"database\"}[45d]) > 0) or vector(0)",
-    "duration": "15m",
-    "severity": "warn",
-    "service": "backups",
-    "group": "backups",
-    "feature": "backup_integrity",
-    "description": "リストア検証の成功記録を確認できません。試験の実施状況と結果の収集を確認してください。"
-  },
-  {
-    "id": "backup-restore-missing-pbs-vm-13201",
-    "title": "pbs-vm-13201 restore test result missing",
-    "expression": "absent(max_over_time(home_backup_restore_timestamp_seconds{backup=\"pbs-vm-13201\"}[120d]) > 0) or vector(0)",
-    "duration": "15m",
-    "severity": "warn",
-    "service": "backups",
-    "group": "backups",
-    "feature": "backup_integrity",
-    "description": "リストア検証の成功記録を確認できません。試験の実施状況と結果の収集を確認してください。"
-  },
-  {
-    "id": "backup-restore-missing-pbs-vm-60000",
-    "title": "pbs-vm-60000 restore test result missing",
-    "expression": "absent(max_over_time(home_backup_restore_timestamp_seconds{backup=\"pbs-vm-60000\"}[120d]) > 0) or vector(0)",
-    "duration": "15m",
-    "severity": "warn",
-    "service": "backups",
-    "group": "backups",
-    "feature": "backup_integrity",
-    "description": "リストア検証の成功記録を確認できません。試験の実施状況と結果の収集を確認してください。"
-  },
-  {
-    "id": "backup-restore-missing-pbs-vm-40000",
-    "title": "pbs-vm-40000 restore test result missing",
-    "expression": "absent(max_over_time(home_backup_restore_timestamp_seconds{backup=\"pbs-vm-40000\"}[120d]) > 0) or vector(0)",
     "duration": "15m",
     "severity": "warn",
     "service": "backups",

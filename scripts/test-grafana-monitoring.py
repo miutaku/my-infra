@@ -60,10 +60,17 @@ def main():
             'network_ups_tools_ups_status{job="nut",instance="ups-a",ups="ups-a",flag="OB"}': f"{ob}+0x40",
         }, {"ups-on-battery": warn, "ups-shutdown-near": critical})
 
-    for free, warn, critical in [(50, 0, 0), (30, 1, 0), (29, 0, 1)]:
-        case(f"PBS HDD free {free} GiB", {
-            'home_pbs_local_available_bytes{job="home-service-monitor"}': f"{free * 1024 ** 3}+0x40",
+    for used, warn, critical in [(310, 0, 0), (311, 1, 0), (329, 1, 0), (330, 0, 1)]:
+        case(f"PBS datastore usage {used} GiB", {
+            'home_pbs_local_used_bytes{job="home-service-monitor"}': f"{used * 1024 ** 3}+0x40",
         }, {"pbs-hdd-capacity": warn, "pbs-hdd-capacity-critical": critical})
+
+    case("PVE HDD mount excluded from filesystem alerts", {
+        'node_filesystem_avail_bytes{job="node_vm",instance="pve-x570",fstype="ext4",mountpoint="/mnt/pve/hdd"}': "0+0x40",
+        'node_filesystem_files_free{job="node_vm",instance="pve-x570",fstype="ext4",mountpoint="/mnt/pve/hdd"}': "0+0x40",
+        'node_filesystem_files{job="node_vm",instance="pve-x570",fstype="ext4",mountpoint="/mnt/pve/hdd"}': "100+0x40",
+        'node_filesystem_readonly{job="node_vm",instance="pve-x570",fstype="ext4",mountpoint="/mnt/pve/hdd"}': "1+0x40",
+    }, {rule_id: 0 for rule_id in ("disk-warn", "disk-critical", "inode-warn", "inode-critical", "filesystem-readonly")})
 
     for available, warn, critical in [(20, 0, 0), (10, 1, 0), (5, 1, 0), (4, 0, 1)]:
         case(f"memory {available}%", {
@@ -233,9 +240,9 @@ def main():
             **{f'up{{job="etcd",instance="cp-{i}"}}': f"{int(i < healthy)}+0x40" for i in range(3)},
         }, {"etcd-quorum-lost": expected})
     case("absent etcd is never treated as healthy", {}, {"etcd-quorum-lost": 1})
-    case("recent NAS restore cannot hide an untested PBS VM", {
-        'home_backup_restore_timestamp_seconds{backup="nas"}': "2764799+0x32",
-    }, {"backup-restore-stale-nas": 0, "backup-restore-missing-pbs-vm-13201": 1}, at="32d", interval="1d")
+    case("reported PBS restore failure is still alerted", {
+        'home_backup_restore_success{backup="pbs-vm-13201"}': "0+0x40",
+    }, {"backup-restore-failed": 1})
     case("batch content verification remains visible after instant lookback expires", {
         'home_backup_verified_timestamp_seconds{backup="database"}': "1 stale",
     }, {"backup-verified-database": 0})

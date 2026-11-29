@@ -171,9 +171,6 @@ group_by= grafana_folder/alertname/environment/service。group_interval=5m、war
 | network-ap-unreachable | Wi-Fi AP or managed switch unreachable | critical → critical | connectivity / network | FS AP 192.168.0.253 and US-8-60W 192.168.0.252 must respond. Port-state alerts apply only to explicitly required ports in the inventory. |
 | backup-restore-stale-nas | nas restore validation overdue | warn → warning | backups / backup_integrity | No successful restore validation in 28 days. NAS and DB isolated tests run weekly. PBS VM recovery is performed separately and its actual result is reported explicitly; backup or verify success does not substitute. |
 | backup-restore-stale-database | database restore validation overdue | warn → warning | backups / backup_integrity | No successful restore validation in 28 days. NAS and DB isolated tests run weekly. PBS VM recovery is performed separately and its actual result is reported explicitly; backup or verify success does not substitute. |
-| backup-restore-stale-pbs-vm-13201 | pbs-vm-13201 restore validation overdue | warn → warning | backups / backup_integrity | No successful restore validation in 28 days. NAS and DB isolated tests run weekly. PBS VM recovery is performed separately and its actual result is reported explicitly; backup or verify success does not substitute. |
-| backup-restore-stale-pbs-vm-60000 | pbs-vm-60000 restore validation overdue | warn → warning | backups / backup_integrity | No successful restore validation in 28 days. NAS and DB isolated tests run weekly. PBS VM recovery is performed separately and its actual result is reported explicitly; backup or verify success does not substitute. |
-| backup-restore-stale-pbs-vm-40000 | pbs-vm-40000 restore validation overdue | warn → warning | backups / backup_integrity | No successful restore validation in 28 days. NAS and DB isolated tests run weekly. PBS VM recovery is performed separately and its actual result is reported explicitly; backup or verify success does not substitute. |
 | node-certificate-request-denied | Node certificate request denied or failed | critical → critical | operations / operations | Node証明書のCSRが拒否または失敗しています。証明書発行への影響を確認し、対象CSRのConditionと承認・署名側のイベントを調べてください。 |
 | node-certificate-request-stuck | Node certificate request pending over 10 minutes | warn → warning | operations / operations | Node証明書のCSRが10分を超えて承認待ちです。対象CSRの内容、承認処理と証明書更新への影響を確認してください。 |
 | kubelet-certificate-warn | Kubelet serving certificate expiry warn | warn → warning | operations / control_plane | TLS証明書が残り3日以上14日未満です。期限切れ時の接続失敗を防ぐため、対象instance/targetの証明書期限と更新状態を確認してください。 |
@@ -190,7 +187,8 @@ group_by= grafana_folder/alertname/environment/service。group_interval=5m、war
 | pbs-archive-stale | PBS IDrive copy overdue | critical → critical | backups / backup_integrity | IDriveコピーが36時間以上更新されていないか、直近の同期ジョブに失敗しています。一部VMのコピーが新しくても、同期ジョブ全体の結果を確認してください。 |
 | pbs-archive-verification-stale | PBS IDrive monthly verification overdue | warn → warning | backups / backup_integrity | IDrive側の検証が35日以内に成功していません。月次S3検証ジョブと転送量を確認してください。 |
 | pbs-archive-verification-failed | PBS IDrive verification failed | critical → critical | backups / backup_integrity | IDriveの直近の月次検証に失敗しました。S3検証タスクのログを確認してください。 |
-| pbs-hdd-capacity | PBS HDD capacity reserve low | warn → warning | backups / backup_integrity | HDD保存先の使用量が310GiBを超えています。330GiBまたは空き16GiBで新規バックアップを抑止します。同期済みの保護世代、prune、GCを確認してください。 |
+| pbs-hdd-capacity | PBS local datastore usage high | warn → warning | backups / backup_integrity | PBSローカルdatastoreの使用量が310 GiB超330 GiB未満です。 |
+| pbs-hdd-capacity-critical | PBS local datastore usage critical | critical → critical | backups / backup_integrity | PBSローカルdatastoreの使用量が330 GiB以上です。 |
 
 ## 必須系列（115件）
 

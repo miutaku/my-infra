@@ -54,7 +54,7 @@ UPSは[既存の80%停止](../../docs/ups-shutdown.md)に先行して通知す�
 | DB | 接続数80%超5分、lock待ち5分、60秒超queryが10分継続 | SELECT 1/統計取得失敗2分、接続数95%超5分 |
 | 録画 | 24時間内の予約競合、EPG更新24時間超、encode待ち10件超・録画終了から1日超 | 録画開始遅延/途中停止/完了後video欠落、tuner異常、EPG更新48時間超/未準備30分、encode待ち30件超・3日超 |
 | PBS | VM別の最終バックアップから6時間超、7日以内のverify済みsnapshotなし | 最終バックアップから10時間超、保持snapshotのverify失敗 |
-| S3/restic・復元 | NAS repository実object容量14 GB超、復元成功が28日以上なし | 17 GB超、DB read-back/NAS repository/録画保存先の確認が期限超過、復元Job失敗 |
+| S3/restic・復元 | NAS repository実object容量14 GB超、NAS/DBの定期リストアテストが期限超過 | 17 GB超、DB read-back/NAS repository/録画保存先の確認が期限超過、復元Job失敗 |
 | 制御系 | etcd片系取得不可、CSR滞留10分超 | leaderを認識するetcdが2台未満、leader数が1以外、API VIP所有数が1以外、CSR拒否/失敗、API/kubelet証明書残り3日未満 |
 | switch/AP | 必須port台帳未設定 | US-8-60W/FS APの死活、必須portリンク断2分 |
 | 運用系 | ESO更新が各refreshIntervalの2倍+15分を超過、Argo OutOfSync 15分、ARC待ち15分 | ESO Ready=false 5分、Argo unhealthy 5分 |
@@ -337,7 +337,8 @@ read-only検査で表示される「condition true」は継続時間未判定で
 - DBはSQLの実行・接続/lock状況まで。自動書き込みテストは実行しない。
 - DB backupの検証指標は全dumpのS3読み戻しchecksum一致後、NASは`restic check`後、録画実体は保存先の名前/size一致後に送信する。それぞれ検証の強さが異なる。S3容量は`restic stats`の論理量ではなくrepository prefix配下の実object byte合計。
 - 毎週の復元Jobは本番DBへ接続せず、S3のdumpを一時領域のMariaDB 11.8/PostgreSQL 18へ実復元する。PostgreSQLのowner/grantの復元は対象外。NASは最大1 MiBのファイルをresticから一時領域へ復元・検証するサンプル試験で、全ファイル/全アプリの復旧保証ではない。
-- PBS VMの実復元・起動確認は別途隔離環境で実施し、実施結果だけを`scripts/report-backup-restore.py`で登録する。自動でVMを作成/起動しない。VMごとに28日間成功報告がない場合warnとし、PBS backup/verify成功で代用しない。
+- PBSのリストアテストは、VM 13201（UniFi OS）と60000（Windows）の代表2台を四半期ごとに隔離環境で実施する。VM 40000（dev-app-server）は復旧手順に影響する構成変更後に実施する。起動と対象サービスを確認し、作業管理に結果と次の予定を残す。実際の結果を `scripts/report-backup-restore.py` で登録すると、報告された失敗をGrafanaで通知する。PBS Verifyは別途継続する。
+- PBSローカルdatastoreの実使用量をダッシュボードでGB表示し、310 GiB超でwarn、330 GiB以上でcriticalを通知する。PVEホストの `/mnt/pve/hdd` は汎用ファイルシステムアラートから除外する。
 - HCP Terraform APIのRun待ち監視は対象外。TFC agentのDeployment停止・欠測と関連Secretの更新はクラスタ側で監視する。agent稼働中のRun滞留は検知しない。
 - Talosのetcd metrics patchは既存3ノードへ別途順次反映が必要。collector/Argo同期・API認証・Grafana queryが揃うまでは通知を有効にしない。
 

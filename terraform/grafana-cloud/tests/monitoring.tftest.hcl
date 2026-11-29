@@ -114,7 +114,8 @@ run "functional_monitoring" {
       contains(keys(output.rule_uids["home"]), "access-service-failed") &&
       contains(keys(output.rule_uids["home"]), "missing-functional-access-tnlastation-staging") &&
       contains(keys(output.rule_uids["home"]), "missing-deploy-tfc-agent") &&
-      contains(keys(output.rule_uids["home"]), "backup-restore-stale-pbs-vm-13201") &&
+      contains(keys(output.rule_uids["home"]), "backup-restore-failed") &&
+      !contains(keys(output.rule_uids["home"]), "backup-restore-missing-pbs-vm-13201") &&
       output.rule_settings["home"]["network-required-port-down"].receiver == "test-critical" &&
       output.rule_settings["home"]["nas-pool-capacity-warn"].receiver == "test-warn"
     )

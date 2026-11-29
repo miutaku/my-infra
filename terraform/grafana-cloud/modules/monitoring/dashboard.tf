@@ -12,6 +12,8 @@ locals {
     { title = "Deployment replicas available", expression = "kube_deployment_status_replicas_available", unit = "short" },
     ] : [], contains(var.features, "backups") ? [
     { title = "Time since backup success", expression = "time() - kube_cronjob_status_last_successful_time", unit = "s" },
+    ] : [], contains(var.features, "backup_integrity") ? [
+    { title = "PBS local datastore usage (GB)", expression = "home_pbs_local_used_bytes{job=\"home-service-monitor\"} / 1e9", unit = "suffix: GB" },
   ] : [])
 }
 
