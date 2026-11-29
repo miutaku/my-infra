@@ -114,6 +114,5 @@ kubectl get ns <ns> -o jsonpath='{.metadata.annotations}'
 ## Troubleshooting: tfc-agent "Cannot register more than 1 agents"
 
 Terraform Cloud の Agent 登録上限に達している場合、同じ token を使う agent が
-複数起動している。`pve-home` 用 agent は OKE 側の
-`k8s/oci/apps/pve-tfc-agent` で稼働させ、PVE 側の `k8s/pve/tfc-agent`
-Deployment は `replicas: 0` のままにする。
+複数起動している。`pve-home` 用 agent は自宅 Talos クラスタの
+`k8s/pve/tfc-agent` で稼働させ、同じ登録トークンを使う Deployment は1つにする。

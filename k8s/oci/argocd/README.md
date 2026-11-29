@@ -93,15 +93,12 @@ kubectl apply -f k8s/oci/argocd/root-app.yaml
 | 4 | oci-cloudflared | Cloudflare Tunnel |
 | 1 | oci-arc-controller / oci-arc-runners-config | Actions Runner Controller + credentials |
 | 2 | oci-arc-runner-home-k8s | `my-infra` home-k8s管理用ephemeral runner scale set |
-| 4 | oci-pve-tfc-agent | Terraform Cloud agent (pve-home workspace) |
 | 4 | oci-reventer-tfc-agent | Terraform Cloud agent (reventer workspace) |
 
 ## BSM シークレット一覧
 
 | BSM シークレット名 | 説明 |
 |---|---|
-| `TFC_HOME_AGENT_TOKEN` | Terraform Cloud → Settings → Agents → Token (pve-home) |
-| `TFC_HOME_AGENT_NAME` | エージェント表示名 (例: `pve-home-agent-01`) |
 | `CLOUDFLARE_OKE_TUNNEL_TOKEN` | `terraform output -raw oke_tunnel_token` で取得 |
 | `CLOUDFLARE_DNS_API_TOKEN` | Cloudflare API token (DNS:Edit, miutaku.work のみ) |
 | `GITHUB_MY_INFRA_RUNNER_PAT` | Fine-grained PAT (`my-infra`限定、Administration: Read and write) |
