@@ -8,6 +8,8 @@
 ランナーは対応するLinux workerで非root・権限昇格なしで動作し、ワーク領域とツールキャッシュをPod内のemptyDirに置く。
 Node 26の実行に必要なUbuntuのlibatomicは、同じUbuntuリリースの配布パッケージをSHA-256で照合し、
 使い捨てランナー内へ非rootで展開する。
+amd64では既定のUbuntu配布元に接続できない場合の取得先としてUbuntuのAzureミラーを使う。
+取得先にかかわらず固定のSHA-256と照合してから展開する。
 GitHubの登録資格情報はcontrollerからだけ参照できるよう管理する。
 ジョブにはKubernetes API token、ホストパス、Docker socket、共有PVC、デプロイ資格情報を渡さない。
 自宅クラスタにはFlannelを使用するため、namespaceの分離をネットワーク隔離の保証として扱わない。

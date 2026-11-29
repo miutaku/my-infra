@@ -58,8 +58,16 @@ template:
         runtime=$(mktemp -d)
         package="$runtime/libatomic.deb"
         filename="libatomic1_14-20240412-0ubuntu1_$(dpkg --print-architecture).deb"
-        curl --proto '=https' --fail --silent --show-error --retry 2 --max-time 30 \
-          "$repository/pool/main/g/gcc-14/$filename" -o "$package"
+        if [ "$repository" = https://archive.ubuntu.com/ubuntu ]; then
+          if ! curl --proto '=https' --fail --silent --show-error --connect-timeout 6 --max-time 18 \
+            "$repository/pool/main/g/gcc-14/$filename" -o "$package"; then
+            curl --proto '=https' --fail --silent --show-error --retry 2 --max-time 30 \
+              "https://azure.archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/$filename" -o "$package"
+          fi
+        else
+          curl --proto '=https' --fail --silent --show-error --retry 2 --max-time 30 \
+            "$repository/pool/main/g/gcc-14/$filename" -o "$package"
+        fi
         printf '%s  %s\n' "$checksum" "$package" | sha256sum --check --status
         dpkg-deb --extract "$package" "$runtime"
         export LD_LIBRARY_PATH="$runtime/usr/lib/$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
