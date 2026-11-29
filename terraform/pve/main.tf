@@ -28,7 +28,7 @@ module "dev_application_server" {
   memory            = 10 * 1024
   proxmox_nodes     = ["pve-b550m"]
   clone_template    = local.ubuntu_template
-  disk_size         = 128
+  disk_size         = 192
   vlan_tag          = 20
   cloudinit_storage = "local-zfs"
 }
