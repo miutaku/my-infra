@@ -94,27 +94,6 @@
     "file": "k8s/oci/apps/cloudflared/tunnel-secret.yaml"
   },
   {
-    "id": "k8s/oci/apps/pve-tfc-agent/deployment.yaml:Deployment:tfc-agent:tfc-agent",
-    "type": "Deployment",
-    "name": "tfc-agent",
-    "namespace": "tfc-agent",
-    "file": "k8s/oci/apps/pve-tfc-agent/deployment.yaml"
-  },
-  {
-    "id": "k8s/oci/apps/pve-tfc-agent/namespace.yaml:Namespace::tfc-agent",
-    "type": "Namespace",
-    "name": "tfc-agent",
-    "namespace": "",
-    "file": "k8s/oci/apps/pve-tfc-agent/namespace.yaml"
-  },
-  {
-    "id": "k8s/oci/apps/pve-tfc-agent/tfc-agent-secret.yaml:ExternalSecret:tfc-agent:tfc-agent-credentials",
-    "type": "ExternalSecret",
-    "name": "tfc-agent-credentials",
-    "namespace": "tfc-agent",
-    "file": "k8s/oci/apps/pve-tfc-agent/tfc-agent-secret.yaml"
-  },
-  {
     "id": "k8s/oci/arc-runners/github-token-secret.yaml:ExternalSecret:arc-runners:github-token-secret",
     "type": "ExternalSecret",
     "name": "github-token-secret",
@@ -155,13 +134,6 @@
     "name": "oci-cloudflared",
     "namespace": "argocd",
     "file": "k8s/oci/argocd-apps/cloudflared.yaml"
-  },
-  {
-    "id": "k8s/oci/argocd-apps/pve-tfc-agent.yaml:Application:argocd:oci-pve-tfc-agent",
-    "type": "Application",
-    "name": "oci-pve-tfc-agent",
-    "namespace": "argocd",
-    "file": "k8s/oci/argocd-apps/pve-tfc-agent.yaml"
   },
   {
     "id": "k8s/oci/argocd/argocd-cmd-params-patch.yaml:ConfigMap:argocd:argocd-cmd-params-cm",
