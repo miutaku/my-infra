@@ -78,12 +78,22 @@ def main():
             'node_memory_MemTotal_bytes{job="node_vm",instance="test"}': "100+0x40",
         }, {"memory-warn": warn, "memory-critical": critical})
 
-    for used, warn, critical in [(75, 0, 0), (76, 1, 0), (90, 1, 0), (91, 0, 1)]:
-        case(f"NAS free {100 - used} GiB", {
-            'hrStorageUsed{job="snmp_truenas",instance="nas-02",hrStorageDescr="/mnt/data",hrStorageIndex="1"}': f"{used}+0x40",
-            'hrStorageSize{job="snmp_truenas",instance="nas-02",hrStorageDescr="/mnt/data",hrStorageIndex="1"}': "100+0x40",
-            'hrStorageAllocationUnits{job="snmp_truenas",instance="nas-02",hrStorageDescr="/mnt/data",hrStorageIndex="1"}': f"{1024 ** 3}+0x40",
-        }, {"nas-capacity-warn": warn, "nas-capacity-critical": critical})
+    for host in ("pve-x570", "pve-b550m"):
+        for available, warn, critical in [(10, 0, 0), (9, 1, 0), (5, 1, 0), (4, 0, 1)]:
+            case(f"{host} memory {available}%", {
+                f'node_memory_MemAvailable_bytes{{job="node_vm",instance="{host}"}}': f"{available}+0x40",
+                f'node_memory_MemTotal_bytes{{job="node_vm",instance="{host}"}}': "100+0x40",
+            }, {"memory-warn": warn, "memory-critical": critical})
+
+    for host in ("nas-01", "nas-02"):
+        for used, warn, critical in [(75, 0, 0), (76, 1, 0), (90, 1, 0), (91, 0, 1)]:
+            labels = f'job="snmp_truenas",instance="{host}",hrStorageDescr="/mnt/data",hrStorageIndex="1"'
+            case(f"{host} free {100 - used} GiB", {
+                f'hrStorageUsed{{{labels}}}': f"{used}+0x40",
+                f'hrStorageSize{{{labels}}}': "100+0x40",
+                f'hrStorageAllocationUnits{{{labels}}}': f"{1024 ** 3}+0x40",
+            }, {"nas-capacity-warn": warn if host == "nas-02" else 0,
+                "nas-capacity-critical": critical if host == "nas-02" else 0})
 
     case("desired zero is normal", {
         'kube_deployment_spec_replicas{namespace="monitoring",deployment="optional"}': "0+0x40",

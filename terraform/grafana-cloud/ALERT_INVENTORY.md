@@ -21,7 +21,7 @@ group_by= grafana_folder/alertname/environment/service。group_interval=5m、war
 | rule_id | アラート名 / summary | severity → Discord | service / feature | description |
 | --- | --- | --- | --- | --- |
 | cpu-busy | Host CPU busy | warn → warning | hosts / base | CPU >85% for 15m. Identify sustained consumers; CPU alone does not page. |
-| memory-warn | Host memory warn | warn → warning | hosts / base | 利用可能メモリが5%以上15%未満の状態です。メモリ余力が低下しています。対象ホストのプロセス別使用量と増加傾向を確認してください。 |
+| memory-warn | Host memory warn | warn → warning | hosts / base | 利用可能メモリが5%以上で、PVE 2台は10%未満、その他のホストは15%未満です。メモリ余力が低下しています。対象ホストのプロセス別使用量と増加傾向を確認してください。 |
 | memory-critical | Host memory critical | critical → critical | hosts / base | 利用可能メモリが5%未満です。メモリ不足による処理失敗のリスクがあります。対象ホストの使用量、OOM記録、影響サービスを確認してください。 |
 | oom | Host OOM kill | critical → critical | hosts / base | OOM kills occurred; inspect memory consumers and affected services. |
 | disk-warn | Persistent filesystem capacity warn | warn → warning | storage / base | 永続ファイルシステムの容量使用率が80%超90%以下です。書き込み余力を確認し、対象mountpointの使用量・増加元を調べてください。 |
@@ -78,8 +78,8 @@ group_by= grafana_folder/alertname/environment/service。group_interval=5m、war
 | backup-recorded-warn | Backup freshness tnlastation-recorded-backup: warn | warn → warning | backups / backups | Last successful tnlastation-recorded-backup is overdue. Check job logs and destination verification; job success does not prove an actual restore works. |
 | backup-recorded-critical | Backup freshness tnlastation-recorded-backup: critical | critical → critical | backups / backups | Last successful tnlastation-recorded-backup is overdue. Check job logs and destination verification; job success does not prove an actual restore works. |
 | backup-recorded-deleted | Required backup job missing: tnlastation-recorded-backup | critical → critical | backups / backups | 必須のbackup CronJobが5分間見つからないかsuspendされています。対象CronJob（tnlastation-recorded-backup）の存在・suspend設定とGitOps同期を確認してください。定期backupの実行に影響します。 |
-| nas-capacity-warn | NAS dataset capacity warn | warn → warning | storage / base | SNMP mounted dataset use. Pool physical allocation and health require the TrueNAS API; snapshot pressure may not be visible here. |
-| nas-capacity-critical | NAS dataset capacity critical | critical → critical | storage / base | SNMP mounted dataset use. Pool physical allocation and health require the TrueNAS API; snapshot pressure may not be visible here. |
+| nas-capacity-warn | NAS dataset capacity warn | warn → warning | storage / base | SNMPで取得した空き容量がしきい値を下回っています。nas-01は対象外です。 |
+| nas-capacity-critical | NAS dataset capacity critical | critical → critical | storage / base | SNMPで取得した空き容量がしきい値を下回っています。nas-01は対象外です。 |
 | router-cpu | IX2215 CPU busy | warn → warning | network / base | IX2215の1分CPU使用率が80%を超えています。ルータの処理余力を確認し、トラフィックとCPU推移を調べてください。 |
 | router-napt | IX2215 NAPT allocation failures | warn → warning | network / base | 過去5分にTCPまたはUDPのNAPT作成失敗が増加しています。新規接続への影響を確認し、NAPT使用量とルータログを調べてください。 |
 | systemd-failed | Host systemd service failed | warn → warning | management / base | Explicitly monitored host services failed. Boot-only and unrelated units are not paged. |

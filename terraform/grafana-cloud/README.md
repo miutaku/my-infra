@@ -17,11 +17,11 @@ PBSのbackup ageの2ルールだけを`advisory`とする。バックアップ�
 | 対象 | warn | critical |
 | --- | --- | --- |
 | UPS A/B | OBかつ残量85%超が30秒、負荷70%超が10分、交換要求5分 | OBかつ残量85%以下、LB/FSD/OFF/OVER。負荷90%超2分。NUT取得失敗2分 |
-| PVE/各VM・home-k8sノード | CPU85%超15分、メモリ空き15%未満10分 | メモリ空き5%未満5分、OOM kill |
+| PVE/各VM・home-k8sノード | CPU85%超15分、メモリ空き10%未満（pve-x570・pve-b550m）、15%未満（その他）が10分 | メモリ空き5%未満5分、OOM kill |
 | 永続filesystem | 容量/inode80%超15分 | 90%超5分、read-only化。Talosの意図したrootfs read-onlyは除外 |
 | PVE・NAS・IX2215 | exporter取得失敗3分 | ICMP失敗2分、常時稼働の主要PVE guest停止3分 |
 | PVE ZFS | — | poolがdegraded/faulted/offline等 |
-| NAS mounted dataset | 使用率75%超15分 | 85%超5分。SNMPのdataset使用量で、pool全体の物理使用量とは異なる |
+| NAS mounted dataset（nas-01を除く） | 空き10 GiB以上25 GiB未満が15分 | 空き10 GiB未満が5分 |
 | IX2215 | CPU80%超15分、NAPT割当失敗増加5分 | 死活ルールで検出 |
 | ホストNIC品質 | 稼働IFの受信/送信エラー率1%超かつ1件/秒超が5分 | — |
 | IX2215 IF品質 | 稼働中の主要IFの受信/送信エラー1件/秒超、ドロップ10件/秒超が5分 | — |

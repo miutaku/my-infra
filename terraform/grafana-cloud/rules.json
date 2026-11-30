@@ -13,13 +13,13 @@
   {
     "id": "memory-warn",
     "title": "Host memory warn",
-    "expression": "(100 * node_memory_MemAvailable_bytes{job=~\"node_vm|node_kubernetes\"} / node_memory_MemTotal_bytes{job=~\"node_vm|node_kubernetes\"} < bool 15 and (100 * node_memory_MemAvailable_bytes{job=~\"node_vm|node_kubernetes\"} / node_memory_MemTotal_bytes{job=~\"node_vm|node_kubernetes\"} >= 5)) or vector(0)",
+    "expression": "(100 * node_memory_MemAvailable_bytes{job=\"node_vm\",instance=~\"pve-x570|pve-b550m\"} / node_memory_MemTotal_bytes{job=\"node_vm\",instance=~\"pve-x570|pve-b550m\"} < bool 10 and (100 * node_memory_MemAvailable_bytes{job=\"node_vm\",instance=~\"pve-x570|pve-b550m\"} / node_memory_MemTotal_bytes{job=\"node_vm\",instance=~\"pve-x570|pve-b550m\"} >= 5)) or (100 * node_memory_MemAvailable_bytes{job=~\"node_vm|node_kubernetes\",instance!~\"pve-x570|pve-b550m\"} / node_memory_MemTotal_bytes{job=~\"node_vm|node_kubernetes\",instance!~\"pve-x570|pve-b550m\"} < bool 15 and (100 * node_memory_MemAvailable_bytes{job=~\"node_vm|node_kubernetes\",instance!~\"pve-x570|pve-b550m\"} / node_memory_MemTotal_bytes{job=~\"node_vm|node_kubernetes\",instance!~\"pve-x570|pve-b550m\"} >= 5)) or vector(0)",
     "duration": "10m",
     "severity": "warn",
     "service": "hosts",
     "group": "capacity",
     "feature": "",
-    "description": "利用可能メモリが5%以上15%未満の状態です。メモリ余力が低下しています。対象ホストのプロセス別使用量と増加傾向を確認してください。"
+    "description": "利用可能メモリが5%以上で、PVE 2台は10%未満、その他のホストは15%未満です。メモリ余力が低下しています。対象ホストのプロセス別使用量と増加傾向を確認してください。"
   },
   {
     "id": "memory-critical",
@@ -652,7 +652,7 @@
   {
     "id": "nas-capacity-warn",
     "title": "NAS dataset capacity warn",
-    "expression": "(((hrStorageSize{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"} - hrStorageUsed{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"}) * hrStorageAllocationUnits{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"}) < bool 26843545600 and (((hrStorageSize{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"} - hrStorageUsed{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"}) * hrStorageAllocationUnits{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"}) >= 10737418240)) or vector(0)",
+    "expression": "(((hrStorageSize{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"} - hrStorageUsed{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"}) * hrStorageAllocationUnits{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"}) < bool 26843545600 and (((hrStorageSize{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"} - hrStorageUsed{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"}) * hrStorageAllocationUnits{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"}) >= 10737418240)) or vector(0)",
     "duration": "15m",
     "severity": "warn",
     "service": "storage",
@@ -663,7 +663,7 @@
   {
     "id": "nas-capacity-critical",
     "title": "NAS dataset capacity critical",
-    "expression": "(((hrStorageSize{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"} - hrStorageUsed{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"}) * hrStorageAllocationUnits{job=\"snmp_truenas\",hrStorageDescr=~\"/mnt/[^/]+\"}) < bool 10737418240) or vector(0)",
+    "expression": "(((hrStorageSize{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"} - hrStorageUsed{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"}) * hrStorageAllocationUnits{job=\"snmp_truenas\",instance!=\"nas-01\",hrStorageDescr=~\"/mnt/[^/]+\"}) < bool 10737418240) or vector(0)",
     "duration": "5m",
     "severity": "critical",
     "service": "storage",
