@@ -394,6 +394,10 @@ sudo apt update
 | HDD保持整理 | 毎時45分。最新3世代と保護された同期済み世代を保持し、GCを実行 |
 | IDrive検証 | 毎月1日06:00 JST。保持中の全世代を一つのジョブで再検証 |
 
+PVEの定期バックアップとIDrive同期は `pbs_local.groups` の対象に限る。LB、smart-display、
+Talos VMはTerraform、Ansible、Talos設定から再作成する。Kubernetesのetcd状態や
+永続データはVMの定義と別に管理する。
+
 日次処理は `pbs-hdd-daily.service`、保持整理は `pbs-hdd-housekeeping.service` が行う。
 最初の同期を確認するまではHDD側のpruneとGCを行わない。同期後は各VM/CTについて
 最新の検証・同期済み世代を保護してから、以前この処理が保護した世代の保護を解除する。

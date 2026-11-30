@@ -35,30 +35,24 @@
 - name: Select the managed local-to-S3 sync job
   ansible.builtin.set_fact:
     pbs_tiered_sync: "{{ (pbs_tiered_sync_jobs.stdout | from_json | selectattr('id', 'eq', pbs_local.sync_job) | list | first) | default({}) }}"
+    pbs_tiered_group_filter: "regex:^({{ pbs_local.groups | join('|') }})$"
 
 - name: Ensure verified-only local-to-S3 sync without deletion propagation
   ansible.builtin.command:
-    argv:
-      - proxmox-backup-manager
-      - sync-job
-      - "{{ 'update' if pbs_tiered_sync else 'create' }}"
-      - "{{ pbs_local.sync_job }}"
-      - --store
-      - "{{ pbs.datastore_name }}"
-      - --remote-store
-      - "{{ pbs_local.datastore }}"
-      - --owner
-      - "{{ pbs.admin_user }}"
-      - --verified-only
-      - 'true'
-      - --remove-vanished
-      - 'false'
+    argv: >-
+      {{ [
+        'proxmox-backup-manager', 'sync-job', ('update' if pbs_tiered_sync else 'create'),
+        pbs_local.sync_job, '--store', pbs.datastore_name, '--remote-store', pbs_local.datastore,
+        '--owner', pbs.admin_user, '--verified-only', 'true', '--remove-vanished', 'false',
+        '--group-filter', pbs_tiered_group_filter
+      ] }}
   when: >-
     pbs_tiered_sync.get('store') != pbs.datastore_name
     or pbs_tiered_sync.get('remote-store') != pbs_local.datastore
     or pbs_tiered_sync.get('owner') != pbs.admin_user
     or not pbs_tiered_sync.get('verified-only', false)
     or pbs_tiered_sync.get('remove-vanished', false)
+    or pbs_tiered_sync.get('group-filter', []) != [pbs_tiered_group_filter]
   changed_when: true
 
 - name: Read prune jobs

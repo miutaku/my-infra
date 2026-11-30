@@ -16,6 +16,8 @@
 - name: Configure the PVE HDD backup target
   hosts: pbs_hdd_host
   gather_facts: false
+  vars_files:
+    - group_vars/pbs.yml
   vars:
     ansible_user: root
   tasks:
@@ -78,7 +80,7 @@
 
     - name: Point the existing periodic backup job at the HDD with capacity protection
       ansible.builtin.command:
-        argv: [pvesh, set, /cluster/backup/pbs-home-x570, --storage, pbs-local, --script, /usr/local/sbin/pbs-capacity-hook, --prune-backups, keep-all=1]
+        argv: [pvesh, set, /cluster/backup/pbs-home-x570, --storage, pbs-local, --script, /usr/local/sbin/pbs-capacity-hook, --prune-backups, keep-all=1, --vmid, "{{ pbs_local.groups | map('regex_replace', '^(vm|ct)/', '') | join(',') }}"]
       changed_when: false
 
     - name: Enable periodic backups after the initial verified archive copy
