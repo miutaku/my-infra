@@ -4,7 +4,6 @@ resources:
   - namespace.yaml
   - pvc.yaml
   - epgstation-secret.yaml
-  - ghcr-pull-secret.yaml
   - epgstation-configmap.yaml
   - epgstation-deployment.yaml
   - epgstation-service.yaml
