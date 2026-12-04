@@ -7,33 +7,33 @@ HomeSite: {
     label: "Proxmox VEクラスタ（2ノード構成）"
 
     ControlplanesCp1: {
-      label: "コントロールプレーン01 / VM13001 / VLAN20"
+      label: "コントロールプレーン01 / VM13001 / VLAN11"
     }
     WorkersWorker1: {
-      label: "home-k8s worker01 / VM13004 / VLAN20"
+      label: "home-k8s worker01 / VM13004 / VLAN11"
     }
     ControlplanesCp2: {
-      label: "コントロールプレーン02 / VM13002 / VLAN20"
+      label: "コントロールプレーン02 / VM13002 / VLAN11"
     }
     ControlplanesCp3: {
-      label: "コントロールプレーン03 / VM13003 / VLAN20"
+      label: "コントロールプレーン03 / VM13003 / VLAN11"
     }
     WorkersWorker2: {
-      label: "home-k8s worker02 / VM13005 / VLAN20"
+      label: "home-k8s worker02 / VM13005 / VLAN11"
     }
     WorkersWorker5: {
-      label: "home-k8s ビルド worker05 / VM13006 / VLAN20"
+      label: "home-k8s ビルド worker05 / VM13006 / VLAN11"
     }
     StorageNas1: {
-      label: "nas-01 / TrueNAS VM69001 / VLAN20"
+      label: "nas-01 / TrueNAS VM69001 / VLAN11"
       shape: stored_data
     }
     StorageNas2: {
-      label: "nas-02 / TrueNAS VM69002 / VLAN20"
+      label: "nas-02 / TrueNAS VM69002 / VLAN11"
       shape: stored_data
     }
     StoragePbs: {
-      label: "PBS VM14001 / VLAN20"
+      label: "PBS VM14001 / VLAN11"
       shape: stored_data
     }
   }
@@ -420,21 +420,21 @@ HomeSitePve: {
     label: "home-k8s コントロールプレーン"
 
     Cp1: {
-      label: "コントロールプレーン01 / VM13001 / VLAN20"
+      label: "コントロールプレーン01 / VM13001 / VLAN11"
 
       Talos: {
         label: "Talos Linux"
       }
     }
     Cp2: {
-      label: "コントロールプレーン02 / VM13002 / VLAN20"
+      label: "コントロールプレーン02 / VM13002 / VLAN11"
 
       Talos: {
         label: "Talos Linux"
       }
     }
     Cp3: {
-      label: "コントロールプレーン03 / VM13003 / VLAN20"
+      label: "コントロールプレーン03 / VM13003 / VLAN11"
 
       Talos: {
         label: "Talos Linux"
@@ -445,21 +445,21 @@ HomeSitePve: {
     label: "home-k8s ワーカー"
 
     Worker1: {
-      label: "home-k8s worker01 / VM13004 / VLAN20"
+      label: "home-k8s worker01 / VM13004 / VLAN11"
 
       Talos: {
         label: "Talos Linux"
       }
     }
     Worker2: {
-      label: "home-k8s worker02 / VM13005 / VLAN20"
+      label: "home-k8s worker02 / VM13005 / VLAN11"
 
       Talos: {
         label: "Talos Linux"
       }
     }
     Worker5: {
-      label: "home-k8s ビルド worker05 / VM13006 / VLAN20"
+      label: "home-k8s ビルド worker05 / VM13006 / VLAN11"
 
       Talos: {
         label: "Talos Linux"
@@ -470,25 +470,25 @@ HomeSitePve: {
     label: "ロードバランサー"
 
     Lb1: {
-      label: "HAProxy / Keepalived VM10001 / VLAN20"
+      label: "HAProxy / Keepalived VM10001 / VLAN11"
     }
     Lb2: {
-      label: "HAProxy / Keepalived VM10002 / VLAN20"
+      label: "HAProxy / Keepalived VM10002 / VLAN11"
     }
   }
   Storage: {
     label: "ストレージ・バックアップ"
 
     Nas1: {
-      label: "nas-01 / TrueNAS VM69001 / VLAN20"
+      label: "nas-01 / TrueNAS VM69001 / VLAN11"
       shape: stored_data
     }
     Nas2: {
-      label: "nas-02 / TrueNAS VM69002 / VLAN20"
+      label: "nas-02 / TrueNAS VM69002 / VLAN11"
       shape: stored_data
     }
     Pbs: {
-      label: "PBS VM14001 / VLAN20"
+      label: "PBS VM14001 / VLAN11"
       shape: stored_data
     }
   }
@@ -496,14 +496,14 @@ HomeSitePve: {
     label: "Loockit / Bluetooth制御"
 
     Loockit1: {
-      label: "Loockit 01 / CT12902 / VLAN20"
+      label: "Loockit 01 / CT12902 / VLAN11"
 
       App: {
         label: "Docker / Loockit REST・gRPC"
       }
     }
     Loockit2: {
-      label: "Loockit 02 / CT12903 / VLAN20"
+      label: "Loockit 02 / CT12903 / VLAN11"
 
       App: {
         label: "Docker / Loockit REST・gRPC"
@@ -514,14 +514,14 @@ HomeSitePve: {
     label: "Mirakurun / チューナー"
 
     Tuner_prod: {
-      label: "Mirakurun本番 / CT12901・PT3 / VLAN20"
+      label: "Mirakurun本番 / CT12901・PT3 / VLAN11"
 
       App: {
         label: "Docker / Mirakurun / PT3"
       }
     }
     Tuner_stg: {
-      label: "Mirakurun STG / CT12904・PX-S1UD / VLAN20"
+      label: "Mirakurun STG / CT12904・PX-S1UD / VLAN11"
 
       App: {
         label: "Docker / Mirakurun / PX-S1UD"
@@ -543,21 +543,21 @@ HomeSitePve: {
     label: "開発環境"
 
     Dev: {
-      label: "開発用Docker / VM40000 / VLAN20"
+      label: "開発用Docker / VM40000 / VLAN11"
     }
   }
   Desktop: {
     label: "デスクトップ"
 
     Windows: {
-      label: "Windows / VM60000 / VLAN30"
+      label: "Windows / VM60000 / VLAN20"
     }
   }
   Display: {
     label: "表示端末"
 
     Kiosk: {
-      label: "MagicMirror表示 / VM5000 / VLAN40"
+      label: "MagicMirror表示 / VM5000 / VLAN15"
     }
   }
 }
@@ -716,7 +716,7 @@ HomeSite: {
       }
     }
     Server: {
-      label: "VLAN20 / 192.168.20.0/24"
+      label: "VLAN11 / 192.168.11.0/24"
 
       Pve: {
         label: "Proxmox / サーバ基盤"
@@ -729,7 +729,7 @@ HomeSite: {
       }
     }
     Client: {
-      label: "VLAN30 / 192.168.30.0/24"
+      label: "VLAN20 / 192.168.20.0/24"
 
       Pve: {
         label: "Windows / 作業環境"
@@ -749,7 +749,7 @@ HomeSite: {
       }
     }
     Iot: {
-      label: "VLAN40 / 192.168.40.0/24"
+      label: "VLAN15 / 192.168.15.0/24"
 
       Pve: {
         label: "MagicMirror / 表示端末"
@@ -760,6 +760,9 @@ HomeSite: {
       Smart_home: {
         label: "スマートホーム"
       }
+    }
+    Work: {
+      label: "VLAN25 / 192.168.25.0/24"
     }
   }
   Ix2215: {
@@ -774,10 +777,11 @@ Providers: {
   }
 }
 
-HomeSite.Ix2215 -> HomeSite.Lan.Server: "BVI20"
+HomeSite.Ix2215 -> HomeSite.Lan.Work: "BVI25"
+HomeSite.Ix2215 -> HomeSite.Lan.Server: "BVI11"
 HomeSite.Ix2215 -> HomeSite.Lan.Native: "native IF"
-HomeSite.Ix2215 -> HomeSite.Lan.Client: "BVI30"
-HomeSite.Ix2215 -> HomeSite.Lan.Iot: "BVI4 / tag40"
+HomeSite.Ix2215 -> HomeSite.Lan.Client: "BVI20"
+HomeSite.Ix2215 -> HomeSite.Lan.Iot: "BVI15"
 HomeSite.Ix2215 -> HomeSite.Lan.Management: "BVI10"
 HomeSite.Ix2215 -> HomeSite.Lan.Guest: "BVI31"
 Providers.Warp -> HomeSite.Lan.Server: "WARP / private CIDR routes・policy"
@@ -832,7 +836,7 @@ PremisesHomePlatformApi: {
   label: "Kubernetes API / Lease"
 }
 PremisesLanServer: {
-  label: "VLAN20 / 192.168.20.0/24"
+  label: "VLAN11 / 192.168.11.0/24"
 }
 PremisesHomePlatformWorker: {
   label: "home-k8s worker"

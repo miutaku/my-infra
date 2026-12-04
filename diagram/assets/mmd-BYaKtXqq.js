@@ -4,15 +4,15 @@ title: "自宅インフラの全体"
 graph LR
   subgraph HomeSite["\`自宅\`"]
     subgraph HomeSite.Pve["\`Proxmox VEクラスタ（2ノード構成）\`"]
-      HomeSite.Pve.ControlplanesCp1@{ shape: rectangle, label: "コントロールプレーン01 / VM13001 / VLAN20" }
-      HomeSite.Pve.WorkersWorker1@{ shape: rectangle, label: "home-k8s worker01 / VM13004 / VLAN20" }
-      HomeSite.Pve.ControlplanesCp2@{ shape: rectangle, label: "コントロールプレーン02 / VM13002 / VLAN20" }
-      HomeSite.Pve.ControlplanesCp3@{ shape: rectangle, label: "コントロールプレーン03 / VM13003 / VLAN20" }
-      HomeSite.Pve.WorkersWorker2@{ shape: rectangle, label: "home-k8s worker02 / VM13005 / VLAN20" }
-      HomeSite.Pve.WorkersWorker5@{ shape: rectangle, label: "home-k8s ビルド worker05 / VM13006 / VLAN20" }
-      HomeSite.Pve.StorageNas1@{ shape: disk, label: "nas-01 / TrueNAS VM69001 / VLAN20" }
-      HomeSite.Pve.StorageNas2@{ shape: disk, label: "nas-02 / TrueNAS VM69002 / VLAN20" }
-      HomeSite.Pve.StoragePbs@{ shape: disk, label: "PBS VM14001 / VLAN20" }
+      HomeSite.Pve.ControlplanesCp1@{ shape: rectangle, label: "コントロールプレーン01 / VM13001 / VLAN11" }
+      HomeSite.Pve.WorkersWorker1@{ shape: rectangle, label: "home-k8s worker01 / VM13004 / VLAN11" }
+      HomeSite.Pve.ControlplanesCp2@{ shape: rectangle, label: "コントロールプレーン02 / VM13002 / VLAN11" }
+      HomeSite.Pve.ControlplanesCp3@{ shape: rectangle, label: "コントロールプレーン03 / VM13003 / VLAN11" }
+      HomeSite.Pve.WorkersWorker2@{ shape: rectangle, label: "home-k8s worker02 / VM13005 / VLAN11" }
+      HomeSite.Pve.WorkersWorker5@{ shape: rectangle, label: "home-k8s ビルド worker05 / VM13006 / VLAN11" }
+      HomeSite.Pve.StorageNas1@{ shape: disk, label: "nas-01 / TrueNAS VM69001 / VLAN11" }
+      HomeSite.Pve.StorageNas2@{ shape: disk, label: "nas-02 / TrueNAS VM69002 / VLAN11" }
+      HomeSite.Pve.StoragePbs@{ shape: disk, label: "PBS VM14001 / VLAN11" }
     end
     HomeSite.Network@{ shape: rectangle, label: "ネットワーク機器 / IX2215・SW・AP" }
     HomeSite.Workers@{ shape: rectangle, label: "Raspberry Pi / home-k8s worker03・04 / VLAN10" }
@@ -209,49 +209,49 @@ title: "全VM・LXC"
 graph TB
   subgraph HomeSitePve["\`Proxmox VEクラスタ（2ノード構成）\`"]
     subgraph HomeSitePve.Controlplanes["\`home-k8s コントロールプレーン\`"]
-      subgraph HomeSitePve.Controlplanes.Cp1["\`コントロールプレーン01 / VM13001 / VLAN20\`"]
+      subgraph HomeSitePve.Controlplanes.Cp1["\`コントロールプレーン01 / VM13001 / VLAN11\`"]
         HomeSitePve.Controlplanes.Cp1.Talos@{ shape: rectangle, label: "Talos Linux" }
       end
-      subgraph HomeSitePve.Controlplanes.Cp2["\`コントロールプレーン02 / VM13002 / VLAN20\`"]
+      subgraph HomeSitePve.Controlplanes.Cp2["\`コントロールプレーン02 / VM13002 / VLAN11\`"]
         HomeSitePve.Controlplanes.Cp2.Talos@{ shape: rectangle, label: "Talos Linux" }
       end
-      subgraph HomeSitePve.Controlplanes.Cp3["\`コントロールプレーン03 / VM13003 / VLAN20\`"]
+      subgraph HomeSitePve.Controlplanes.Cp3["\`コントロールプレーン03 / VM13003 / VLAN11\`"]
         HomeSitePve.Controlplanes.Cp3.Talos@{ shape: rectangle, label: "Talos Linux" }
       end
     end
     subgraph HomeSitePve.Workers["\`home-k8s ワーカー\`"]
-      subgraph HomeSitePve.Workers.Worker1["\`home-k8s worker01 / VM13004 / VLAN20\`"]
+      subgraph HomeSitePve.Workers.Worker1["\`home-k8s worker01 / VM13004 / VLAN11\`"]
         HomeSitePve.Workers.Worker1.Talos@{ shape: rectangle, label: "Talos Linux" }
       end
-      subgraph HomeSitePve.Workers.Worker2["\`home-k8s worker02 / VM13005 / VLAN20\`"]
+      subgraph HomeSitePve.Workers.Worker2["\`home-k8s worker02 / VM13005 / VLAN11\`"]
         HomeSitePve.Workers.Worker2.Talos@{ shape: rectangle, label: "Talos Linux" }
       end
-      subgraph HomeSitePve.Workers.Worker5["\`home-k8s ビルド worker05 / VM13006 / VLAN20\`"]
+      subgraph HomeSitePve.Workers.Worker5["\`home-k8s ビルド worker05 / VM13006 / VLAN11\`"]
         HomeSitePve.Workers.Worker5.Talos@{ shape: rectangle, label: "Talos Linux" }
       end
     end
     subgraph HomeSitePve.Loadbalancers["\`ロードバランサー\`"]
-      HomeSitePve.Loadbalancers.Lb1@{ shape: rectangle, label: "HAProxy / Keepalived VM10001 / VLAN20" }
-      HomeSitePve.Loadbalancers.Lb2@{ shape: rectangle, label: "HAProxy / Keepalived VM10002 / VLAN20" }
+      HomeSitePve.Loadbalancers.Lb1@{ shape: rectangle, label: "HAProxy / Keepalived VM10001 / VLAN11" }
+      HomeSitePve.Loadbalancers.Lb2@{ shape: rectangle, label: "HAProxy / Keepalived VM10002 / VLAN11" }
     end
     subgraph HomeSitePve.Storage["\`ストレージ・バックアップ\`"]
-      HomeSitePve.Storage.Nas1@{ shape: disk, label: "nas-01 / TrueNAS VM69001 / VLAN20" }
-      HomeSitePve.Storage.Nas2@{ shape: disk, label: "nas-02 / TrueNAS VM69002 / VLAN20" }
-      HomeSitePve.Storage.Pbs@{ shape: disk, label: "PBS VM14001 / VLAN20" }
+      HomeSitePve.Storage.Nas1@{ shape: disk, label: "nas-01 / TrueNAS VM69001 / VLAN11" }
+      HomeSitePve.Storage.Nas2@{ shape: disk, label: "nas-02 / TrueNAS VM69002 / VLAN11" }
+      HomeSitePve.Storage.Pbs@{ shape: disk, label: "PBS VM14001 / VLAN11" }
     end
     subgraph HomeSitePve.Smartlocks["\`Loockit / Bluetooth制御\`"]
-      subgraph HomeSitePve.Smartlocks.Loockit1["\`Loockit 01 / CT12902 / VLAN20\`"]
+      subgraph HomeSitePve.Smartlocks.Loockit1["\`Loockit 01 / CT12902 / VLAN11\`"]
         HomeSitePve.Smartlocks.Loockit1.App@{ shape: rectangle, label: "Docker / Loockit REST・gRPC" }
       end
-      subgraph HomeSitePve.Smartlocks.Loockit2["\`Loockit 02 / CT12903 / VLAN20\`"]
+      subgraph HomeSitePve.Smartlocks.Loockit2["\`Loockit 02 / CT12903 / VLAN11\`"]
         HomeSitePve.Smartlocks.Loockit2.App@{ shape: rectangle, label: "Docker / Loockit REST・gRPC" }
       end
     end
     subgraph HomeSitePve.Tuners["\`Mirakurun / チューナー\`"]
-      subgraph HomeSitePve.Tuners.Tuner_prod["\`Mirakurun本番 / CT12901・PT3 / VLAN20\`"]
+      subgraph HomeSitePve.Tuners.Tuner_prod["\`Mirakurun本番 / CT12901・PT3 / VLAN11\`"]
         HomeSitePve.Tuners.Tuner_prod.App@{ shape: rectangle, label: "Docker / Mirakurun / PT3" }
       end
-      subgraph HomeSitePve.Tuners.Tuner_stg["\`Mirakurun STG / CT12904・PX-S1UD / VLAN20\`"]
+      subgraph HomeSitePve.Tuners.Tuner_stg["\`Mirakurun STG / CT12904・PX-S1UD / VLAN11\`"]
         HomeSitePve.Tuners.Tuner_stg.App@{ shape: rectangle, label: "Docker / Mirakurun / PX-S1UD" }
       end
     end
@@ -261,13 +261,13 @@ graph TB
       end
     end
     subgraph HomeSitePve.Development["\`開発環境\`"]
-      HomeSitePve.Development.Dev@{ shape: rectangle, label: "開発用Docker / VM40000 / VLAN20" }
+      HomeSitePve.Development.Dev@{ shape: rectangle, label: "開発用Docker / VM40000 / VLAN11" }
     end
     subgraph HomeSitePve.Desktop["\`デスクトップ\`"]
-      HomeSitePve.Desktop.Windows@{ shape: rectangle, label: "Windows / VM60000 / VLAN30" }
+      HomeSitePve.Desktop.Windows@{ shape: rectangle, label: "Windows / VM60000 / VLAN20" }
     end
     subgraph HomeSitePve.Display["\`表示端末\`"]
-      HomeSitePve.Display.Kiosk@{ shape: rectangle, label: "MagicMirror表示 / VM5000 / VLAN40" }
+      HomeSitePve.Display.Kiosk@{ shape: rectangle, label: "MagicMirror表示 / VM5000 / VLAN15" }
     end
   end
 `;case`recording_prd`:return`---
@@ -348,12 +348,12 @@ graph TB
         HomeSite.Lan.Management.Kvm@{ shape: rectangle, label: "NanoKVM ×2" }
         HomeSite.Lan.Management.Management_clients@{ shape: rectangle, label: "管理端末 / NUCBox・NIC" }
       end
-      subgraph HomeSite.Lan.Server["\`VLAN20 / 192.168.20.0/24\`"]
+      subgraph HomeSite.Lan.Server["\`VLAN11 / 192.168.11.0/24\`"]
         HomeSite.Lan.Server.Pve@{ shape: rectangle, label: "Proxmox / サーバ基盤" }
         HomeSite.Lan.Server.Service_ips@{ shape: rectangle, label: "MetalLB / Service IP" }
         HomeSite.Lan.Server.Vips@{ shape: rectangle, label: "API・ロードバランサー VIP" }
       end
-      subgraph HomeSite.Lan.Client["\`VLAN30 / 192.168.30.0/24\`"]
+      subgraph HomeSite.Lan.Client["\`VLAN20 / 192.168.20.0/24\`"]
         HomeSite.Lan.Client.Pve@{ shape: rectangle, label: "Windows / 作業環境" }
         HomeSite.Lan.Client.Physical_clients@{ shape: rectangle, label: "PC・クライアント端末" }
         HomeSite.Lan.Client.Wol@{ shape: rectangle, label: "WoL relay / Raspberry Pi" }
@@ -361,21 +361,23 @@ graph TB
       subgraph HomeSite.Lan.Guest["\`VLAN31 / 192.168.31.0/24\`"]
         HomeSite.Lan.Guest.Clients@{ shape: rectangle, label: "来客端末 / DHCP" }
       end
-      subgraph HomeSite.Lan.Iot["\`VLAN40 / 192.168.40.0/24\`"]
+      subgraph HomeSite.Lan.Iot["\`VLAN15 / 192.168.15.0/24\`"]
         HomeSite.Lan.Iot.Pve@{ shape: rectangle, label: "MagicMirror / 表示端末" }
         HomeSite.Lan.Iot.Av@{ shape: rectangle, label: "TV・ゲーム機" }
         HomeSite.Lan.Iot.Smart_home@{ shape: rectangle, label: "スマートホーム" }
       end
+      HomeSite.Lan.Work@{ shape: rectangle, label: "VLAN25 / 192.168.25.0/24" }
     end
     HomeSite.Ix2215@{ shape: rectangle, label: "IX2215 / ルーター・VLAN間ACL" }
   end
   subgraph Providers["\`外部サービス\`"]
     Providers.Warp@{ shape: rectangle, label: "Cloudflare WARP" }
   end
-  HomeSite.Ix2215 -. "\`BVI20\`" .-> HomeSite.Lan.Server
+  HomeSite.Ix2215 -. "\`BVI25\`" .-> HomeSite.Lan.Work
+  HomeSite.Ix2215 -. "\`BVI11\`" .-> HomeSite.Lan.Server
   HomeSite.Ix2215 -. "\`native IF\`" .-> HomeSite.Lan.Native
-  HomeSite.Ix2215 -. "\`BVI30\`" .-> HomeSite.Lan.Client
-  HomeSite.Ix2215 -. "\`BVI4 / tag40\`" .-> HomeSite.Lan.Iot
+  HomeSite.Ix2215 -. "\`BVI20\`" .-> HomeSite.Lan.Client
+  HomeSite.Ix2215 -. "\`BVI15\`" .-> HomeSite.Lan.Iot
   HomeSite.Ix2215 -. "\`BVI10\`" .-> HomeSite.Lan.Management
   HomeSite.Ix2215 -. "\`BVI31\`" .-> HomeSite.Lan.Guest
   Providers.Warp -. "\`WARP / private CIDR routes・policy\`" .-> HomeSite.Lan.Server
@@ -399,7 +401,7 @@ graph LR
   ExternalEdge@{ shape: rectangle, label: "Cloudflare" }
   ExternalPublic_dns@{ shape: rectangle, label: "Public DNS / 1.1.1.1・8.8.8.8" }
   PremisesHomePlatformApi@{ shape: rectangle, label: "Kubernetes API / Lease" }
-  PremisesLanServer@{ shape: rectangle, label: "VLAN20 / 192.168.20.0/24" }
+  PremisesLanServer@{ shape: rectangle, label: "VLAN11 / 192.168.11.0/24" }
   PremisesHomePlatformWorker@{ shape: rectangle, label: "home-k8s worker" }
   PremisesHomePlatformCluster_dns@{ shape: rectangle, label: "CoreDNS / cluster.local" }
   PremisesHomePlatformDescheduler -. "\`Podのeviction / 配置再調整\`" .-> PremisesHomePlatformApi

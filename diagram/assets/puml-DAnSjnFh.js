@@ -93,15 +93,15 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
     skinparam RectangleFontColor<<HomeSitePve>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePve>> dashed
 
-    rectangle "==コントロールプレーン01 / VM13001 / VLAN20\\n\\npve-x570" <<HomeSitePveControlplanesCp1>> as HomeSitePveControlplanesCp1
-    rectangle "==home-k8s worker01 / VM13004 / VLAN20\\n\\npve-x570" <<HomeSitePveWorkersWorker1>> as HomeSitePveWorkersWorker1
-    rectangle "==コントロールプレーン02 / VM13002 / VLAN20\\n\\npve-b550m" <<HomeSitePveControlplanesCp2>> as HomeSitePveControlplanesCp2
-    rectangle "==コントロールプレーン03 / VM13003 / VLAN20\\n\\npve-b550m" <<HomeSitePveControlplanesCp3>> as HomeSitePveControlplanesCp3
-    rectangle "==home-k8s worker02 / VM13005 / VLAN20\\n\\npve-b550m" <<HomeSitePveWorkersWorker2>> as HomeSitePveWorkersWorker2
-    rectangle "==home-k8s ビルド worker05 / VM13006 / VLAN20\\n\\npve-b550m" <<HomeSitePveWorkersWorker5>> as HomeSitePveWorkersWorker5
-    database "==nas-01 / TrueNAS VM69001 / VLAN20\\n\\nrunner cache用NFS / pve-x570" <<HomeSitePveStorageNas1>> as HomeSitePveStorageNas1
-    database "==nas-02 / TrueNAS VM69002 / VLAN20\\n\\nアプリ・DB・録画データ用NFS / pve-b550m" <<HomeSitePveStorageNas2>> as HomeSitePveStorageNas2
-    database "==PBS VM14001 / VLAN20\\n\\npve-x570" <<HomeSitePveStoragePbs>> as HomeSitePveStoragePbs
+    rectangle "==コントロールプレーン01 / VM13001 / VLAN11\\n\\npve-x570" <<HomeSitePveControlplanesCp1>> as HomeSitePveControlplanesCp1
+    rectangle "==home-k8s worker01 / VM13004 / VLAN11\\n\\npve-x570" <<HomeSitePveWorkersWorker1>> as HomeSitePveWorkersWorker1
+    rectangle "==コントロールプレーン02 / VM13002 / VLAN11\\n\\npve-b550m" <<HomeSitePveControlplanesCp2>> as HomeSitePveControlplanesCp2
+    rectangle "==コントロールプレーン03 / VM13003 / VLAN11\\n\\npve-b550m" <<HomeSitePveControlplanesCp3>> as HomeSitePveControlplanesCp3
+    rectangle "==home-k8s worker02 / VM13005 / VLAN11\\n\\npve-b550m" <<HomeSitePveWorkersWorker2>> as HomeSitePveWorkersWorker2
+    rectangle "==home-k8s ビルド worker05 / VM13006 / VLAN11\\n\\npve-b550m" <<HomeSitePveWorkersWorker5>> as HomeSitePveWorkersWorker5
+    database "==nas-01 / TrueNAS VM69001 / VLAN11\\n\\nrunner cache用NFS / pve-x570" <<HomeSitePveStorageNas1>> as HomeSitePveStorageNas1
+    database "==nas-02 / TrueNAS VM69002 / VLAN11\\n\\nアプリ・DB・録画データ用NFS / pve-b550m" <<HomeSitePveStorageNas2>> as HomeSitePveStorageNas2
+    database "==PBS VM14001 / VLAN11\\n\\npve-x570" <<HomeSitePveStoragePbs>> as HomeSitePveStoragePbs
   }
   rectangle "==ネットワーク機器 / IX2215・SW・AP\\n\\nIX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<HomeSiteNetwork>> as HomeSiteNetwork
   rectangle "==Raspberry Pi / home-k8s worker03・04 / VLAN10\\n\\nTalos Linux（arm64）/ 2台" <<HomeSiteWorkers>> as HomeSiteWorkers
@@ -227,8 +227,8 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.20.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
-  rectangle "==MagicMirror表示 / VM5000\\n\\nVLAN40のDisplayLink kiosk。MagicMirrorのHTTP画面を表示。" <<PremisesPveKiosk>> as PremisesPveKiosk
+  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
+  rectangle "==MagicMirror表示 / VM5000\\n\\nVLAN15のDisplayLink kiosk。MagicMirrorのHTTP画面を表示。" <<PremisesPveKiosk>> as PremisesPveKiosk
 }
 rectangle "==Cloudflare\\n\\nCloudflare Accessで認証し、Tunnelで自宅サービスへ転送。mTLS APIとWARPも提供。" <<ExternalEdge>> as ExternalEdge
 rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
@@ -247,7 +247,7 @@ rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
   rectangle "==Coupon Manager\\n\\nWeb → API → PostgreSQL。画像とData Protection keyはnas-02。外部AI APIを利用。" <<PremisesHomeCoupon_manager>> as PremisesHomeCoupon_manager
   rectangle "==Wake-on-LAN\\n\\napp-gptwol。LANにMagic Packetを送信して対象PCを起動する。" <<PremisesHomeWol>> as PremisesHomeWol
   rectangle "==DB / アプリ共有基盤" <<PremisesHomeDatabases>> as PremisesHomeDatabases
-  rectangle "==MagicMirror / ダッシュボード\\n\\napp-magic-mirror / HTTP:8080。VLAN40のDisplayLink kiosk VM5000で表示。" <<PremisesHomeMagic_mirror>> as PremisesHomeMagic_mirror
+  rectangle "==MagicMirror / ダッシュボード\\n\\napp-magic-mirror / HTTP:8080。VLAN15のDisplayLink kiosk VM5000で表示。" <<PremisesHomeMagic_mirror>> as PremisesHomeMagic_mirror
   rectangle "==Annict scraper / 番組照合\\n\\nAnnict APIを照会して録画同期CronJobへ番組情報を提供。" <<PremisesHomeAnnict_scraper>> as PremisesHomeAnnict_scraper
 }
 rectangle "==Annict API" <<ExternalAnnict>> as ExternalAnnict
@@ -603,8 +603,8 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  rectangle "==Loockit 01 / CT12902\\n\\n192.168.20.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<PremisesPveLoockit_a>> as PremisesPveLoockit_a
-  rectangle "==Loockit 02 / CT12903\\n\\n192.168.20.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<PremisesPveLoockit_b>> as PremisesPveLoockit_b
+  rectangle "==Loockit 01 / CT12902\\n\\n192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<PremisesPveLoockit_a>> as PremisesPveLoockit_a
+  rectangle "==Loockit 02 / CT12903\\n\\n192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<PremisesPveLoockit_b>> as PremisesPveLoockit_b
   rectangle "==BlueZ / Bluetooth（2ノード）\\n\\n各ノードのUSB BluetoothをLoockit LXCからread-only D-Busで利用。" <<PremisesPveBluez>> as PremisesPveBluez
 }
 rectangle "==Loockit Lease / Durable Object\\n\\nKubernetes非依存。単一DOでBLE leaderを選出し、CAS・15秒の期限・ホスト別tokenで制御する。" <<ExternalEdgeLoockit_lease>> as ExternalEdgeLoockit_lease
@@ -708,8 +708,8 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  database "==nas-01 / TrueNAS VM69001\\n\\npve-x570。192.168.20.191。runner cache用NFS。USB disk passthrough上のZFS。" <<PremisesPveNas01>> as PremisesPveNas01
-  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.20.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
+  database "==nas-01 / TrueNAS VM69001\\n\\npve-x570。192.168.11.191。runner cache用NFS。USB disk passthrough上のZFS。" <<PremisesPveNas01>> as PremisesPveNas01
+  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
 }
 
 PremisesHomeShared .[#15803d,thickness=2].> PremisesPveNas01 : <color:#15803d>runner cache / NFS
@@ -782,7 +782,7 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.20.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
+  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
 }
 
 ExternalEdge .[#15803d,thickness=2].> PremisesHomeNextcloudWeb : <color:#15803d>nextcloud / 80 / Access
@@ -910,21 +910,21 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
     skinparam RectangleFontColor<<HomeSitePveControlplanes>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveControlplanes>> dashed
 
-    rectangle "コントロールプレーン01 / VM13001 / VLAN20" <<HomeSitePveControlplanesCp1>> as HomeSitePveControlplanesCp1 {
+    rectangle "コントロールプレーン01 / VM13001 / VLAN11" <<HomeSitePveControlplanesCp1>> as HomeSitePveControlplanesCp1 {
       skinparam RectangleBorderColor<<HomeSitePveControlplanesCp1>> #64748b
       skinparam RectangleFontColor<<HomeSitePveControlplanesCp1>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveControlplanesCp1>> dashed
 
       rectangle "==Talos Linux\\n\\nTalos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。" <<HomeSitePveControlplanesCp1Talos>> as HomeSitePveControlplanesCp1Talos
     }
-    rectangle "コントロールプレーン02 / VM13002 / VLAN20" <<HomeSitePveControlplanesCp2>> as HomeSitePveControlplanesCp2 {
+    rectangle "コントロールプレーン02 / VM13002 / VLAN11" <<HomeSitePveControlplanesCp2>> as HomeSitePveControlplanesCp2 {
       skinparam RectangleBorderColor<<HomeSitePveControlplanesCp2>> #64748b
       skinparam RectangleFontColor<<HomeSitePveControlplanesCp2>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveControlplanesCp2>> dashed
 
       rectangle "==Talos Linux\\n\\nTalos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。" <<HomeSitePveControlplanesCp2Talos>> as HomeSitePveControlplanesCp2Talos
     }
-    rectangle "コントロールプレーン03 / VM13003 / VLAN20" <<HomeSitePveControlplanesCp3>> as HomeSitePveControlplanesCp3 {
+    rectangle "コントロールプレーン03 / VM13003 / VLAN11" <<HomeSitePveControlplanesCp3>> as HomeSitePveControlplanesCp3 {
       skinparam RectangleBorderColor<<HomeSitePveControlplanesCp3>> #64748b
       skinparam RectangleFontColor<<HomeSitePveControlplanesCp3>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveControlplanesCp3>> dashed
@@ -937,21 +937,21 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
     skinparam RectangleFontColor<<HomeSitePveWorkers>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveWorkers>> dashed
 
-    rectangle "home-k8s worker01 / VM13004 / VLAN20" <<HomeSitePveWorkersWorker1>> as HomeSitePveWorkersWorker1 {
+    rectangle "home-k8s worker01 / VM13004 / VLAN11" <<HomeSitePveWorkersWorker1>> as HomeSitePveWorkersWorker1 {
       skinparam RectangleBorderColor<<HomeSitePveWorkersWorker1>> #64748b
       skinparam RectangleFontColor<<HomeSitePveWorkersWorker1>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveWorkersWorker1>> dashed
 
       rectangle "==Talos Linux\\n\\nTalos Linux上のkubelet・containerd。2 VMと2 RPi。" <<HomeSitePveWorkersWorker1Talos>> as HomeSitePveWorkersWorker1Talos
     }
-    rectangle "home-k8s worker02 / VM13005 / VLAN20" <<HomeSitePveWorkersWorker2>> as HomeSitePveWorkersWorker2 {
+    rectangle "home-k8s worker02 / VM13005 / VLAN11" <<HomeSitePveWorkersWorker2>> as HomeSitePveWorkersWorker2 {
       skinparam RectangleBorderColor<<HomeSitePveWorkersWorker2>> #64748b
       skinparam RectangleFontColor<<HomeSitePveWorkersWorker2>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveWorkersWorker2>> dashed
 
       rectangle "==Talos Linux\\n\\nTalos Linux上のkubelet・containerd。2 VMと2 RPi。" <<HomeSitePveWorkersWorker2Talos>> as HomeSitePveWorkersWorker2Talos
     }
-    rectangle "home-k8s ビルド worker05 / VM13006 / VLAN20" <<HomeSitePveWorkersWorker5>> as HomeSitePveWorkersWorker5 {
+    rectangle "home-k8s ビルド worker05 / VM13006 / VLAN11" <<HomeSitePveWorkersWorker5>> as HomeSitePveWorkersWorker5 {
       skinparam RectangleBorderColor<<HomeSitePveWorkersWorker5>> #64748b
       skinparam RectangleFontColor<<HomeSitePveWorkersWorker5>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveWorkersWorker5>> dashed
@@ -964,36 +964,36 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
     skinparam RectangleFontColor<<HomeSitePveLoadbalancers>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveLoadbalancers>> dashed
 
-    rectangle "==HAProxy / Keepalived VM10001 / VLAN20\\n\\npve-x570" <<HomeSitePveLoadbalancersLb1>> as HomeSitePveLoadbalancersLb1
-    rectangle "==HAProxy / Keepalived VM10002 / VLAN20\\n\\npve-b550m" <<HomeSitePveLoadbalancersLb2>> as HomeSitePveLoadbalancersLb2
+    rectangle "==HAProxy / Keepalived VM10001 / VLAN11\\n\\npve-x570" <<HomeSitePveLoadbalancersLb1>> as HomeSitePveLoadbalancersLb1
+    rectangle "==HAProxy / Keepalived VM10002 / VLAN11\\n\\npve-b550m" <<HomeSitePveLoadbalancersLb2>> as HomeSitePveLoadbalancersLb2
   }
   rectangle "ストレージ・バックアップ" <<HomeSitePveStorage>> as HomeSitePveStorage {
     skinparam RectangleBorderColor<<HomeSitePveStorage>> #3b82f6
     skinparam RectangleFontColor<<HomeSitePveStorage>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveStorage>> dashed
 
-    database "==nas-01 / TrueNAS VM69001 / VLAN20\\n\\nrunner cache用NFS / pve-x570" <<HomeSitePveStorageNas1>> as HomeSitePveStorageNas1
-    database "==nas-02 / TrueNAS VM69002 / VLAN20\\n\\nアプリ・DB・録画データ用NFS / pve-b550m" <<HomeSitePveStorageNas2>> as HomeSitePveStorageNas2
-    database "==PBS VM14001 / VLAN20\\n\\npve-x570" <<HomeSitePveStoragePbs>> as HomeSitePveStoragePbs
+    database "==nas-01 / TrueNAS VM69001 / VLAN11\\n\\nrunner cache用NFS / pve-x570" <<HomeSitePveStorageNas1>> as HomeSitePveStorageNas1
+    database "==nas-02 / TrueNAS VM69002 / VLAN11\\n\\nアプリ・DB・録画データ用NFS / pve-b550m" <<HomeSitePveStorageNas2>> as HomeSitePveStorageNas2
+    database "==PBS VM14001 / VLAN11\\n\\npve-x570" <<HomeSitePveStoragePbs>> as HomeSitePveStoragePbs
   }
   rectangle "Loockit / Bluetooth制御" <<HomeSitePveSmartlocks>> as HomeSitePveSmartlocks {
     skinparam RectangleBorderColor<<HomeSitePveSmartlocks>> #3b82f6
     skinparam RectangleFontColor<<HomeSitePveSmartlocks>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveSmartlocks>> dashed
 
-    rectangle "Loockit 01 / CT12902 / VLAN20" <<HomeSitePveSmartlocksLoockit1>> as HomeSitePveSmartlocksLoockit1 {
+    rectangle "Loockit 01 / CT12902 / VLAN11" <<HomeSitePveSmartlocksLoockit1>> as HomeSitePveSmartlocksLoockit1 {
       skinparam RectangleBorderColor<<HomeSitePveSmartlocksLoockit1>> #64748b
       skinparam RectangleFontColor<<HomeSitePveSmartlocksLoockit1>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveSmartlocksLoockit1>> dashed
 
-      rectangle "==Docker / Loockit REST・gRPC\\n\\n192.168.20.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<HomeSitePveSmartlocksLoockit1App>> as HomeSitePveSmartlocksLoockit1App
+      rectangle "==Docker / Loockit REST・gRPC\\n\\n192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<HomeSitePveSmartlocksLoockit1App>> as HomeSitePveSmartlocksLoockit1App
     }
-    rectangle "Loockit 02 / CT12903 / VLAN20" <<HomeSitePveSmartlocksLoockit2>> as HomeSitePveSmartlocksLoockit2 {
+    rectangle "Loockit 02 / CT12903 / VLAN11" <<HomeSitePveSmartlocksLoockit2>> as HomeSitePveSmartlocksLoockit2 {
       skinparam RectangleBorderColor<<HomeSitePveSmartlocksLoockit2>> #64748b
       skinparam RectangleFontColor<<HomeSitePveSmartlocksLoockit2>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveSmartlocksLoockit2>> dashed
 
-      rectangle "==Docker / Loockit REST・gRPC\\n\\n192.168.20.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<HomeSitePveSmartlocksLoockit2App>> as HomeSitePveSmartlocksLoockit2App
+      rectangle "==Docker / Loockit REST・gRPC\\n\\n192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<HomeSitePveSmartlocksLoockit2App>> as HomeSitePveSmartlocksLoockit2App
     }
   }
   rectangle "Mirakurun / チューナー" <<HomeSitePveTuners>> as HomeSitePveTuners {
@@ -1001,19 +1001,19 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
     skinparam RectangleFontColor<<HomeSitePveTuners>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveTuners>> dashed
 
-    rectangle "Mirakurun本番 / CT12901・PT3 / VLAN20" <<HomeSitePveTunersTuner_prod>> as HomeSitePveTunersTuner_prod {
+    rectangle "Mirakurun本番 / CT12901・PT3 / VLAN11" <<HomeSitePveTunersTuner_prod>> as HomeSitePveTunersTuner_prod {
       skinparam RectangleBorderColor<<HomeSitePveTunersTuner_prod>> #64748b
       skinparam RectangleFontColor<<HomeSitePveTunersTuner_prod>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveTunersTuner_prod>> dashed
 
-      rectangle "==Docker / Mirakurun / PT3\\n\\n192.168.20.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。" <<HomeSitePveTunersTuner_prodApp>> as HomeSitePveTunersTuner_prodApp
+      rectangle "==Docker / Mirakurun / PT3\\n\\n192.168.11.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。" <<HomeSitePveTunersTuner_prodApp>> as HomeSitePveTunersTuner_prodApp
     }
-    rectangle "Mirakurun STG / CT12904・PX-S1UD / VLAN20" <<HomeSitePveTunersTuner_stg>> as HomeSitePveTunersTuner_stg {
+    rectangle "Mirakurun STG / CT12904・PX-S1UD / VLAN11" <<HomeSitePveTunersTuner_stg>> as HomeSitePveTunersTuner_stg {
       skinparam RectangleBorderColor<<HomeSitePveTunersTuner_stg>> #64748b
       skinparam RectangleFontColor<<HomeSitePveTunersTuner_stg>> #64748b
       skinparam RectangleBorderStyle<<HomeSitePveTunersTuner_stg>> dashed
 
-      rectangle "==Docker / Mirakurun / PX-S1UD\\n\\n192.168.20.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<HomeSitePveTunersTuner_stgApp>> as HomeSitePveTunersTuner_stgApp
+      rectangle "==Docker / Mirakurun / PX-S1UD\\n\\n192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<HomeSitePveTunersTuner_stgApp>> as HomeSitePveTunersTuner_stgApp
     }
   }
   rectangle "ネットワーク管理" <<HomeSitePveNetwork_management>> as HomeSitePveNetwork_management {
@@ -1034,21 +1034,21 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
     skinparam RectangleFontColor<<HomeSitePveDevelopment>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveDevelopment>> dashed
 
-    rectangle "==開発用Docker / VM40000 / VLAN20\\n\\npve-b550m" <<HomeSitePveDevelopmentDev>> as HomeSitePveDevelopmentDev
+    rectangle "==開発用Docker / VM40000 / VLAN11\\n\\npve-b550m" <<HomeSitePveDevelopmentDev>> as HomeSitePveDevelopmentDev
   }
   rectangle "デスクトップ" <<HomeSitePveDesktop>> as HomeSitePveDesktop {
     skinparam RectangleBorderColor<<HomeSitePveDesktop>> #3b82f6
     skinparam RectangleFontColor<<HomeSitePveDesktop>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveDesktop>> dashed
 
-    rectangle "==Windows / VM60000 / VLAN30\\n\\npve-x570" <<HomeSitePveDesktopWindows>> as HomeSitePveDesktopWindows
+    rectangle "==Windows / VM60000 / VLAN20\\n\\npve-x570" <<HomeSitePveDesktopWindows>> as HomeSitePveDesktopWindows
   }
   rectangle "表示端末" <<HomeSitePveDisplay>> as HomeSitePveDisplay {
     skinparam RectangleBorderColor<<HomeSitePveDisplay>> #3b82f6
     skinparam RectangleFontColor<<HomeSitePveDisplay>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveDisplay>> dashed
 
-    rectangle "==MagicMirror表示 / VM5000 / VLAN40\\n\\npve-b550m" <<HomeSitePveDisplayKiosk>> as HomeSitePveDisplayKiosk
+    rectangle "==MagicMirror表示 / VM5000 / VLAN15\\n\\npve-b550m" <<HomeSitePveDisplayKiosk>> as HomeSitePveDisplayKiosk
   }
 }
 @enduml
@@ -1142,8 +1142,8 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.20.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
-  rectangle "==Mirakurun PRD / LXC12901\\n\\n192.168.20.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。" <<PremisesPveTuner_prod>> as PremisesPveTuner_prod
+  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
+  rectangle "==Mirakurun PRD / LXC12901\\n\\n192.168.11.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。" <<PremisesPveTuner_prod>> as PremisesPveTuner_prod
 }
 
 PremisesHomeRecordingTnlastationGateway .[#15803d,thickness=2].> PremisesHomeRecordingTnlastationFrontend : <color:#15803d>Web
@@ -1247,8 +1247,8 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.20.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
-  rectangle "==Mirakurun STG / LXC12904\\n\\n192.168.20.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<PremisesPveTuner_stg>> as PremisesPveTuner_stg
+  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
+  rectangle "==Mirakurun STG / LXC12904\\n\\n192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<PremisesPveTuner_stg>> as PremisesPveTuner_stg
 }
 
 PremisesHomeRecordingTnlastation_stagingGateway .[#15803d,thickness=2].> PremisesHomeRecordingTnlastation_stagingFrontend : <color:#15803d>Web
@@ -1367,15 +1367,20 @@ skinparam rectangle<<HomeSiteLanIotSmart_home>>{
   FontColor #fafafa
   BorderColor #525252
 }
+skinparam rectangle<<ProvidersWarp>>{
+  BackgroundColor #64748b
+  FontColor #f8fafc
+  BorderColor #475569
+}
 skinparam rectangle<<HomeSiteIx2215>>{
   BackgroundColor #64748b
   FontColor #f8fafc
   BorderColor #475569
 }
-skinparam rectangle<<ProvidersWarp>>{
-  BackgroundColor #64748b
-  FontColor #f8fafc
-  BorderColor #475569
+skinparam rectangle<<HomeSiteLanWork>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
 }
 rectangle "自宅" <<HomeSite>> as HomeSite {
   skinparam RectangleBorderColor<<HomeSite>> #737373
@@ -1407,23 +1412,23 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
       rectangle "==NanoKVM ×2\\n\\n192.168.10.240 / 192.168.10.241" <<HomeSiteLanManagementKvm>> as HomeSiteLanManagementKvm
       rectangle "==管理端末 / NUCBox・NIC\\n\\n192.168.10.117 / 192.168.10.118 / 192.168.10.140" <<HomeSiteLanManagementManagement_clients>> as HomeSiteLanManagementManagement_clients
     }
-    rectangle "VLAN20 / 192.168.20.0/24" <<HomeSiteLanServer>> as HomeSiteLanServer {
+    rectangle "VLAN11 / 192.168.11.0/24" <<HomeSiteLanServer>> as HomeSiteLanServer {
       skinparam RectangleBorderColor<<HomeSiteLanServer>> #3b82f6
       skinparam RectangleFontColor<<HomeSiteLanServer>> #3b82f6
       skinparam RectangleBorderStyle<<HomeSiteLanServer>> dashed
 
       rectangle "==Proxmox / サーバ基盤\\n\\nhome-k8s・LB・NAS・PBS\\nLoockit・Mirakurun・開発" <<HomeSiteLanServerPve>> as HomeSiteLanServerPve
-      rectangle "==MetalLB / Service IP\\n\\n192.168.20.200-192.168.20.226" <<HomeSiteLanServerService_ips>> as HomeSiteLanServerService_ips
-      rectangle "==API・ロードバランサー VIP\\n\\nKubernetes API: 192.168.20.228\\nHAProxy: 192.168.20.227" <<HomeSiteLanServerVips>> as HomeSiteLanServerVips
+      rectangle "==MetalLB / Service IP\\n\\n192.168.11.200-192.168.11.226" <<HomeSiteLanServerService_ips>> as HomeSiteLanServerService_ips
+      rectangle "==API・ロードバランサー VIP\\n\\nKubernetes API: 192.168.11.228\\nHAProxy: 192.168.11.227" <<HomeSiteLanServerVips>> as HomeSiteLanServerVips
     }
-    rectangle "VLAN30 / 192.168.30.0/24" <<HomeSiteLanClient>> as HomeSiteLanClient {
+    rectangle "VLAN20 / 192.168.20.0/24" <<HomeSiteLanClient>> as HomeSiteLanClient {
       skinparam RectangleBorderColor<<HomeSiteLanClient>> #3b82f6
       skinparam RectangleFontColor<<HomeSiteLanClient>> #3b82f6
       skinparam RectangleBorderStyle<<HomeSiteLanClient>> dashed
 
       rectangle "==Windows / 作業環境\\n\\nデスクトップ" <<HomeSiteLanClientPve>> as HomeSiteLanClientPve
-      rectangle "==PC・クライアント端末\\n\\n192.168.30.210 / 192.168.30.222 / 192.168.30.223 / 192.168.30.224" <<HomeSiteLanClientPhysical_clients>> as HomeSiteLanClientPhysical_clients
-      rectangle "==WoL relay / Raspberry Pi\\n\\n192.168.30.250" <<HomeSiteLanClientWol>> as HomeSiteLanClientWol
+      rectangle "==PC・クライアント端末\\n\\n192.168.20.210 / 192.168.20.222 / 192.168.20.223 / 192.168.20.224" <<HomeSiteLanClientPhysical_clients>> as HomeSiteLanClientPhysical_clients
+      rectangle "==WoL relay / Raspberry Pi\\n\\n192.168.20.250" <<HomeSiteLanClientWol>> as HomeSiteLanClientWol
     }
     rectangle "VLAN31 / 192.168.31.0/24" <<HomeSiteLanGuest>> as HomeSiteLanGuest {
       skinparam RectangleBorderColor<<HomeSiteLanGuest>> #3b82f6
@@ -1432,17 +1437,18 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
 
       rectangle "==来客端末 / DHCP\\n\\n他VLANへの横断を拒否" <<HomeSiteLanGuestClients>> as HomeSiteLanGuestClients
     }
-    rectangle "VLAN40 / 192.168.40.0/24" <<HomeSiteLanIot>> as HomeSiteLanIot {
+    rectangle "VLAN15 / 192.168.15.0/24" <<HomeSiteLanIot>> as HomeSiteLanIot {
       skinparam RectangleBorderColor<<HomeSiteLanIot>> #3b82f6
       skinparam RectangleFontColor<<HomeSiteLanIot>> #3b82f6
       skinparam RectangleBorderStyle<<HomeSiteLanIot>> dashed
 
       rectangle "==MagicMirror / 表示端末\\n\\n表示端末" <<HomeSiteLanIotPve>> as HomeSiteLanIotPve
-      rectangle "==TV・ゲーム機\\n\\n192.168.40.111 / 192.168.40.120 / 192.168.40.121 / 192.168.40.141" <<HomeSiteLanIotAv>> as HomeSiteLanIotAv
+      rectangle "==TV・ゲーム機\\n\\n192.168.15.111 / 192.168.15.120 / 192.168.15.121 / 192.168.15.141" <<HomeSiteLanIotAv>> as HomeSiteLanIotAv
       rectangle "==スマートホーム\\n\\n照明・リモコン・カメラ\\nSESAME・プラグ・センサー" <<HomeSiteLanIotSmart_home>> as HomeSiteLanIotSmart_home
     }
+    rectangle "==VLAN25 / 192.168.25.0/24\\n\\nIX の WORK インターフェースは初期状態で停止。" <<HomeSiteLanWork>> as HomeSiteLanWork
   }
-  rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/20/30/31/40。guestの他VLAN横断は拒否。IoTのIF名はGigaEthernet2.4/BVI4だがタグは40。" <<HomeSiteIx2215>> as HomeSiteIx2215
+  rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUESTの他VLAN横断は拒否。WORKは停止状態。" <<HomeSiteIx2215>> as HomeSiteIx2215
 }
 rectangle "外部サービス" <<Providers>> as Providers {
   skinparam RectangleBorderColor<<Providers>> #737373
@@ -1452,10 +1458,11 @@ rectangle "外部サービス" <<Providers>> as Providers {
   rectangle "==Cloudflare WARP\\n\\nCloudflare One Clientからprivate CIDRへ。公開hostnameのTunnel/Accessとは別。" <<ProvidersWarp>> as ProvidersWarp
 }
 
-HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanServer : <color:#8D8D8D>BVI20
+HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanWork : <color:#8D8D8D>BVI25
+HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanServer : <color:#8D8D8D>BVI11
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanNative : <color:#8D8D8D>native IF
-HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanClient : <color:#8D8D8D>BVI30
-HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanIot : <color:#8D8D8D>BVI4 / tag40
+HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanClient : <color:#8D8D8D>BVI20
+HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanIot : <color:#8D8D8D>BVI15
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanManagement : <color:#8D8D8D>BVI10
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanGuest : <color:#8D8D8D>BVI31
 ProvidersWarp .[#8D8D8D,thickness=2].> HomeSiteLanServer : <color:#8D8D8D>WARP / private CIDR routes・policy
@@ -1586,7 +1593,7 @@ rectangle "==External Secrets Operator\\n\\nClusterSecretStoreを通してBWSか
 rectangle "==Cloudflare\\n\\nCloudflare Accessで認証し、Tunnelで自宅サービスへ転送。mTLS APIとWARPも提供。" <<ExternalEdge>> as ExternalEdge
 rectangle "==Public DNS / 1.1.1.1・8.8.8.8" <<ExternalPublic_dns>> as ExternalPublic_dns
 rectangle "==Kubernetes API / Lease" <<PremisesHomePlatformApi>> as PremisesHomePlatformApi
-rectangle "==VLAN20 / 192.168.20.0/24" <<PremisesLanServer>> as PremisesLanServer
+rectangle "==VLAN11 / 192.168.11.0/24" <<PremisesLanServer>> as PremisesLanServer
 rectangle "==home-k8s worker\\n\\nTalos Linux上のkubelet・containerd。2 VMと2 RPi。" <<PremisesHomePlatformWorker>> as PremisesHomePlatformWorker
 rectangle "==CoreDNS / cluster.local\\n\\nクラスタDNS。app-corednsのmiutaku.internalとは別。" <<PremisesHomePlatformCluster_dns>> as PremisesHomePlatformCluster_dns
 
@@ -1673,9 +1680,9 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleFontColor<<PremisesHardwareNetwork>> #64748b
     skinparam RectangleBorderStyle<<PremisesHardwareNetwork>> dashed
 
-    rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/20/30/31/40。guestの他VLAN横断は拒否。IoTのIF名はGigaEthernet2.4/BVI4だがタグは40。" <<PremisesHardwareNetworkRouter>> as PremisesHardwareNetworkRouter
+    rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUESTの他VLAN横断は拒否。WORKは停止状態。" <<PremisesHardwareNetworkRouter>> as PremisesHardwareNetworkRouter
     rectangle "==宅内Ethernet / VLAN trunk\\n\\nnative VLAN1と802.1QタグVLANを運ぶ宅内LAN。" <<PremisesHardwareNetworkEthernet>> as PremisesHardwareNetworkEthernet
-    rectangle "==US-8-60W / 管理スイッチ\\n\\nPort4はnative VLAN30、Port5/6/7はnative VLAN10でtaggedを遮断。uplinkはnative1とtagged VLANを運ぶ。管理IPは192.168.0.252。" <<PremisesHardwareNetworkSwitch>> as PremisesHardwareNetworkSwitch
+    rectangle "==US-8-60W / 管理スイッチ\\n\\nPort4はnative VLAN20、Port5/6/7はnative VLAN10でtaggedを遮断。uplinkはnative1とtagged VLANを運ぶ。管理IPは192.168.0.252。" <<PremisesHardwareNetworkSwitch>> as PremisesHardwareNetworkSwitch
     rectangle "==FS Wi-Fi AP\\n\\n管理はnative VLAN1 / 192.168.0.253。" <<PremisesHardwareNetworkAp>> as PremisesHardwareNetworkAp
   }
 }
@@ -1768,7 +1775,7 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
     rectangle "==VMバックアップ対象 / 2ノード" <<PremisesPveBackup_sources>> as PremisesPveBackup_sources
-    database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.20.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
+    database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
     database "==PBS / VM14001\\n\\npve-x570。VMバックアップをIDrive e2のS3互換datastoreへ保存。" <<PremisesPvePbs>> as PremisesPvePbs
   }
   rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
@@ -2014,8 +2021,8 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as Prem
   skinparam RectangleFontColor<<PremisesPve>> #428a4f
   skinparam RectangleBorderStyle<<PremisesPve>> dashed
 
-  rectangle "==Mirakurun STG / LXC12904\\n\\n192.168.20.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<PremisesPveTuner_stg>> as PremisesPveTuner_stg
-  rectangle "==Mirakurun PRD / LXC12901\\n\\n192.168.20.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。" <<PremisesPveTuner_prod>> as PremisesPveTuner_prod
+  rectangle "==Mirakurun STG / LXC12904\\n\\n192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<PremisesPveTuner_stg>> as PremisesPveTuner_stg
+  rectangle "==Mirakurun PRD / LXC12901\\n\\n192.168.11.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。" <<PremisesPveTuner_prod>> as PremisesPveTuner_prod
 }
 
 PremisesHomeRecordingEpgstation .[#15803d,thickness=2].> PremisesPveTuner_prod : <color:#15803d>Service名で接続 / PRD :40772
