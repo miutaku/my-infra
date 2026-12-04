@@ -14,6 +14,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "lib"))
 from ix_connect import connect, get_running_config, emit
 
 
+# These command arguments are sourced from Bitwarden Secrets Manager.
+SENSITIVE_COMMANDS = {
+    "interface GigaEthernet2.0": ("ipv6 interface-identifier ",),
+    "interface Tunnel0.0": ("tunnel destination ", "ip address "),
+    "interface Tunnel2.0": ("ip address ", "ikev2 peer "),
+}
+
+
 def get_interface_block(running: str, iface_name: str) -> str:
     """running-config から特定インターフェースのブロックのみ抽出する。
 
@@ -133,7 +141,13 @@ def main() -> None:
     diff = []
     for name, lines in missing_blocks:
         diff.append(f"{name}:")
-        diff.extend([f"  + {l.strip()}" for l in lines])
+        for line in lines:
+            command = line.strip()
+            for prefix in SENSITIVE_COMMANDS.get(name, ()):
+                if command.startswith(prefix):
+                    command = f"{prefix}[redacted]"
+                    break
+            diff.append(f"  + {command}")
 
     if dry_run:
         emit(True, True, f"Would update {len(missing_blocks)} block(s)", diff)

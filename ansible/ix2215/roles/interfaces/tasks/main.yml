@@ -17,7 +17,4 @@
 
 - name: Show interface result
   ansible.builtin.debug:
-    msg:
-      status: "{{ ('Would update' if ansible_check_mode else 'Updated') if result.changed else 'Already configured' }}"
-      interfaces: >-
-        {{ result.stdout | regex_findall('(?m)^interface ([A-Za-z0-9.:-]+):$') }}
+    msg: "{{ result.stdout }}"
