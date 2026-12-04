@@ -17,7 +17,7 @@ spec:
     - timeo=600
     - retrans=3
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-coupon-manager-images
 ---
 apiVersion: v1
@@ -55,7 +55,7 @@ spec:
     - timeo=600
     - retrans=3
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-coupon-manager-data-protection-keys
 ---
 apiVersion: v1

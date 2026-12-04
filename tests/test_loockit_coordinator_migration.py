@@ -6,7 +6,7 @@ from unittest.mock import patch
 spec = importlib.util.spec_from_file_location('migration', Path(__file__).parents[1] / 'scripts/migrate-loockit-coordinator.py')
 migration = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(migration)
-OLD = {'running': True, 'origin': '192.168.20.228'}
+OLD = {'running': True, 'origin': '192.168.11.228'}
 NEW = {'running': True, 'origin': migration.ORIGIN}
 
 

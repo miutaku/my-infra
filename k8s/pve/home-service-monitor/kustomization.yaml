@@ -17,4 +17,4 @@ configMapGenerator:
     files: [targets.json]
   - name: home-vip-monitor-config
     literals:
-      - 'targets.json=[{"name":"api-vip","kind":"vip","address":"192.168.20.228","interval":15}]'
+      - 'targets.json=[{"name":"api-vip","kind":"vip","address":"192.168.11.228","interval":15}]'

@@ -15,8 +15,8 @@ import urllib.error
 import urllib.request
 
 ORIGIN = 'loockit-lease.miutaku.work'
-HOSTS = [('192.168.0.115', '12902', '192.168.20.133', 'loockit-x570'),
-         ('192.168.0.119', '12903', '192.168.20.134', 'loockit-b550m')]
+HOSTS = [('192.168.0.115', '12902', '192.168.11.133', 'loockit-x570'),
+         ('192.168.0.119', '12903', '192.168.11.134', 'loockit-b550m')]
 
 
 def remote(host, args):

@@ -13,7 +13,6 @@
     IX_NTP_SERVERS_JSON: "{{ ix_ntp.servers | to_json }}"
     IX_SNMP_COMMUNITIES_JSON: "{{ ix_snmp.communities | to_json }}"
     IX_SYSTEM_SERVICES_JSON: "{{ ix_system_services | to_json }}"
-    IX_DHCP_GLOBAL_BINDINGS_JSON: "{{ ix_dhcp_global_bindings | default([]) | to_json }}"
     IX_UTM_GROUPS_JSON: "{{ ix_utm_groups | default([]) | to_json }}"
     IX_NM_ACCOUNT_JSON: "{{ ix_nm_account | default(none) | to_json }}"
     IX_NM_ACCOUNT_PASSWORD: "{{ ix2215_nm_account_password.stdout | default('') | trim }}"

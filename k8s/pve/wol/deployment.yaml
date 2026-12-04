@@ -17,7 +17,7 @@ spec:
         app: gptwol
     spec:
       nodeSelector:
-        network.miutaku/l2: vlan20
+        network.miutaku/l2: vlan11
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
       initContainers:

@@ -10,9 +10,9 @@ EPGStation (録画/サムネイル) および OKE エンコードワーカーが
 
 | 項目 | 値 |
 | ---- | --- |
-| TrueNAS IP | 192.168.20.192 (nas-02) |
+| TrueNAS IP | 192.168.11.192 (nas-02) |
 | NFS Pool | `pool > raid1_case` |
-| アクセス元 | 192.168.20.0/24 (home-k8s), 10.0.0.0/16 (OCI VCN) |
+| アクセス元 | 192.168.11.0/24 (home-k8s), 10.0.0.0/16 (OCI VCN) |
 | NFS バージョン | NFSv4.1 |
 
 ## 1. Dataset 作成
@@ -66,7 +66,7 @@ Advanced Options:
 Maproot User:  root
 Maproot Group: root
 Networks:
-  192.168.20.0/24
+  192.168.11.0/24
   10.0.0.0/16
 ```
 
@@ -83,7 +83,7 @@ Advanced Options:
 Maproot User:  root
 Maproot Group: root
 Networks:
-  192.168.20.0/24
+  192.168.11.0/24
   10.0.0.0/16
 ```
 
@@ -93,10 +93,10 @@ home-k8s workerまたはOKEノードから:
 
 ```bash
 # エクスポート一覧確認
-showmount -e 192.168.20.192
+showmount -e 192.168.11.192
 
 # マウントテスト
-sudo mount -t nfs -o nfsvers=4.1 192.168.20.192:/mnt/raid1_case/recorded /mnt/test
+sudo mount -t nfs -o nfsvers=4.1 192.168.11.192:/mnt/raid1_case/recorded /mnt/test
 df -h /mnt/test
 sudo umount /mnt/test
 ```

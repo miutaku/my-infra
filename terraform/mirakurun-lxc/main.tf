@@ -46,8 +46,8 @@ resource "proxmox_virtual_environment_container" "mirakurun" {
     hostname = "mirakurun-01-ubuntu-26-04-home-lxc-amd64"
     ip_config {
       ipv4 {
-        address = "192.168.20.132/24"
-        gateway = "192.168.20.254"
+        address = "192.168.11.132/24"
+        gateway = "192.168.11.254"
       }
     }
   }

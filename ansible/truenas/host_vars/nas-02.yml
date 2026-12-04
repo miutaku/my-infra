@@ -1,4 +1,4 @@
-# nas-02 (192.168.20.192) のデータセット / NFS share 定義 (書式は nas-01.yml 参照)
+# nas-02 (192.168.11.192) のデータセット / NFS share 定義 (書式は nas-01.yml 参照)
 #
 # recorded / thumbnail / drop は EPGStation 用 (k8s/pve/epgstation/pvc.yaml が参照)。
 # UI で作成済みのものを Ansible 管理に取り込んだ状態
@@ -9,7 +9,7 @@ truenas_datasets:
       comment: recorded
       additional_networks: [] # VLAN10 is already allowed; avoid overlapping /32s.
       networks:
-        - 192.168.20.0/24
+        - 192.168.11.0/24
         - 10.0.0.0/16
         - 192.168.10.0/24
   - name: raid1_case/thumbnail
@@ -17,7 +17,7 @@ truenas_datasets:
       comment: thumbnail
       additional_networks: []
       networks:
-        - 192.168.20.0/24
+        - 192.168.11.0/24
         - 10.0.0.0/16
         - 192.168.10.0/24
   - name: raid1_case/drop
@@ -25,7 +25,7 @@ truenas_datasets:
       comment: drop
       additional_networks: []
       networks:
-        - 192.168.20.0/24
+        - 192.168.11.0/24
         - 10.0.0.0/16
         - 192.168.10.0/24
   # home-k8s state: shared by both Talos workers so a worker reboot does not

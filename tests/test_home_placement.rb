@@ -14,7 +14,7 @@ class HomePlacementTest < Minitest::Test
   end
 
   def test_real_network_and_device_constraints_are_allowed
-    assert_empty violations({'nodeSelector' => {'network.miutaku/l2' => 'vlan20', 'hardware.miutaku/pt3' => 'true'}})
+    assert_empty violations({'nodeSelector' => {'network.miutaku/l2' => 'vlan11', 'hardware.miutaku/pt3' => 'true'}})
   end
 
   def test_direct_host_and_platform_binding_are_rejected

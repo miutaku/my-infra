@@ -4,4 +4,4 @@ machine:
       - interface: ens18
         dhcp: true
         vip:
-          ip: 192.168.20.228
+          ip: 192.168.11.228

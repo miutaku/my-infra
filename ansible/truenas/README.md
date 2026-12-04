@@ -21,7 +21,7 @@ JSON内にBWSキー名と値が入るため、`HOME_MONITORING_NAS_01_API_KEY`�
 リポジトリrootでのローカル検証は`python3 -m unittest discover -s ansible/truenas/tests -v`で実行できる。
 
 
-nas-01 (192.168.20.191) / nas-02 (192.168.20.192) の **ZFS データセットと NFS share** を
+nas-01 (192.168.11.191) / nas-02 (192.168.11.192) の **ZFS データセットと NFS share** を
 コードで宣言的に管理する。UI での手作業 ([docs/truenas-nfs-setup.md](../../docs/truenas-nfs-setup.md)) を置き換えるもの。
 
 [arensb.truenas](https://github.com/arensb/ansible-truenas) コレクションを使用し、
@@ -38,8 +38,8 @@ truenas_datasets:
     mode: "0770"             # 省略時 0755
     nfs:                     # NFS export する場合のみ
       comment: myapp
-      networks:              # 省略時 192.168.20.0/24 (group_vars)
-        - 192.168.20.0/24
+      networks:              # 省略時 192.168.11.0/24 (group_vars)
+        - 192.168.11.0/24
 ```
 
 既存の UI 作成済み share もそのまま取り込める

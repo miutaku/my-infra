@@ -1,6 +1,6 @@
 # Development application server
 
-`dev-app-server` (`192.168.20.101`) の追加パッケージとホスト設定を管理する
+`dev-app-server` (`192.168.11.101`) の追加パッケージとホスト設定を管理する
 Ansible playbook。
 
 管理対象は次のとおり。

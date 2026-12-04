@@ -78,7 +78,7 @@ patches:
     patch: |-
       - op: replace
         path: /metadata/annotations/metallb.universe.tf~1loadBalancerIPs
-        value: "192.168.20.215"
+        value: "192.168.11.215"
   - path: backend-patch.yaml
   - path: secret-patch.yaml
   - target:

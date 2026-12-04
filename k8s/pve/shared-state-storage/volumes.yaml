@@ -11,7 +11,7 @@ spec:
   storageClassName: ""
   mountOptions: [nfsvers=4.1, hard, timeo=600, retrans=3]
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-victoria-metrics
 ---
 apiVersion: v1
@@ -40,7 +40,7 @@ spec:
   storageClassName: ""
   mountOptions: [nfsvers=4.1, hard, timeo=600, retrans=3]
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-postgres
 ---
 apiVersion: v1
@@ -69,7 +69,7 @@ spec:
   storageClassName: ""
   mountOptions: [nfsvers=4.1, hard, timeo=600, retrans=3]
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-postgres-staging
 ---
 apiVersion: v1
@@ -98,7 +98,7 @@ spec:
   storageClassName: ""
   mountOptions: [nfsvers=4.1, hard, timeo=600, retrans=3]
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-mariadb
 ---
 apiVersion: v1
@@ -127,7 +127,7 @@ spec:
   storageClassName: ""
   mountOptions: [nfsvers=4.1, hard, timeo=600, retrans=3]
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/home-k8s-nextcloud-html
 ---
 apiVersion: v1

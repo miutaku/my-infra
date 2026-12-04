@@ -7,7 +7,7 @@
 前提:
 
 - Tuya 16AはSmart Lifeアプリへ登録済みである
-- スマートプラグには固定IP `192.168.40.232`〜`192.168.40.237` を割り当てる
+- スマートプラグには固定IP `192.168.15.232`〜`192.168.15.237` を割り当てる
 - PodネットワークからスマートプラグのTCP 6668へ到達できるようにする
 
 ## Device IDとLocal Keyの取得
@@ -22,8 +22,8 @@ python3 -m venv /tmp/tinytuya-venv
 ### 2. LAN APIの疎通確認
 
 ```sh
-nc -vz -w 3 192.168.40.232 6668
-ip neigh show 192.168.40.232
+nc -vz -w 3 192.168.15.232 6668
+ip neigh show 192.168.15.232
 ```
 
 TCP 6668への接続が成功すれば、UDP scanで発見できなくても次へ進める。
@@ -70,7 +70,7 @@ Smart Lifeアプリを終了してから、wizardで得た値を指定する。
 /tmp/tinytuya-venv/bin/python -m tinytuya get \
   --id 'DEVICE_ID' \
   --key 'LOCAL_KEY' \
-  --ip 192.168.40.232 \
+  --ip 192.168.15.232 \
   --version 3.3
 ```
 
@@ -112,17 +112,17 @@ bws secret create TINYTUYA_TUYA16A_UPS_LOCAL_KEY 'LOCAL_KEY'
 
 | 用途 | 固定IP | BWS Secret prefix |
 |---|---|---|
-| デスク | `192.168.40.233` | `TINYTUYA_TUYA16A_DESK` |
-| 冷蔵庫 | `192.168.40.234` | `TINYTUYA_TUYA16A_REFRIGERATOR` |
-| 洗濯機 | `192.168.40.235` | `TINYTUYA_TUYA16A_WASHING_MACHINE` |
-| ベッドサイド | `192.168.40.236` | `TINYTUYA_TUYA16A_BEDSIDE` |
-| 玄関 | `192.168.40.237` | `TINYTUYA_TUYA16A_ENTRANCE` |
+| デスク | `192.168.15.233` | `TINYTUYA_TUYA16A_DESK` |
+| 冷蔵庫 | `192.168.15.234` | `TINYTUYA_TUYA16A_REFRIGERATOR` |
+| 洗濯機 | `192.168.15.235` | `TINYTUYA_TUYA16A_WASHING_MACHINE` |
+| ベッドサイド | `192.168.15.236` | `TINYTUYA_TUYA16A_BEDSIDE` |
+| 玄関 | `192.168.15.237` | `TINYTUYA_TUYA16A_ENTRANCE` |
 
 各prefixに`_DEVICE_ID`と`_LOCAL_KEY`を付けた2件を使用する。
 Kubernetes Secret内では用途名を小文字にした
 `<用途>-device-id`と`<用途>-local-key`へマッピングする。
 
-IPアドレス`192.168.40.232`は秘密情報ではないため、Deploymentの
+IPアドレス`192.168.15.232`は秘密情報ではないため、Deploymentの
 `TUYA_DEVICE_IP`へ直接設定する。
 
 Argo CD同期後の状態確認:

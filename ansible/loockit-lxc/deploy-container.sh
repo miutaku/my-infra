@@ -3,7 +3,7 @@ set -euo pipefail
 
 ct_id="${LOOCKIT_CT_ID:-12902}"
 image="${LOOCKIT_IMAGE:?LOOCKIT_IMAGE is required}"
-address="${LOOCKIT_ADDRESS:-192.168.20.133}"
+address="${LOOCKIT_ADDRESS:-192.168.11.133}"
 identity="${LOOCKIT_IDENTITY:-loockit-x570}"
 log_level="${LOOCKIT_LOG_LEVEL:-INFO}"
 coordinator_host="$(pct exec "$ct_id" -- cat /etc/loockit/coordinator/host)"

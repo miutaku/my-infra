@@ -8,7 +8,7 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/recorded
   mountOptions:
     - nfsvers=4.1
@@ -41,7 +41,7 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     # backendとFFmpeg WorkerがHLS、thumbnail、drop logを共有する。
     # TrueNAS側で事前にこのdirectoryを作成すること。
     path: /mnt/raid1_case/tnlastation

@@ -43,11 +43,11 @@ config:
 
     - job_name: etcd
       static_configs:
-        - targets: ['192.168.20.137:2381']
+        - targets: ['192.168.11.137:2381']
           labels: {instance: controlplane-01-talos}
-        - targets: ['192.168.20.138:2381']
+        - targets: ['192.168.11.138:2381']
           labels: {instance: controlplane-02-talos}
-        - targets: ['192.168.20.139:2381']
+        - targets: ['192.168.11.139:2381']
           labels: {instance: controlplane-03-talos}
 
     - job_name: argocd-home
@@ -224,10 +224,10 @@ config:
         module: [truenas]
         auth: [truenas_v2]
       static_configs:
-        - targets: ["192.168.20.191"]
+        - targets: ["192.168.11.191"]
           labels:
             instance: nas-01
-        - targets: ["192.168.20.192"]
+        - targets: ["192.168.11.192"]
           labels:
             instance: nas-02
       relabel_configs:
@@ -312,7 +312,7 @@ config:
     - job_name: blackbox_http
       metrics_path: /probe
       static_configs:
-        - targets: ["http://192.168.20.254"]
+        - targets: ["http://192.168.11.254"]
           labels:
             instance: ix2215
             module: http_2xx
@@ -340,7 +340,7 @@ config:
           labels:
             instance: coupon-manager
             module: http_2xx
-        - targets: ["http://192.168.20.133:8080/readyz"]
+        - targets: ["http://192.168.11.133:8080/readyz"]
           labels:
             instance: loockit
             replica: x570
@@ -348,7 +348,7 @@ config:
             # Per-target timing; preserve the blackbox_http job/instance labels.
             __scrape_interval__: 15s
             __scrape_timeout__: 10s
-        - targets: ["http://192.168.20.134:8080/readyz"]
+        - targets: ["http://192.168.11.134:8080/readyz"]
           labels:
             instance: loockit
             replica: b550m
@@ -374,15 +374,15 @@ config:
       params:
         module: [tls_certificate]
       static_configs:
-        - targets: ["192.168.20.137:10250"]
+        - targets: ["192.168.11.137:10250"]
           labels: {instance: kubelet-controlplane-01}
-        - targets: ["192.168.20.138:10250"]
+        - targets: ["192.168.11.138:10250"]
           labels: {instance: kubelet-controlplane-02}
-        - targets: ["192.168.20.139:10250"]
+        - targets: ["192.168.11.139:10250"]
           labels: {instance: kubelet-controlplane-03}
-        - targets: ["192.168.20.140:10250"]
+        - targets: ["192.168.11.140:10250"]
           labels: {instance: kubelet-worker-01}
-        - targets: ["192.168.20.141:10250"]
+        - targets: ["192.168.11.141:10250"]
           labels: {instance: kubelet-worker-02}
         - targets: ["192.168.10.107:10250"]
           labels: {instance: kubelet-worker-03}
@@ -397,11 +397,11 @@ config:
     - job_name: blackbox_dns
       metrics_path: /probe
       static_configs:
-        - targets: ["192.168.20.201:53"]
+        - targets: ["192.168.11.201:53"]
           labels:
             instance: internal-dns
             module: dns_internal
-        - targets: ["192.168.20.201:53"]
+        - targets: ["192.168.11.201:53"]
           labels:
             instance: external-dns
             module: dns_external
@@ -420,7 +420,7 @@ config:
       params:
         module: [https_kubernetes_ready]
       static_configs:
-        - targets: ["https://192.168.20.228:6443/readyz"]
+        - targets: ["https://192.168.11.228:6443/readyz"]
           labels:
             instance: home-k8s-api
       relabel_configs:
@@ -441,9 +441,9 @@ config:
           labels: {instance: postgres}
         - targets: ["nextcloud-redis.app-nextcloud.svc.cluster.local:6379"]
           labels: {instance: redis}
-        - targets: ["192.168.20.191:2049"]
+        - targets: ["192.168.11.191:2049"]
           labels: {instance: nas-01-nfs}
-        - targets: ["192.168.20.192:2049"]
+        - targets: ["192.168.11.192:2049"]
           labels: {instance: nas-02-nfs}
       relabel_configs:
         - source_labels: [__address__]
@@ -473,22 +473,22 @@ config:
         - targets: ["192.168.0.132"]
           labels:
             instance: unifi-os-server
-        - targets: ["192.168.20.101"]
+        - targets: ["192.168.11.101"]
           labels:
             instance: dev-app-server
-        - targets: ["192.168.20.135"]
+        - targets: ["192.168.11.135"]
           labels:
             instance: lb-01
-        - targets: ["192.168.20.136"]
+        - targets: ["192.168.11.136"]
           labels:
             instance: lb-02
-        - targets: ["192.168.20.191"]
+        - targets: ["192.168.11.191"]
           labels:
             instance: nas-01
-        - targets: ["192.168.20.192"]
+        - targets: ["192.168.11.192"]
           labels:
             instance: nas-02
-        - targets: ["192.168.20.228"]
+        - targets: ["192.168.11.228"]
           labels:
             instance: home-k8s-vip
       relabel_configs:

@@ -55,10 +55,10 @@ jobs:
           image="$(cut -d= -f2 ansible/loockit-lxc/image.env)"
           # Update the standby first so the active BLE controller is not
           # interrupted until a current fallback is available.
-          if curl -fsS --max-time 5 http://192.168.20.133:8080/readyz >/dev/null; then
-            hosts=(192.168.20.134 192.168.20.133)
+          if curl -fsS --max-time 5 http://192.168.11.133:8080/readyz >/dev/null; then
+            hosts=(192.168.11.134 192.168.11.133)
           else
-            hosts=(192.168.20.133 192.168.20.134)
+            hosts=(192.168.11.133 192.168.11.134)
           fi
           for host in "${hosts[@]}"; do
             ssh -i "$LOOCKIT_DEPLOY_KEY" \
@@ -68,8 +68,8 @@ jobs:
           done
           for attempt in $(seq 1 96); do
             if curl -fsS --max-time 5 \
-              http://192.168.20.133:8080/readyz >/dev/null || \
-              curl -fsS --max-time 5 http://192.168.20.134:8080/readyz >/dev/null; then
+              http://192.168.11.133:8080/readyz >/dev/null || \
+              curl -fsS --max-time 5 http://192.168.11.134:8080/readyz >/dev/null; then
               exit 0
             fi
             sleep 5

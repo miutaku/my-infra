@@ -138,6 +138,14 @@ def main() -> None:
             missing_cmds += [f"ipv6 dhcp server-profile {p['name']}"] + missing + ["  exit"]
             diff += [f"+ {l.strip()}" for l in missing]
 
+    bindings = json.loads(os.environ.get("IX_DHCP_GLOBAL_BINDINGS_JSON", "[]"))
+    configured_lines = set(running.splitlines())
+    for binding in bindings:
+        command = f"ip dhcp binding {binding}"
+        if command not in configured_lines:
+            missing_cmds.append(command)
+            diff.append(f"+ {command}")
+
     if not missing_cmds:
         emit(False, dry_run, "DHCP/DHCPv6 profiles already configured")
         return

@@ -67,8 +67,6 @@ def desired_lines() -> list[str]:
     if svc.get("nm_ip"):
         lines.append("nm ip enable")
 
-    for binding in json.loads(os.environ.get("IX_DHCP_GLOBAL_BINDINGS_JSON", "[]")):
-        lines.append(f"ip dhcp binding {binding}")
 
     nm_acct = json.loads(os.environ.get("IX_NM_ACCOUNT_JSON", "null") or "null")
     nm_password = os.environ.get("IX_NM_ACCOUNT_PASSWORD", "").strip()

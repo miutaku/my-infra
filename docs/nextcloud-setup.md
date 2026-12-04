@@ -22,7 +22,7 @@ NextCloud本体は、Worker障害時にも別Workerで再起動できるよう�
 
 | External Storage | NFS export | pod 内マウント先 |
 | --- | --- | --- |
-| recorded | nas-02 (192.168.20.192) `/mnt/raid1_case/recorded` | `/mnt/nas/recorded` (readOnly) |
+| recorded | nas-02 (192.168.11.192) `/mnt/raid1_case/recorded` | `/mnt/nas/recorded` (readOnly) |
 
 録画の実体は EPGStation と同じ export なので、誤操作防止のため readOnly でマウントしている
 (NAS 側パーミッションも root:755 のため uid 33 の NextCloud からはもともと書き込み不可)。

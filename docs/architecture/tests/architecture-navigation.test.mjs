@@ -52,7 +52,7 @@ test('TNLAStation PRD and STG each use their own tuner and DB as declared in Kus
  const base=parse(readFileSync('../../k8s/pve/tnlastation/configmap.yaml','utf8'));
  const stg=parse(readFileSync('../../k8s/pve/tnlastation-staging/kustomization.yaml','utf8'));
  assert.match(base.data['config.yml'],/mirakurun\.app-mirakurun\.svc/);
- for(const [folder,file,endpoint,ref]of [['mirakurun','mirakurun-endpointslice.yaml','192.168.20.132','tuner_prod'],['mirakurun-staging','endpointslice.yaml','192.168.20.142','tuner_stg']]){
+ for(const [folder,file,endpoint,ref]of [['mirakurun','mirakurun-endpointslice.yaml','192.168.11.132','tuner_prod'],['mirakurun-staging','endpointslice.yaml','192.168.11.142','tuner_stg']]){
   const slice=parse(readFileSync(`../../k8s/pve/${folder}/${file}`,'utf8'));
   assert.equal(slice.endpoints[0].addresses[0],endpoint);
   assert.ok(model.elements[`premises.pve.${ref}`].description.txt.includes(endpoint));
@@ -104,7 +104,7 @@ test('Raspberry Pi workers are summarized, while services and control-plane VMs 
  }
 });
 test('VLAN containment replaces membership lines while every canonical guest and NIC remains available',()=>{
- const segments={native1:'native',10:'management',20:'server',30:'client',31:'guest',40:'iot'},view=model.views.vlans;
+ const segments={native1:'native',10:'management',11:'server',20:'client',30:'client',31:'guest',15:'iot'},view=model.views.vlans;
  assert.ok(!view.nodes.some(n=>['vm','container'].includes(n.kind)||n.id.startsWith('homeSite.pve')));
  for(const guest of Object.values(model.deployments.elements).filter(n=>['vm','container'].includes(n.kind))){
   const segment=`homeSite.lan.${segments[guest.metadata.vlan]}`,projection=model.deployments.elements[segment+'.pve'];
@@ -127,7 +127,7 @@ test('VLAN membership includes physical devices, clients and virtual service add
  assert.equal(elements['homeSite.lan.management.rpi_workers'].metadata.addresses,'192.168.10.107,192.168.10.109');
  assert.equal(elements['homeSite.lan.management.nut'].metadata.addresses,'192.168.10.112,192.168.10.113');
  const config=parse(readFileSync('../../ansible/ix2215/group_vars/all.yml','utf8'));
- const names={main:'native',vlan10:'management',vlan20:'server',vlan30:'client',guest:'guest',vlan40:'iot'};
+ const names={main:'native',mgmt:'management',server:'server',client:'client',guest:'guest',iot:'iot'};
  for(const profile of config.ix_dhcp_profiles){
   const metadata=elements[`homeSite.lan.${names[profile.name]}`].metadata;
   assert.deepEqual(JSON.parse(metadata.dhcpReservations).map(r=>r.ip),(profile.fixed_assignments??[]).map(r=>r.ip));

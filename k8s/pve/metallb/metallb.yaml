@@ -14,7 +14,7 @@ spec:
     - matchExpressions:
         - key: network.miutaku/l2
           operator: In
-          values: [vlan20]
+          values: [vlan11]
 ---
 #apiVersion: metallb.io/v1beta1
 #kind: BGPAdvertisement
@@ -33,7 +33,7 @@ spec:
 #spec:
 #  myASN: 64520        # MetalLB 側 ASN
 #  peerASN: 64512      # ルータ側 ASN
-#  peerAddress: 192.168.20.254
+#  peerAddress: 192.168.11.254
 #---
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
@@ -42,6 +42,6 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 192.168.20.200-192.168.20.226
+    - 192.168.11.200-192.168.11.226
 #  avoidBuggyIPs: true
   autoAssign: true

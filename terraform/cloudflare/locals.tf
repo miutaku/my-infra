@@ -60,13 +60,13 @@ locals {
       no_tls_verify = false
     }
     "nas-01" = {
-      # TrueNAS Scale nas-01 (192.168.20.191)
-      backend       = "https://192.168.20.191"
+      # TrueNAS Scale nas-01 (192.168.11.191)
+      backend       = "https://192.168.11.191"
       no_tls_verify = true
     }
     "nas-02" = {
-      # TrueNAS Scale nas-02 (192.168.20.192)
-      backend       = "https://192.168.20.192"
+      # TrueNAS Scale nas-02 (192.168.11.192)
+      backend       = "https://192.168.11.192"
       no_tls_verify = true
     }
     "pve-x570" = {
@@ -104,15 +104,15 @@ locals {
       comment = "home management VLAN via home-k8s tunnel"
     }
     servers = {
-      network = "192.168.20.0/24"
+      network = "192.168.11.0/24"
       comment = "home server VLAN via home-k8s tunnel"
     }
     clients = {
-      network = "192.168.30.0/24"
+      network = "192.168.20.0/24"
       comment = "home client VLAN via home-k8s tunnel"
     }
     iot = {
-      network = "192.168.40.0/24"
+      network = "192.168.15.0/24"
       comment = "home IoT VLAN via home-k8s tunnel"
     }
   }
@@ -121,7 +121,7 @@ locals {
   warp_local_fallback_domains = {
     miutaku_internal = {
       suffix      = "miutaku.internal"
-      dns_servers = ["192.168.20.201"]
+      dns_servers = ["192.168.11.201"]
       description = "home CoreDNS via home-k8s private route"
     }
   }

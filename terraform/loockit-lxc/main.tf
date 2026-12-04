@@ -4,14 +4,14 @@ locals {
       node_name   = "pve-x570"
       vm_id       = 12902
       hostname    = "loockit-01-ubuntu-26-04-home-lxc-amd64"
-      address     = "192.168.20.133/24"
+      address     = "192.168.11.133/24"
       mac_address = "BC:24:11:BE:A0:31"
     }
     b550m = {
       node_name   = "pve-b550m"
       vm_id       = 12903
       hostname    = "loockit-02-ubuntu-26-04-home-lxc-amd64"
-      address     = "192.168.20.134/24"
+      address     = "192.168.11.134/24"
       mac_address = "BC:24:11:BE:A0:32"
     }
   }
@@ -55,7 +55,7 @@ resource "proxmox_virtual_environment_container" "loockit" {
     ip_config {
       ipv4 {
         address = each.value.address
-        gateway = "192.168.20.254"
+        gateway = "192.168.11.254"
       }
     }
   }

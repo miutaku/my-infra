@@ -3,8 +3,8 @@
 Proxmox Backup Server (PBS) 4.x を **Debian 13 (trixie) VM** 上に構築する Ansible playbook。
 バックアップはローカルHDDの `pbs-hdd` に取得し、日次検証後に **IDrive e2** の `pbs-s3` へ同期する。
 
-対象ホスト: `192.168.20.250` (PVE VM `pbs-01-debian-13-home-amd64`、`terraform/pve` の `module.pbs` で作成)
-到達目標: `https://192.168.20.250:8007` で PBS が稼働し、S3 datastore・admin@pbs ユーザ・
+対象ホスト: `192.168.11.250` (PVE VM `pbs-01-debian-13-home-amd64`、`terraform/pve` の `module.pbs` で作成)
+到達目標: `https://192.168.11.250:8007` で PBS が稼働し、S3 datastore・admin@pbs ユーザ・
 GC/prune ジョブが登録済みの状態。
 
 ## アーキテクチャ
@@ -20,7 +20,7 @@ GC/prune ジョブが登録済みの状態。
 ## 前提条件
 
 - `terraform/pve` で PBS VM が作成済み・起動済みで、SSH 鍵 (`~/.ssh/id_rsa`) で
-  `miutaku@192.168.20.250` にログインできること
+  `miutaku@192.168.11.250` にログインできること
   (テンプレートに公開鍵が投入済みなので初回から鍵認証で入れる)。
 - `bws` CLI (Bitwarden Secrets Manager CLI) がインストール済みで、
   `BWS_ACCESS_TOKEN` 環境変数に Machine Account Access Token がセットされていること。
@@ -30,7 +30,7 @@ GC/prune ジョブが登録済みの状態。
 
 ```
 [0] packer/debian-13 で template-debian-13-home-amd64 を両ノードにビルド
-[1] terraform/pve で apply → PBS VM 作成 → DHCP 静的リースで 192.168.20.250 を固定
+[1] terraform/pve で apply → PBS VM 作成 → DHCP 静的リースで 192.168.11.250 を固定
 [2] iDrive e2 でバケット作成・アクセスキー発行、endpoint host / region を控える
 [3] BSM にシークレット (PBS admin pw / e2 access key / e2 secret key) を登録し ID を取得
 [4] group_vars/pbs.yml の CHANGE_ME 箇所を書き換え
@@ -152,7 +152,7 @@ pipenv run ansible-playbook -i hosts/prd site.yml --tags proxmox_backup_server
 ## 完了確認
 
 ```bash
-ssh miutaku@192.168.20.250
+ssh miutaku@192.168.11.250
 sudo systemctl status proxmox-backup
 sudo proxmox-backup-manager s3 endpoint list
 sudo proxmox-backup-manager datastore list
@@ -161,7 +161,7 @@ sudo proxmox-backup-manager prune-job list
 findmnt /mnt/datastore/s3-cache
 ```
 
-Web UI: `https://192.168.20.250:8007`
+Web UI: `https://192.168.11.250:8007`
 
 | フィールド | 値 |
 |---|---|
@@ -177,7 +177,7 @@ Web UI: `https://192.168.20.250:8007`
 ### PVE クラスタへの PBS storage 追加
 
 ```bash
-ssh miutaku@192.168.20.250
+ssh miutaku@192.168.11.250
 sudo proxmox-backup-manager cert info | grep Fingerprint
 ```
 
@@ -186,7 +186,7 @@ PVE Web UI → `Datacenter` → `Storage` → `Add` → `Proxmox Backup Server`
 | フィールド | 値 |
 |---|---|
 | ID | `pbs-local` |
-| Server | `192.168.20.250` |
+| Server | `192.168.11.250` |
 | Datastore | `pbs-hdd` |
 | Username | `admin@pbs` |
 | Password | BSM に登録したパスワード |
@@ -286,7 +286,7 @@ PBS の datastore は default で sync-level が高く chunk ごとに頻繁に 
 ハング中、または負荷の高いバックアップ中に PSI を確認する:
 
 ```bash
-ssh miutaku@192.168.20.250
+ssh miutaku@192.168.11.250
 cat /proc/pressure/io /proc/pressure/cpu /proc/pressure/memory
 #   io   full avg10 が高い (数十%〜) → ローカル I/O 飽和
 #   cpu  full が高い              → CPU 不足

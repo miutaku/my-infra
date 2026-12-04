@@ -61,7 +61,7 @@ variable "displaylink_kiosk_macaddr" {
 variable "displaylink_kiosk_ips" {
   description = "DisplayLink kiosk VM IP addresses (must match the DHCP static leases)"
   type        = list(string)
-  default     = ["192.168.40.110"]
+  default     = ["192.168.15.110"]
 
   validation {
     condition     = length(var.displaylink_kiosk_ips) == var.displaylink_kiosk_vm_count

@@ -4,43 +4,43 @@ deployment {
     cluster pve 'Proxmox VEクラスタ（2ノード構成）' {
       description 'pve-x570（192.168.0.115）・pve-b550m（192.168.0.119）。'
       cluster controlplanes 'home-k8s コントロールプレーン' {
-        vm cp1 'コントロールプレーン01 / VM13001 / VLAN20' { description 'pve-x570' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13001" vlan "20" host "pve-x570" } os talos 'Talos Linux' { instanceOf premises.home.platform.controlplane } }
-        vm cp2 'コントロールプレーン02 / VM13002 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13002" vlan "20" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.controlplane } }
-        vm cp3 'コントロールプレーン03 / VM13003 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13003" vlan "20" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.controlplane } }
+        vm cp1 'コントロールプレーン01 / VM13001 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13001" vlan "11" host "pve-x570" } os talos 'Talos Linux' { instanceOf premises.home.platform.controlplane } }
+        vm cp2 'コントロールプレーン02 / VM13002 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13002" vlan "11" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.controlplane } }
+        vm cp3 'コントロールプレーン03 / VM13003 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13003" vlan "11" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.controlplane } }
       }
       cluster workers 'home-k8s ワーカー' {
-        vm worker1 'home-k8s worker01 / VM13004 / VLAN20' { description 'pve-x570' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13004" vlan "20" host "pve-x570" } os talos 'Talos Linux' { instanceOf premises.home.platform.worker } }
-        vm worker2 'home-k8s worker02 / VM13005 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13005" vlan "20" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.worker } }
-        vm worker5 'home-k8s ビルド worker05 / VM13006 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13006" vlan "20" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.worker } }
+        vm worker1 'home-k8s worker01 / VM13004 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13004" vlan "11" host "pve-x570" } os talos 'Talos Linux' { instanceOf premises.home.platform.worker } }
+        vm worker2 'home-k8s worker02 / VM13005 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13005" vlan "11" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.worker } }
+        vm worker5 'home-k8s ビルド worker05 / VM13006 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/pve/modules/home-k8s/main.tf" resourceRef "proxmox_virtual_environment_vm.talos" vmId "13006" vlan "11" host "pve-b550m" } os talos 'Talos Linux' { instanceOf premises.home.platform.worker } }
       }
       cluster loadbalancers 'ロードバランサー' {
-        vm lb1 'HAProxy / Keepalived VM10001 / VLAN20' { description 'pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.load_balancer" vmId "10001" vlan "20" bridge "vmbr0" host "pve-x570" } instanceOf premises.pve.lb }
-        vm lb2 'HAProxy / Keepalived VM10002 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.load_balancer" vmId "10002" vlan "20" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.lb }
+        vm lb1 'HAProxy / Keepalived VM10001 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.load_balancer" vmId "10001" vlan "11" bridge "vmbr0" host "pve-x570" } instanceOf premises.pve.lb }
+        vm lb2 'HAProxy / Keepalived VM10002 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.load_balancer" vmId "10002" vlan "11" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.lb }
       }
       cluster storage 'ストレージ・バックアップ' {
-        vm nas1 'nas-01 / TrueNAS VM69001 / VLAN20' { description 'runner cache用NFS / pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.truenas" vmId "69001" vlan "20" bridge "vmbr0" host "pve-x570" } instanceOf premises.pve.nas01 }
-        vm nas2 'nas-02 / TrueNAS VM69002 / VLAN20' { description 'アプリ・DB・録画データ用NFS / pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.truenas" vmId "69002" vlan "20" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.nas02 }
-        vm pbs 'PBS VM14001 / VLAN20' { description 'pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.pbs" vmId "14001" vlan "20" bridge "vmbr0" host "pve-x570" } instanceOf premises.pve.pbs }
+        vm nas1 'nas-01 / TrueNAS VM69001 / VLAN11' { description 'runner cache用NFS / pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.truenas" vmId "69001" vlan "11" bridge "vmbr0" host "pve-x570" } instanceOf premises.pve.nas01 }
+        vm nas2 'nas-02 / TrueNAS VM69002 / VLAN11' { description 'アプリ・DB・録画データ用NFS / pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.truenas" vmId "69002" vlan "11" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.nas02 }
+        vm pbs 'PBS VM14001 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.pbs" vmId "14001" vlan "11" bridge "vmbr0" host "pve-x570" } instanceOf premises.pve.pbs }
       }
       cluster smartlocks 'Loockit / Bluetooth制御' {
-        container loockit1 'Loockit 01 / CT12902 / VLAN20' { description 'pve-x570' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12902" vlan "20" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_a } }
-        container loockit2 'Loockit 02 / CT12903 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12903" vlan "20" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_b } }
+        container loockit1 'Loockit 01 / CT12902 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12902" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_a } }
+        container loockit2 'Loockit 02 / CT12903 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12903" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_b } }
       }
       cluster tuners 'Mirakurun / チューナー' {
-        container tuner_prod 'Mirakurun本番 / CT12901・PT3 / VLAN20' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "20" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun / PT3' { instanceOf premises.pve.tuner_prod } }
-        container tuner_stg 'Mirakurun STG / CT12904・PX-S1UD / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/mirakurun-staging-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun_staging" vmId "12904" vlan "20" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Mirakurun / PX-S1UD' { instanceOf premises.pve.tuner_stg } }
+        container tuner_prod 'Mirakurun本番 / CT12901・PT3 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun / PT3' { instanceOf premises.pve.tuner_prod } }
+        container tuner_stg 'Mirakurun STG / CT12904・PX-S1UD / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/mirakurun-staging-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun_staging" vmId "12904" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Mirakurun / PX-S1UD' { instanceOf premises.pve.tuner_stg } }
       }
       cluster network_management 'ネットワーク管理' {
         vm unifi 'UniFi OS VM13201 / native1' { description 'pve-x570' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.unifi_os_server" vmId "13201" vlan "native1" bridge "vmbr0" host "pve-x570" } workload app 'Podman / UniFi OS・Network' { instanceOf premises.pve.unifi } }
       }
       cluster development '開発環境' {
-        vm dev '開発用Docker / VM40000 / VLAN20' { description 'pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.dev_application_server" vmId "40000" vlan "20" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.dev }
+        vm dev '開発用Docker / VM40000 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.dev_application_server" vmId "40000" vlan "11" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.dev }
       }
       cluster desktop 'デスクトップ' {
         vm windows 'Windows / VM60000 / VLAN30' { description 'pve-x570' metadata { sourceFile "docs/architecture/evidence/pve-runtime.json" vmId "60000" vlan "30" managedBy "observed-only" host "pve-x570" } instanceOf premises.pve.windows }
       }
       cluster display '表示端末' {
-        vm kiosk 'MagicMirror表示 / VM5000 / VLAN40' { description 'pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.displaylink_kiosk" vmId "5000" vlan "40" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.kiosk }
+        vm kiosk 'MagicMirror表示 / VM5000 / VLAN15' { description 'pve-b550m' metadata { sourceFile "terraform/pve/main.tf" resourceRef "module.displaylink_kiosk" vmId "5000" vlan "15" bridge "vmbr0" host "pve-b550m" } instanceOf premises.pve.kiosk }
       }
       workload bluez1 'BlueZ / USB Bluetooth' { instanceOf premises.pve.bluez }
       workload bluez2 'BlueZ / USB Bluetooth' { instanceOf premises.pve.bluez }
@@ -58,10 +58,10 @@ deployment {
     cluster lan 'VLANセグメント' {
       cluster native 'native1 / 192.168.0.0/24' { instanceOf premises.lan.native }
       cluster management 'VLAN10 / 192.168.10.0/24' { instanceOf premises.lan.management }
-      cluster server 'VLAN20 / 192.168.20.0/24' { instanceOf premises.lan.server }
-      cluster client 'VLAN30 / 192.168.30.0/24' { instanceOf premises.lan.client }
+      cluster server 'VLAN11 / 192.168.11.0/24' { instanceOf premises.lan.server }
+      cluster client 'VLAN20 / 192.168.20.0/24' { instanceOf premises.lan.client }
       cluster guest 'VLAN31 / 192.168.31.0/24' { instanceOf premises.lan.guest }
-      cluster iot 'VLAN40 / 192.168.40.0/24' { instanceOf premises.lan.iot }
+      cluster iot 'VLAN15 / 192.168.15.0/24' { instanceOf premises.lan.iot }
     }
     physical network 'ネットワーク機器 / IX2215・SW・AP' { instanceOf premises.hardware.network }
     instanceOf premises.hardware.kvm

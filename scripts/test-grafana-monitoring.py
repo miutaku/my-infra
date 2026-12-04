@@ -241,7 +241,7 @@ def main():
     }, {"functional-collection-database": 1})
     for owners, expected in [(0, 1), (1, 0), (2, 1)]:
         case(f"VIP owners={owners}", {
-            f'home_vip_owned{{job="home-vip-monitor",instance="cp-{i}",vip="192.168.20.228"}}': f"{int(i < owners)}+0x40"
+            f'home_vip_owned{{job="home-vip-monitor",instance="cp-{i}",vip="192.168.11.228"}}': f"{int(i < owners)}+0x40"
             for i in range(3)
         }, {"api-vip-ownership": expected})
     for healthy, expected in [(3, 0), (2, 0), (1, 1), (0, 1)]:

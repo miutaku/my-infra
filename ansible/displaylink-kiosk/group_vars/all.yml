@@ -11,7 +11,7 @@ kiosk_display_mode: 1920x1080@60.000
 kiosk_display_scale: 1.0
 
 tuya_light_sensor_enabled: true
-tuya_light_sensor_ip: "192.168.40.250"
+tuya_light_sensor_ip: "192.168.15.250"
 tuya_light_sensor_version: "3.4"
 tuya_light_sensor_lux_dps: "2"
 tuya_light_sensor_lux_scale: 1.0

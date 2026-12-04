@@ -15,8 +15,8 @@ TNLAStationを宅内Kubernetes（home-k8s）へdeployするmanifestです。EPGS
 
 | 環境 | IP | 名前 |
 |---|---|---|
-| prd | 192.168.20.210 | `tnlastation.miutaku.internal:8888` |
-| staging | 192.168.20.215 | `tnlastation-staging.miutaku.internal:8888` |
+| prd | 192.168.11.210 | `tnlastation.miutaku.internal:8888` |
+| staging | 192.168.11.215 | `tnlastation-staging.miutaku.internal:8888` |
 
 画面はsocket.ioを使わないため、`clientSocketioPort: 443` (Cloudflare Tunnel向け) の
 ままでもLAN直アクセスに影響はありません。EPGStation互換の外部clientから使う場合だけ
@@ -29,7 +29,7 @@ Bitwarden Secrets Managerへ`TNLASTATION_POSTGRES_PASSWORD`を登録してくだ
 backendとFFmpeg Workerは`1.1.2`、frontendは`1.1.1` imageを参照します。
 各TNLAStation componentの対応するversionをreleaseしてからArgo CDで同期してください。
 
-TrueNAS `192.168.20.192`へ次のdirectoryが必要です。
+TrueNAS `192.168.11.192`へ次のdirectoryが必要です。
 
 ```text
 /mnt/raid1_case/tnlastation

@@ -7,7 +7,7 @@ Firefox Kiosk端末として構成するplaybookです。表示するWebアプ�
 
 | 層 | 管理内容 |
 |---|---|
-| Terraform (`terraform/pve`) | VM、CPU/メモリ、VLAN 40、DisplayLink USB mapping、VGA無効化 |
+| Terraform (`terraform/pve`) | VM、CPU/メモリ、VLAN 15、DisplayLink USB mapping、VGA無効化 |
 | Ansible (このディレクトリ) | Ubuntu GUI、DisplayLink/EVDI、X11、GDM自動ログイン、GNOME Kiosk、省電力無効化 |
 
 VMの既定値は次の通りです。
@@ -15,7 +15,7 @@ VMの既定値は次の通りです。
 | 項目 | 値 |
 |---|---|
 | VM名 | `smart-display-01-ubuntu-26-04-home-amd64` |
-| IP | `192.168.40.110` (DHCP静的リース) |
+| IP | `192.168.15.110` (DHCP静的リース) |
 | MAC | `52:54:00:99:00:01` |
 | Proxmox node | `pve-b550m` |
 | USB mapping | `displaylink` |
@@ -59,7 +59,7 @@ DisplayLinkが唯一の画面であるため、論理モニターを削除する
 bsm_tuya_light_sensor_device_id_id: "<BSM Secret ID>"
 bsm_tuya_light_sensor_local_key_id: "<BSM Secret ID>"
 tuya_light_sensor_enabled: true
-tuya_light_sensor_ip: "192.168.40.x"
+tuya_light_sensor_ip: "192.168.15.x"
 tuya_light_sensor_version: "3.3"
 tuya_light_sensor_lux_dps: "1"
 tuya_light_sensor_lux_scale: 1.0

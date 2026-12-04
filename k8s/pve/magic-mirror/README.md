@@ -6,7 +6,7 @@ MagicMirror² の表示サーバを宅内Kubernetes上で動かす。
 ## Endpoint
 
 - `http://magic-mirror.miutaku.internal:8080/`
-- LoadBalancer IP: `192.168.20.204`
+- LoadBalancer IP: `192.168.11.204`
 
 ## Secrets
 

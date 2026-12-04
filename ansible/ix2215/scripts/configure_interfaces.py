@@ -5,6 +5,7 @@
          IX_INTERFACES_JSON
 """
 
+from ipaddress import ip_address, ip_network
 import json
 import os
 import re
@@ -111,11 +112,51 @@ def iface_lines(iface: dict) -> list[str]:
     return lines
 
 
+def validate_vlan_layout(ifaces: list[dict], profiles: list[dict]) -> None:
+    by_name = {iface["name"]: iface for iface in ifaces}
+    dhcp_by_name = {profile["name"]: profile for profile in profiles}
+    for bvi in ifaces:
+        if not bvi["name"].startswith("BVI"):
+            continue
+        number = bvi["bridge_group"]
+        name = bvi["description"]
+        network = ip_network(f"192.168.{number}.0/24")
+        port = by_name.get(f"GigaEthernet2.{number}", {})
+        if (
+            bvi["name"] != f"BVI{number}"
+            or port.get("bridge_group") != number
+            or port.get("description") != name
+            or bvi.get("ip_dhcp_binding", name.lower()) != name.lower()
+            or port.get("encapsulation", "").split()[:2] != ["dot1q", str(number)]
+            or ip_network(bvi["ip_address"], strict=False) != network
+        ):
+            raise ValueError(f"{name}: VLAN, IX interface and IPv4 network must use the same number")
+
+        profile = dhcp_by_name[name.lower()]
+        addresses = profile["assignable_range"].split()
+        addresses.extend(entry["ip"] for entry in profile.get("fixed_assignments", []))
+        if profile.get("default_gateway") and ip_address(profile["default_gateway"]) != ip_address(
+            bvi["ip_address"].split("/")[0]
+        ):
+            raise ValueError(f"{name}: DHCP gateway must match the BVI address")
+        if any(ip_address(address) not in network for address in addresses):
+            raise ValueError(f"{name}: DHCP assignments must be in {network}")
+
+
 def check_vlan_cutover(running: str, ifaces: list[dict]) -> None:
     legacy = json.loads(os.environ["IX_VLAN_LEGACY_JSON"])
     cutover = set(json.loads(os.environ["IX_VLAN_CUTOVER_JSON"]))
     identity = ("encapsulation ", "bridge-group ", "ip address ", "ip dhcp binding ")
     blockers = []
+    legacy_profiles = set(json.loads(os.environ["IX_VLAN_LEGACY_DHCP_JSON"]))
+    configured_profiles = set(re.findall(r"^ip dhcp profile (\S+)", running, re.MULTILINE))
+    configured_bindings = set(re.findall(r"^\s*ip dhcp binding (\S+)", running, re.MULTILINE))
+    for profile in sorted(legacy_profiles & (configured_profiles | configured_bindings)):
+        blockers.append(f"{profile}: legacy DHCP profile or binding remains")
+
+    work_profile = re.search(r"^ip dhcp profile work\n((?:[ \t]+[^\n]*\n)*)", running, re.MULTILINE)
+    if work_profile and re.search(r"(?:^|\s)192\.168\.32\.", work_profile.group(1)):
+        blockers.append("work: legacy DHCP range or gateway remains")
 
     for name in legacy:
         block = get_interface_block(running, name)
@@ -147,6 +188,11 @@ def main() -> None:
         running = get_running_config(conn)
 
     if sys.argv[1:] == ["--check-vlan-cutover"]:
+        try:
+            validate_vlan_layout(ifaces, json.loads(os.environ["IX_DHCP_PROFILES_JSON"]))
+        except (KeyError, ValueError) as exc:
+            print(f"Invalid VLAN definition: {exc}")
+            sys.exit(1)
         check_vlan_cutover(running, ifaces)
         return
 

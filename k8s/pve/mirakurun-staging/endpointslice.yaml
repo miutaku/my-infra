@@ -12,6 +12,6 @@ ports:
     port: 40772
     protocol: TCP
 endpoints:
-  - addresses: ["192.168.20.142"]
+  - addresses: ["192.168.11.142"]
     conditions:
       ready: true

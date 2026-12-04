@@ -5,7 +5,7 @@ metadata:
   namespace: app-tnlastation
   annotations:
     # LAN へ公開する。staging は overlay で別の IP に差し替える。
-    metallb.universe.tf/loadBalancerIPs: "192.168.20.210"
+    metallb.universe.tf/loadBalancerIPs: "192.168.11.210"
 spec:
   type: LoadBalancer
   selector:

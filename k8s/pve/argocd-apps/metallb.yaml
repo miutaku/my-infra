@@ -24,7 +24,7 @@ spec:
             frr:
               enabled: false
             nodeSelector:
-              network.miutaku/l2: vlan20
+              network.miutaku/l2: vlan11
               node.miutaku/role: agent
     # L2Advertisement / IPAddressPool の設定
     - repoURL: https://github.com/miutaku/my-infra.git

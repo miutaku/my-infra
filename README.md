@@ -44,12 +44,13 @@
 | --- | --- |
 | 192.168.0.0/24 | nativeネットワーク |
 | VLAN 10 / 192.168.10.0/24 | 機器管理・Raspberry Pi |
-| VLAN 20 / 192.168.20.0/24 | Talos VM・NAS・サーバ |
-| VLAN 30 / 192.168.30.0/24 | クライアント |
+| VLAN 11 / 192.168.11.0/24 | Talos VM・NAS・サーバ |
+| VLAN 20 / 192.168.20.0/24 | クライアント |
+| VLAN 25 / 192.168.25.0/24 | Work（停止状態） |
 | VLAN 31 / 192.168.31.0/24 | 来客用、他VLANへ接続不可 |
-| VLAN 40 / 192.168.40.0/24 | IoT |
+| VLAN 15 / 192.168.15.0/24 | IoT |
 
-`miutaku.work` はCloudflareで管理し、`miutaku.internal` はhome-k8sのCoreDNSで名前解決する。home-k8sのKubernetes APIはTalos VIP `192.168.20.228:6443`、内部DNSは `192.168.20.201`。
+`miutaku.work` はCloudflareで管理し、`miutaku.internal` はhome-k8sのCoreDNSで名前解決する。home-k8sのKubernetes APIはTalos VIP `192.168.11.228:6443`、内部DNSは `192.168.11.201`。
 
 ## 変更・確認の入口
 

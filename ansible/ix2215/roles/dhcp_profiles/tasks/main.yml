@@ -9,6 +9,7 @@
     IX2215_PASSWORD: "{{ ix2215_ssh_password.stdout | trim }}"
     DRY_RUN: "{{ 'true' if ansible_check_mode else 'false' }}"
     IX_DHCP_PROFILES_JSON: "{{ ix_dhcp_profiles | to_json }}"
+    IX_DHCP_GLOBAL_BINDINGS_JSON: "{{ ix_dhcp_global_bindings | to_json }}"
     IX_DHCPV6_CLIENT_PROFILES_JSON: "{{ ix_dhcpv6_client_profiles | to_json }}"
     IX_DHCPV6_SERVER_PROFILES_JSON: "{{ ix_dhcpv6_server_profiles | to_json }}"
   register: result

@@ -61,14 +61,14 @@ spec:
             - name: tmp
               emptyDir: {}
             - name: nextcloud-html
-              nfs: {server: 192.168.20.192, path: /mnt/raid1_case/home-k8s-nextcloud-html, readOnly: true}
+              nfs: {server: 192.168.11.192, path: /mnt/raid1_case/home-k8s-nextcloud-html, readOnly: true}
             - name: tnlastation
-              nfs: {server: 192.168.20.192, path: /mnt/raid1_case/tnlastation, readOnly: true}
+              nfs: {server: 192.168.11.192, path: /mnt/raid1_case/tnlastation, readOnly: true}
             - name: tnlastation-staging
-              nfs: {server: 192.168.20.192, path: /mnt/raid1_case/tnlastation-staging, readOnly: true}
+              nfs: {server: 192.168.11.192, path: /mnt/raid1_case/tnlastation-staging, readOnly: true}
             - name: thumbnail
-              nfs: {server: 192.168.20.192, path: /mnt/raid1_case/thumbnail, readOnly: true}
+              nfs: {server: 192.168.11.192, path: /mnt/raid1_case/thumbnail, readOnly: true}
             - name: drop
-              nfs: {server: 192.168.20.192, path: /mnt/raid1_case/drop, readOnly: true}
+              nfs: {server: 192.168.11.192, path: /mnt/raid1_case/drop, readOnly: true}
             - name: coupon-manager-images
-              nfs: {server: 192.168.20.192, path: /mnt/raid1_case/home-k8s-coupon-manager-images, readOnly: true}
+              nfs: {server: 192.168.11.192, path: /mnt/raid1_case/home-k8s-coupon-manager-images, readOnly: true}

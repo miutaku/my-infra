@@ -51,8 +51,8 @@ Email Workerを使う場合は、Workerを配備したうえでaction typeを `w
 | `unifi.miutaku.work` | home-k8s | `https://192.168.0.132:11443` | 必須 |
 | `wifi-ap.miutaku.work` | home-k8s | `https://192.168.0.253` | 必須 |
 | `ix2215.miutaku.work` | home-k8s | `http://192.168.10.254` | 必須 |
-| `nas-01.miutaku.work` | home-k8s | `https://192.168.20.191` | 必須 |
-| `nas-02.miutaku.work` | home-k8s | `https://192.168.20.192` | 必須 |
+| `nas-01.miutaku.work` | home-k8s | `https://192.168.11.191` | 必須 |
+| `nas-02.miutaku.work` | home-k8s | `https://192.168.11.192` | 必須 |
 | `pve-x570.miutaku.work` | home-k8s | `https://192.168.0.115:8006` | 必須 |
 | `pve-b550m.miutaku.work` | home-k8s | `https://192.168.0.119:8006` | 必須 |
 | `nanokvm-1.miutaku.work` | home-k8s | `http://192.168.0.2` | 必須 |
@@ -64,9 +64,9 @@ Email Workerを使う場合は、Workerを配備したうえでaction typeを `w
 |---|---|---|
 | `192.168.0.0/24` | native VLAN | home-k8s |
 | `192.168.10.0/24` | 管理 VLAN | home-k8s |
-| `192.168.20.0/24` | サーバ VLAN | home-k8s |
-| `192.168.30.0/24` | クライアント VLAN | home-k8s |
-| `192.168.40.0/24` | IoT VLAN | home-k8s |
+| `192.168.11.0/24` | サーバ VLAN | home-k8s |
+| `192.168.20.0/24` | クライアント VLAN | home-k8s |
+| `192.168.15.0/24` | IoT VLAN | home-k8s |
 
 この private route は DNS レコードを作らない。
 WARP client profile は Split Tunnel include mode でこれらの CIDR と必要な Zero Trust hostnames を WARP に入れる。
@@ -77,7 +77,7 @@ WARP 接続済み端末から `192.168.x.x` 宛の TCP / UDP 通信を Cloudflar
 | リソース | 内容 |
 |---|---|
 | `cloudflare_zero_trust_device_default_profile.default_warp` | default WARP client profile を `warp` mode で管理し、Split Tunnel include も同じ profile 内で設定 |
-| `cloudflare_zero_trust_device_default_profile_local_domain_fallback.default_warp` | `miutaku.internal` を CoreDNS (`192.168.20.201`) へ向ける |
+| `cloudflare_zero_trust_device_default_profile_local_domain_fallback.default_warp` | `miutaku.internal` を CoreDNS (`192.168.11.201`) へ向ける |
 | `cloudflare_zero_trust_gateway_settings.account` | Gateway protocol detection と TLS decrypt 設定 |
 | `cloudflare_zero_trust_device_settings.account` | Device settings の Gateway proxy / UDP proxy / root CA 配布設定 |
 
@@ -250,9 +250,8 @@ terraform output  # または TFC UI から確認
 
 ```bash
 ssh root@192.168.0.115
-ssh miutaku@192.168.20.126
-curl -k https://192.168.20.250:8007
-showmount -e 192.168.20.192
+curl -k https://192.168.11.250:8007
+showmount -e 192.168.11.192
 upsc ups-a@192.168.10.112
 ```
 
@@ -280,7 +279,7 @@ WARP client profile、Split Tunnel、Gateway proxy、Local Domain Fallback は `
 - WARP client profile は default profile として `service_mode_v2.mode = "warp"` を設定する
 - Split Tunnelはdefault profileのincludeに`home_k8s_private_routes`のCIDRとZero Trust / Access hostnamesを入れ、WARP経由にする
 - Gateway proxy は TCP / UDP を有効化し、TLS decrypt と root CA 配布は無効化する
-- `miutaku.internal` は Local Domain Fallback で CoreDNS (`192.168.20.201`) に向ける
+- `miutaku.internal` は Local Domain Fallback で CoreDNS (`192.168.11.201`) に向ける
 - client の mode 切替は無効化しつつ、organization からの離脱と client switch はロックしない
 
 `zero_trust_team_name` から `<team>.cloudflareaccess.com` を include hosts に入れる。
@@ -320,7 +319,7 @@ CNAME の `proxied = true` のため、実際の tunnel IP は隠蔽される。
 ### `*.miutaku.internal` が解決できない
 
 WARP 接続中の DNS は Gateway 側で解決される。
-`miutaku.internal` は `cloudflare_zero_trust_device_default_profile_local_domain_fallback.default_warp` で CoreDNS (`192.168.20.201`) へ向ける。
+`miutaku.internal` は `cloudflare_zero_trust_device_default_profile_local_domain_fallback.default_warp` で CoreDNS (`192.168.11.201`) へ向ける。
 
 
 Loockit公開APIは専用Tunnel `loockit-independent-managed-by-tf`を使い、connectorは

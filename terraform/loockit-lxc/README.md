@@ -4,8 +4,8 @@ LoockitをTalos kernelから分離し、各Proxmox hostのBluetooth adapterを�
 
 | host | CT | IP | role |
 |---|---:|---|---|
-| pve-x570 | 12902 | 192.168.20.133 | Lease leaderまたはstandby |
-| pve-b550m | 12903 | 192.168.20.134 | Lease leaderまたはstandby |
+| pve-x570 | 12902 | 192.168.11.133 | Lease leaderまたはstandby |
+| pve-b550m | 12903 | 192.168.11.134 | Lease leaderまたはstandby |
 
 Bluetooth HCIとBlueZはProxmox hostが所有する。`xdg-dbus-proxy`で`org.bluez`だけを許可した
 D-Bus socketを非特権LXCへread-only bindし、Loockit OCIから利用する。LXCへraw USB device、

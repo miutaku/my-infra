@@ -24,7 +24,7 @@ spec:
             - name: TUYA_DEVICE_NAME
               value: desk
             - name: TUYA_DEVICE_IP
-              value: 192.168.40.233
+              value: 192.168.15.233
             - name: TUYA_DEVICE_ID
               valueFrom:
                 secretKeyRef:
@@ -91,7 +91,7 @@ spec:
             - name: TUYA_DEVICE_NAME
               value: refrigerator
             - name: TUYA_DEVICE_IP
-              value: 192.168.40.234
+              value: 192.168.15.234
             - name: TUYA_DEVICE_ID
               valueFrom:
                 secretKeyRef:
@@ -158,7 +158,7 @@ spec:
             - name: TUYA_DEVICE_NAME
               value: washing-machine
             - name: TUYA_DEVICE_IP
-              value: 192.168.40.235
+              value: 192.168.15.235
             - name: TUYA_DEVICE_ID
               valueFrom:
                 secretKeyRef:
@@ -225,7 +225,7 @@ spec:
             - name: TUYA_DEVICE_NAME
               value: bedside
             - name: TUYA_DEVICE_IP
-              value: 192.168.40.236
+              value: 192.168.15.236
             - name: TUYA_DEVICE_ID
               valueFrom:
                 secretKeyRef:
@@ -292,7 +292,7 @@ spec:
             - name: TUYA_DEVICE_NAME
               value: entrance
             - name: TUYA_DEVICE_IP
-              value: 192.168.40.237
+              value: 192.168.15.237
             - name: TUYA_DEVICE_ID
               valueFrom:
                 secretKeyRef:

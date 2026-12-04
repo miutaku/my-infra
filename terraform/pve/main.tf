@@ -109,7 +109,7 @@ module "pbs" {
   }
   # Limit S3 cache writes to avoid contention with control-plane disks.
   data_disk_write_mbps = 8
-  vlan_tag             = 11 # VLAN 11 (192.168.20.0/24, infra)。PVE から PBS:8007 へ到達させる
+  vlan_tag             = 11 # VLAN 11 (192.168.11.0/24, infra)。PVE から PBS:8007 へ到達させる
   cloudinit_storage    = "local-zfs"
 }
 

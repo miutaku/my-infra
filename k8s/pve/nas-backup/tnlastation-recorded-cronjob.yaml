@@ -59,7 +59,7 @@ spec:
                 defaultMode: 0555
             - name: recorded
               nfs:
-                server: 192.168.20.192
+                server: 192.168.11.192
                 path: /mnt/raid1_case/recorded
                 readOnly: true
             - name: tmp

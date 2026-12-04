@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           failed=0
-          for host in 192.168.20.132 192.168.20.142; do
+          for host in 192.168.11.132 192.168.11.142; do
             echo "Mirakurun host: $host"
             if ! curl -fsS --connect-timeout 5 --max-time 15 "http://$host:40772/api/status" |
               jq '{version,process:{arch:.process.arch,platform:.process.platform,versions:.process.versions},errorCount,timerAccuracy}'; then

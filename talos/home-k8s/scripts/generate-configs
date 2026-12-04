@@ -15,7 +15,7 @@ set +a
 for name in TALOS_CLUSTER_NAME TALOS_VERSION KUBERNETES_VERSION SCHEMATIC_ID INSTALLER_DIGEST TALOS_ENDPOINT TALOS_INSTALL_DISK; do
   [[ -n "${!name:-}" ]] || { echo "${name} is required" >&2; exit 1; }
 done
-[[ "${TALOS_ENDPOINT}" == "https://192.168.20.228:6443" ]] || {
+[[ "${TALOS_ENDPOINT}" == "https://192.168.11.228:6443" ]] || {
   echo "refusing unexpected production API endpoint ${TALOS_ENDPOINT}" >&2; exit 1;
 }
 [[ "${TALOS_INSTALL_DISK}" == "/dev/sda" ]] || { echo "expected /dev/sda system disk" >&2; exit 1; }

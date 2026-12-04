@@ -37,24 +37,24 @@
       192.168.10.241  nanokvm-02.miutaku.internal
 
       # VLAN 20: サーバネットワーク
-      192.168.20.101  dev-app-server.miutaku.internal
-      192.168.20.135  lb-01.miutaku.internal
-      192.168.20.136  lb-02.miutaku.internal
-      192.168.20.191  nas-01.miutaku.internal
-      192.168.20.192  nas-02.miutaku.internal
-      192.168.20.204  magic-mirror.miutaku.internal
-      192.168.20.210  tnlastation.miutaku.internal
-      192.168.20.215  tnlastation-staging.miutaku.internal
-      192.168.20.228  home-k8s-vip.miutaku.internal
-      192.168.20.250  pbs-01.miutaku.internal
+      192.168.11.101  dev-app-server.miutaku.internal
+      192.168.11.135  lb-01.miutaku.internal
+      192.168.11.136  lb-02.miutaku.internal
+      192.168.11.191  nas-01.miutaku.internal
+      192.168.11.192  nas-02.miutaku.internal
+      192.168.11.204  magic-mirror.miutaku.internal
+      192.168.11.210  tnlastation.miutaku.internal
+      192.168.11.215  tnlastation-staging.miutaku.internal
+      192.168.11.228  home-k8s-vip.miutaku.internal
+      192.168.11.250  pbs-01.miutaku.internal
 
       # VLAN 30: クライアントネットワーク
-      192.168.30.210  gaming-pc.miutaku.internal
-      192.168.30.211  work-windows.miutaku.internal
+      192.168.20.210  gaming-pc.miutaku.internal
+      192.168.20.211  work-windows.miutaku.internal
 
       # VLAN 40: IoT ネットワーク
-      192.168.40.110   smart-display.miutaku.internal
-      192.168.40.120   tv.miutaku.internal
+      192.168.15.110   smart-display.miutaku.internal
+      192.168.15.120   tv.miutaku.internal
 
       fallthrough
     }

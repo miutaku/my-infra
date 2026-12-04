@@ -13,6 +13,6 @@ ports:
     port: 40772
 endpoints:
   - addresses:
-      - 192.168.20.132
+      - 192.168.11.132
     conditions:
       ready: true

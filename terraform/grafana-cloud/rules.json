@@ -1518,7 +1518,7 @@
   {
     "id": "api-vip-ownership",
     "title": "API VIP must be owned by exactly one control-plane node",
-    "expression": "((sum(home_vip_owned{job=\"home-vip-monitor\",vip=\"192.168.20.228\"}) or vector(0)) != bool 1) or vector(0)",
+    "expression": "((sum(home_vip_owned{job=\"home-vip-monitor\",vip=\"192.168.11.228\"}) or vector(0)) != bool 1) or vector(0)",
     "duration": "1m",
     "severity": "critical",
     "service": "kubernetes",

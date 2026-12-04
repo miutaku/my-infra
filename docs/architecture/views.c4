@@ -11,8 +11,8 @@ views {
     include providers.cloudflare with { description 'Access・Tunnel / 公開入口' }
     include providers.bitwarden with { description '秘密情報の管理・配布' }
     include providers.idrive with { description 'S3互換のバックアップ保存先' }
-    include homeSite.pve.storage.nas1 with { title 'nas-01 / TrueNAS VM69001' description 'runner cache用NFS / VLAN20' }
-    include homeSite.pve.storage.nas2 with { title 'nas-02 / TrueNAS VM69002' description 'アプリ・録画データ用NFS / VLAN20' }
+    include homeSite.pve.storage.nas1 with { title 'nas-01 / TrueNAS VM69001' description 'runner cache用NFS / VLAN11' }
+    include homeSite.pve.storage.nas2 with { title 'nas-02 / TrueNAS VM69002' description 'アプリ・録画データ用NFS / VLAN11' }
     include homeSite.workers with { description 'Talos Linux / arm64' }
     include homeSite.pve with { navigateTo placement }
     include homeSite.network with { navigateTo network }
@@ -139,7 +139,7 @@ views {
   }
   view recording of premises.home.recording {
     title '録画・配信 / PRD・STG'
-    description 'TNLAStation・EPGStationはKubernetes Service名でMirakurun LXCへ接続。PRDは192.168.20.132、STGは192.168.20.142。STG MirakurunのBS/CSはPRDへのfallback。録画領域はnas-02上で分離。'
+    description 'TNLAStation・EPGStationはKubernetes Service名でMirakurun LXCへ接続。PRDは192.168.11.132、STGは192.168.11.142。STG MirakurunのBS/CSはPRDへのfallback。録画領域はnas-02上で分離。'
     include premises.pve
     include premises.home, premises.home.recording, premises.home.recording.epgstation, premises.home.recording.tnlastation, premises.home.recording.tnlastation_staging, premises.pve.tuner_prod, premises.pve.tuner_stg
     include premises.home.recording.tnlastation with { navigateTo recording_prd }

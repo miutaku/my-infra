@@ -19,7 +19,7 @@ privilege escalation でエラーとなる (ansible.netcommon#315, cisco.ios#372
 |---|---|
 | ルーター管理 IP | `192.168.0.254` (GigaEthernet2.0) |
 | 接続方式 | Netmiko SSH (`nec_ix` デバイスタイプ) |
-| DHCPプロファイル | `ix_dhcp_profiles` で管理 (`main`, `vlan10`, `vlan20`, `vlan30`, `vlan40`) |
+| DHCPプロファイル | `ix_dhcp_profiles` で管理 (`main`, `mgmt`, `server`, `iot`, `client`, `work`, `guest`) |
 | シークレット管理 | Bitwarden Secrets Manager (BSM) |
 
 ## セットアップ (初回)
@@ -126,14 +126,14 @@ python3 scripts/configure_dhcp_profiles.py
 | 名前 | VLAN / IX内部番号 | IPv4 |
 |---|---:|---|
 | MGMT | 10 | `192.168.10.0/24` |
-| SERVER | 11 | `192.168.20.0/24` |
-| IOT | 15 | `192.168.40.0/24` |
-| CLIENT | 20 | `192.168.30.0/24` |
-| WORK | 25 | `192.168.32.0/24` |
+| SERVER | 11 | `192.168.11.0/24` |
+| IOT | 15 | `192.168.15.0/24` |
+| CLIENT | 20 | `192.168.20.0/24` |
+| WORK | 25 | `192.168.25.0/24` |
 | GUEST | 31 | `192.168.31.0/24` |
 
 VLAN番号は `GigaEthernet2.N`、dot1qタグ、bridge-group、`BVIN` で揃える。
-既存のIPアドレスとDHCPプロファイル名は維持する。
+タグ付きVLANは、IPv4サブネットの第3オクテットも同じ番号にする。DHCPプロファイル名は用途名の小文字を使う。
 
 ### 仕事用 Wi-Fi
 

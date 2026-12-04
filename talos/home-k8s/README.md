@@ -1,7 +1,7 @@
 # Talos home-k8s production
 
 home-k8sの本番クラスタ。API endpointはTalos内蔵L2 VIP
-`https://192.168.20.228:6443`。VLAN 20にコントロールプレーン3台（`.137`–`.139`）、汎用worker 2台（`.140`、`.141`）、
+`https://192.168.11.228:6443`。VLAN 11にコントロールプレーン3台（`.137`–`.139`）、汎用worker 2台（`.140`、`.141`）、
 ビルド用worker 1台（`.143`）を置く。VLAN 10にはRaspberry Pi 4 worker 2台（`.107`、`.109`）を置く。machine config、PKI、kubeconfigは
 `.generated`だけへ生成し、GitやBSMへ平文保存しない。
 installerはv1.14.1 amd64 manifestのdigestを`cluster.env`で固定し、version更新時は
@@ -30,7 +30,7 @@ Image Factory registryから新digestを再取得する。
 Piは`rpi_generic` schematic `ee21ef4a5ef808a9b7484cc0dda0f25075021691c8c09a276591eedb638ea1f9`
 のTalos v1.14.1 raw imageから起動する。machine configには`patches/worker-rpi4.yaml`と各hostname patchを
 適用し、`qemu-guest-agent`を含めない。両nodeはVLAN 10のDHCP予約を
-維持し、API VIP `192.168.20.228`へroutingする。
+維持し、API VIP `192.168.11.228`へroutingする。
 
 `scripts/label-nodes`はPiへ`hardware.miutaku/model=raspberry-pi-4b`、RAM容量、agent roleを付ける。
 標準の`kubernetes.io/arch=arm64`と合わせ、arm64対応を確認したworkloadの配置制御に利用する。
@@ -39,9 +39,9 @@ PVE/RPiは標準で同じ配置候補とし、RPiの一律な`workload.miutaku/a
 `scripts/label-nodes`は既存のこのtaintも除去する。他のtaintやcontrol-planeの保護は維持する。
 新しいworkloadは全container/initContainerのamd64/arm64対応を確認する。
 CPUやストレージに実際の制約がある場合だけ、理由を記載して個別に指定する。
-全nodeへ`node.miutaku/platform=pve|rpi`、`network.miutaku/l2=vlan20|vlan10`と
+全nodeへ`node.miutaku/platform=pve|rpi`、`network.miutaku/l2=vlan11|vlan10`と
 `topology.miutaku/failure-domain`を付ける。platformラベルによる固定は行わない。
-VLAN 20のMetalLB speakerとWoLは既存のLAN区間を維持するためnetworkラベルで制御する。
+VLAN 11のMetalLB speakerとWoLは既存のLAN区間を維持するためnetworkラベルで制御する。
 HAのreplicaは物理failure domain単位に分散する。schedulerがresource requestを基に配置を選ぶ。
 共有NFSはネットワークストレージなので、NASへの依存だけではPVE固定の理由にしない。
 残る制約と検証方法は[配置方針](../../docs/home-workload-placement.md)を参照。
@@ -73,8 +73,8 @@ kexecだけでなく一度QEMU VMを完全停止・起動する必要がある�
 
 ## Re:Venter のビルド用 worker
 
-`worker-05-talos-home-pve-amd64` は `pve-home` workspace の VM `13006` で、VLAN 20 の
-DHCP 予約 `192.168.20.143` を使用する。VMは停止状態で作成し、DHCP予約を反映してから
+`worker-05-talos-home-pve-amd64` は `pve-home` workspace の VM `13006` で、VLAN 11 の
+DHCP 予約 `192.168.11.143` を使用する。VMは停止状態で作成し、DHCP予約を反映してから
 ISOで起動する。すでに稼働しているcluster用の `.generated/worker.yaml` へ
 `patches/worker-05-build.yaml` を適用し、
 `machine.install.image` を `cluster.env` に従って

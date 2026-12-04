@@ -9,7 +9,7 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/recorded
   mountOptions:
     - nfsvers=4.1
@@ -42,7 +42,7 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/drop
   mountOptions:
     - nfsvers=4.1
@@ -75,7 +75,7 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    server: 192.168.20.192
+    server: 192.168.11.192
     path: /mnt/raid1_case/thumbnail
   mountOptions:
     - nfsvers=4.1

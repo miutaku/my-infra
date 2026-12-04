@@ -42,8 +42,8 @@ ix_system_services:
 
 # グローバルレベルの ip dhcp binding (BVI に binding がない VLAN 向け)
 ix_dhcp_global_bindings:
-  - "vlan40"  # BVI15 は bridge-group 4 binding が不安定なためグローバルで管理
-  - "guest"   # BVI31 はグローバル binding で DHCP を提供
+  - "iot"  # BVI15 は bridge-group 4 binding が不安定なためグローバルで管理
+  - "guest"  # BVI31 はグローバル binding で DHCP を提供
 
 # UTM グループ (NEC IX の utm group 設定)
 ix_utm_groups:
@@ -159,7 +159,7 @@ ix_dhcp_profiles:
     assignable_range: "192.168.0.1 192.168.0.50"
     domain_name: "miutaku.internal"
     dns_server:
-      - "192.168.20.201"  # CoreDNS (primary)
+      - "192.168.11.201"  # CoreDNS (primary)
       - "192.168.0.254"   # BVI (secondary)
     fixed_assignments:
       - { ip: "192.168.0.115", mac: "70:85:c2:da:b6:e1" } # pve-x570
@@ -171,8 +171,8 @@ ix_dhcp_profiles:
   # ------------------------------------------------------------------
   # Work の DHCP binding / DNS は会社の許可先と経路を確認後に設定する。
   - name: "work"
-    assignable_range: "192.168.32.10 192.168.32.99"
-    default_gateway: "192.168.32.254"
+    assignable_range: "192.168.25.10 192.168.25.99"
+    default_gateway: "192.168.25.254"
 
   # guest: 来客ネットワーク (192.168.31.0/24) VLAN 31
   # BVI31 に guest-acl (in) を適用し他 VLAN への横断を遮断
@@ -188,11 +188,11 @@ ix_dhcp_profiles:
   # VLAN 10: 管理ネットワーク (192.168.10.0/24)
   # PVE ノード / RPi / nanokvm / CE LINK NIC
   # ------------------------------------------------------------------
-  - name: "vlan10"
+  - name: "mgmt"
     assignable_range: "192.168.10.1 192.168.10.50"
     domain_name: "miutaku.internal"
     dns_server:
-      - "192.168.20.201"  # CoreDNS (primary)
+      - "192.168.11.201"  # CoreDNS (primary)
       - "192.168.10.254"  # BVI10 (secondary)
     fixed_assignments:
       - { ip: "192.168.10.107", mac: "dc:a6:32:f4:3e:e7" } # retired RPi4 2GB（lease削除承認待ち）
@@ -209,80 +209,80 @@ ix_dhcp_profiles:
       - { ip: "192.168.10.252", mac: "18:e8:29:b3:48:f7" } # US-8-60W (VLAN10 mgmt)
 
   # ------------------------------------------------------------------
-  # VLAN 11: サーバネットワーク (192.168.20.0/24)
+  # VLAN 11: サーバネットワーク (192.168.11.0/24)
   # VMサーバ / home-k8s / NAS
-  # MetalLB プール: 192.168.20.200-226
-  # Keepalived VIP:  192.168.20.227
+  # MetalLB プール: 192.168.11.200-226
+  # Keepalived VIP:  192.168.11.227
   # ------------------------------------------------------------------
-  - name: "vlan20"
-    assignable_range: "192.168.20.1 192.168.20.50"
+  - name: "server"
+    assignable_range: "192.168.11.1 192.168.11.50"
     domain_name: "miutaku.internal"
     dns_server:
-      - "192.168.20.201"  # CoreDNS (primary)
-      - "192.168.20.254"  # BVI20 (secondary)
+      - "192.168.11.201"  # CoreDNS (primary)
+      - "192.168.11.254"  # BVI11 (secondary)
     fixed_assignments:
-      - { ip: "192.168.20.101", mac: "52:54:00:25:01:01" } # dev-app-server
-      - { ip: "192.168.20.132", mac: "bc:24:11:be:a0:30" } # Mirakurun LXC (PT3 via Proxmox host)
-      - { ip: "192.168.20.133", mac: "bc:24:11:be:a0:31" } # Loockit LXC (Bluetooth via Proxmox host)
-      - { ip: "192.168.20.135", mac: "bc:24:11:ad:44:01" } # lb-01
-      - { ip: "192.168.20.136", mac: "bc:24:11:ad:44:02" } # lb-02
-      - { ip: "192.168.20.137", mac: "02:54:00:13:00:01" } # Talos home-k8s control plane 01
-      - { ip: "192.168.20.138", mac: "02:54:00:13:00:02" } # Talos home-k8s control plane 02
-      - { ip: "192.168.20.139", mac: "02:54:00:13:00:03" } # Talos home-k8s control plane 03
-      - { ip: "192.168.20.140", mac: "02:54:00:13:00:04" } # Talos home-k8s worker 01
-      - { ip: "192.168.20.141", mac: "02:54:00:13:00:05" } # Talos home-k8s worker 02
-      - { ip: "192.168.20.142", mac: "bc:24:11:be:a0:33" } # Mirakurun staging LXC (PX-S1UD)
-      - { ip: "192.168.20.143", mac: "02:54:00:13:00:06" } # Talos home-k8s build worker 05
-      - { ip: "192.168.20.191", mac: "52:54:00:24:99:02" } # nas-01 (TrueNAS Scale)
-      - { ip: "192.168.20.192", mac: "52:54:00:24:99:01" } # nas-02 (TrueNAS Scale)
-      - { ip: "192.168.20.250", mac: "bc:24:11:b5:00:01" } # PBS VM
+      - { ip: "192.168.11.101", mac: "52:54:00:25:01:01" } # dev-app-server
+      - { ip: "192.168.11.132", mac: "bc:24:11:be:a0:30" } # Mirakurun LXC (PT3 via Proxmox host)
+      - { ip: "192.168.11.133", mac: "bc:24:11:be:a0:31" } # Loockit LXC (Bluetooth via Proxmox host)
+      - { ip: "192.168.11.135", mac: "bc:24:11:ad:44:01" } # lb-01
+      - { ip: "192.168.11.136", mac: "bc:24:11:ad:44:02" } # lb-02
+      - { ip: "192.168.11.137", mac: "02:54:00:13:00:01" } # Talos home-k8s control plane 01
+      - { ip: "192.168.11.138", mac: "02:54:00:13:00:02" } # Talos home-k8s control plane 02
+      - { ip: "192.168.11.139", mac: "02:54:00:13:00:03" } # Talos home-k8s control plane 03
+      - { ip: "192.168.11.140", mac: "02:54:00:13:00:04" } # Talos home-k8s worker 01
+      - { ip: "192.168.11.141", mac: "02:54:00:13:00:05" } # Talos home-k8s worker 02
+      - { ip: "192.168.11.142", mac: "bc:24:11:be:a0:33" } # Mirakurun staging LXC (PX-S1UD)
+      - { ip: "192.168.11.143", mac: "02:54:00:13:00:06" } # Talos home-k8s build worker 05
+      - { ip: "192.168.11.191", mac: "52:54:00:24:99:02" } # nas-01 (TrueNAS Scale)
+      - { ip: "192.168.11.192", mac: "52:54:00:24:99:01" } # nas-02 (TrueNAS Scale)
+      - { ip: "192.168.11.250", mac: "bc:24:11:b5:00:01" } # PBS VM
 
   # ------------------------------------------------------------------
-  # VLAN 20: クライアントネットワーク (192.168.30.0/24)
+  # VLAN 20: クライアントネットワーク (192.168.20.0/24)
   # PC / Windows VM / 謎NIC 類
   # ------------------------------------------------------------------
-  - name: "vlan30"
-    assignable_range: "192.168.30.1 192.168.30.200"
+  - name: "client"
+    assignable_range: "192.168.20.1 192.168.20.200"
     domain_name: "miutaku.internal"
     dns_server:
-      - "192.168.20.201"  # CoreDNS (primary)
-      - "192.168.30.254"  # BVI30 (secondary)
+      - "192.168.11.201"  # CoreDNS (primary)
+      - "192.168.20.254"  # BVI20 (secondary)
     fixed_assignments:
-      - { ip: "192.168.30.210", mac: "9c:6b:00:96:87:c6" } # gaming-pc
-      - { ip: "192.168.30.211", mac: "52:54:00:8c:83:18" } # windows-11-work VM
-      - { ip: "192.168.30.222", mac: "00:22:cf:ed:a9:7a" } # PLANEX NIC
-      - { ip: "192.168.30.223", mac: "cc:e1:d5:40:32:d2" } # BUFFALO NIC
-      - { ip: "192.168.30.224", mac: "00:e0:4d:ac:58:ec" } # 謎NIC
-      - { ip: "192.168.30.250", mac: "b8:27:eb:10:65:f8" } # RPiB eth0 / hostname: wol-pi / working: wol-relay and tailscale client
+      - { ip: "192.168.20.210", mac: "9c:6b:00:96:87:c6" } # gaming-pc
+      - { ip: "192.168.20.211", mac: "52:54:00:8c:83:18" } # windows-11-work VM
+      - { ip: "192.168.20.222", mac: "00:22:cf:ed:a9:7a" } # PLANEX NIC
+      - { ip: "192.168.20.223", mac: "cc:e1:d5:40:32:d2" } # BUFFALO NIC
+      - { ip: "192.168.20.224", mac: "00:e0:4d:ac:58:ec" } # 謎NIC
+      - { ip: "192.168.20.250", mac: "b8:27:eb:10:65:f8" } # RPiB eth0 / hostname: wol-pi / working: wol-relay and tailscale client
 
   # ------------------------------------------------------------------
-  # VLAN 15: IoT ネットワーク (192.168.40.0/24)
+  # VLAN 15: IoT ネットワーク (192.168.15.0/24)
   # ゲーム機 / TV / スマートホーム
   # ------------------------------------------------------------------
-  - name: "vlan40"
-    assignable_range: "192.168.40.1 192.168.40.100"
+  - name: "iot"
+    assignable_range: "192.168.15.1 192.168.15.100"
     domain_name: "miutaku.internal"
-    default_gateway: "192.168.40.254"
+    default_gateway: "192.168.15.254"
     dns_server:
-      - "192.168.20.201"  # CoreDNS (primary)
-      - "192.168.40.254"  # BVI15 (secondary)
+      - "192.168.11.201"  # CoreDNS (primary)
+      - "192.168.15.254"  # BVI15 (secondary)
     fixed_assignments:
-      - { ip: "192.168.40.111", mac: "04:03:d6:db:e6:65" } # Nintendo Switch
-      - { ip: "192.168.40.110", mac: "52:54:00:99:00:01" } # DisplayLink kiosk VM
-      - { ip: "192.168.40.120", mac: "40:1a:58:42:38:18" } # Sony BRAVIA TV Wi-Fi
-      - { ip: "192.168.40.121", mac: "88:c9:e8:db:30:81" } # Sony BRAVIA TV wired
-      - { ip: "192.168.40.141", mac: "00:1b:7a:c8:e4:88" } # Wii NIC
-      - { ip: "192.168.40.228", mac: "1c:90:ff:88:39:33" } # smart remocon
-      - { ip: "192.168.40.229", mac: "3c:61:05:ce:9c:15" } # ceiling light
-      - { ip: "192.168.40.230", mac: "94:e0:d6:67:7f:fb" } # security camera
-      - { ip: "192.168.40.231", mac: "38:56:10:c7:a3:e9" } # SESAME WiFi module
-      - { ip: "192.168.40.232", mac: "38:2c:e5:6d:5e:65" } # Tuya 16A smart plug (UPS)
-      - { ip: "192.168.40.233", mac: "e4:ae:e4:95:78:7d" } # Tuya 16A smart plug (desk)
-      - { ip: "192.168.40.234", mac: "e4:ae:e4:98:b5:a7" } # Tuya 16A smart plug (refrigerator)
-      - { ip: "192.168.40.235", mac: "e4:ae:e4:95:60:4c" } # Tuya 16A smart plug (washing machine)
-      - { ip: "192.168.40.236", mac: "e4:ae:e4:93:ec:6a" } # Tuya 16A smart plug (bedside)
-      - { ip: "192.168.40.237", mac: "e4:ae:e4:98:ae:0b" } # Tuya 16A smart plug (entrance)
-      - { ip: "192.168.40.250", mac: "c0:f8:53:93:0c:29" } # Tuya light sensor
+      - { ip: "192.168.15.111", mac: "04:03:d6:db:e6:65" } # Nintendo Switch
+      - { ip: "192.168.15.110", mac: "52:54:00:99:00:01" } # DisplayLink kiosk VM
+      - { ip: "192.168.15.120", mac: "40:1a:58:42:38:18" } # Sony BRAVIA TV Wi-Fi
+      - { ip: "192.168.15.121", mac: "88:c9:e8:db:30:81" } # Sony BRAVIA TV wired
+      - { ip: "192.168.15.141", mac: "00:1b:7a:c8:e4:88" } # Wii NIC
+      - { ip: "192.168.15.228", mac: "1c:90:ff:88:39:33" } # smart remocon
+      - { ip: "192.168.15.229", mac: "3c:61:05:ce:9c:15" } # ceiling light
+      - { ip: "192.168.15.230", mac: "94:e0:d6:67:7f:fb" } # security camera
+      - { ip: "192.168.15.231", mac: "38:56:10:c7:a3:e9" } # SESAME WiFi module
+      - { ip: "192.168.15.232", mac: "38:2c:e5:6d:5e:65" } # Tuya 16A smart plug (UPS)
+      - { ip: "192.168.15.233", mac: "e4:ae:e4:95:78:7d" } # Tuya 16A smart plug (desk)
+      - { ip: "192.168.15.234", mac: "e4:ae:e4:98:b5:a7" } # Tuya 16A smart plug (refrigerator)
+      - { ip: "192.168.15.235", mac: "e4:ae:e4:95:60:4c" } # Tuya 16A smart plug (washing machine)
+      - { ip: "192.168.15.236", mac: "e4:ae:e4:93:ec:6a" } # Tuya 16A smart plug (bedside)
+      - { ip: "192.168.15.237", mac: "e4:ae:e4:98:ae:0b" } # Tuya 16A smart plug (entrance)
+      - { ip: "192.168.15.250", mac: "c0:f8:53:93:0c:29" } # Tuya light sensor
 
 # ---------------------------------------------------------------------------
 # DHCPv6
@@ -334,6 +334,7 @@ ix_vlan_legacy_interfaces:
   - BVI4
   - BVI5
   - BVI30
+ix_vlan_legacy_dhcp_profiles: [vlan10, vlan20, vlan30, vlan40]
 ix_vlan_cutover_interfaces:
   - GigaEthernet2.11
   - GigaEthernet2.15
@@ -379,7 +380,7 @@ ix_interfaces:
 
   - name: "BVI25"
     description: "WORK"
-    ip_address: "192.168.32.254/24"
+    ip_address: "192.168.25.254/24"
     ip_filter_in: { seq: 1, list: "work-quarantine" }
     ip_filter_out: { seq: 1, list: "work-quarantine" }
     bridge_group: 25
@@ -437,29 +438,29 @@ ix_interfaces:
   - name: "BVI10"
     description: "MGMT"
     ip_address: "192.168.10.254/24"
-    ip_dhcp_binding: "vlan10"
+    ip_dhcp_binding: "mgmt"
     bridge_group: 10
     http_server_ip_enable: true
     shutdown: false
 
   - name: "BVI11"
     description: "SERVER"
-    ip_address: "192.168.20.254/24"
-    ip_dhcp_binding: "vlan20"
+    ip_address: "192.168.11.254/24"
+    ip_dhcp_binding: "server"
     bridge_group: 11
     shutdown: false
 
   - name: "BVI20"
     description: "CLIENT"
-    ip_address: "192.168.30.254/24"
-    ip_dhcp_binding: "vlan30"
+    ip_address: "192.168.20.254/24"
+    ip_dhcp_binding: "client"
     bridge_group: 20
     shutdown: false
 
   - name: "BVI15"
     description: "IOT"
-    ip_address: "192.168.40.254/24"
-    # ip_dhcp_binding はグローバルの "ip dhcp binding vlan40" で代替
+    ip_address: "192.168.15.254/24"
+    # ip_dhcp_binding はグローバルの "ip dhcp binding iot" で代替
     bridge_group: 15
     shutdown: false
 

@@ -17,7 +17,7 @@ import urllib.request
 spec = importlib.util.spec_from_file_location('migration', Path(__file__).with_name('migrate-loockit-coordinator.py'))
 migration = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(migration)
-CIDRS = ['192.168.20.228/32', '192.168.20.137/32', '192.168.20.138/32', '192.168.20.139/32',
+CIDRS = ['192.168.11.228/32', '192.168.11.137/32', '192.168.11.138/32', '192.168.11.139/32',
          '10.244.0.0/16', '10.96.0.0/12']
 
 
@@ -71,7 +71,7 @@ def main():
                 migration.remote(host, base + ['add', 'prohibit', cidr])
                 changed.append((host, base, cidr))
             blocked = migration.remote(host, ['pct', 'exec', host[1], '--', 'docker', 'exec', 'loockit', 'python3', '-c',
-                "import socket; s=socket.socket(); s.settimeout(2); print(s.connect_ex(('192.168.20.228',6443)) != 0)"]).strip()
+                "import socket; s=socket.socket(); s.settimeout(2); print(s.connect_ex(('192.168.11.228',6443)) != 0)"]).strip()
             if blocked != 'True':
                 raise RuntimeError('Kubernetes isolation was not effective')
         deadline = time.monotonic() + 40

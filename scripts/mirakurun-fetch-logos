@@ -14,7 +14,7 @@
 #   ./scripts/mirakurun-fetch-logos --max-wait 1800 # 1chあたりの上限を延ばす
 #
 # 環境変数:
-#   MIRAKURUN_URL   既定 http://192.168.20.203:40772
+#   MIRAKURUN_URL   既定 http://192.168.11.203:40772
 #
 # 録画との競合を避けるため最低優先度 (X-Mirakurun-Priority: 0) で受信する。
 # EPGStation は recPriority: 2 / conflictPriority: 1 で録画するため、録画が始まれば
@@ -22,7 +22,7 @@
 # Mirakurun の仕様上 priority の最小値は 0 で、負値は HTTP 400 になる。
 set -euo pipefail
 
-MIRAKURUN_URL="${MIRAKURUN_URL:-http://192.168.20.203:40772}"
+MIRAKURUN_URL="${MIRAKURUN_URL:-http://192.168.11.203:40772}"
 MAX_WAIT=900          # 1チャンネルあたりの上限秒
 POLL=30               # 取得状況の確認間隔
 MAX_PASS=3            # 全体を回す最大回数

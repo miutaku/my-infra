@@ -137,7 +137,7 @@
 
     - name: Wait for staging Mirakurun API
       ansible.builtin.uri:
-        url: http://192.168.20.142:40772/api/version
+        url: http://192.168.11.142:40772/api/version
         status_code: 200
       register: api_health
       retries: 30

@@ -9,7 +9,7 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    server: 192.168.20.191
+    server: 192.168.11.191
     path: /mnt/raid1_case/arc-runner-cache
   mountOptions:
     - nfsvers=4.1

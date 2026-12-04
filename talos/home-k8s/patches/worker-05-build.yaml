@@ -2,7 +2,7 @@ machine:
   nodeLabels:
     node.miutaku/platform: pve
     node.miutaku/role: build
-    network.miutaku/l2: vlan20
+    network.miutaku/l2: vlan11
     topology.miutaku/proxmox-node: pve-b550m
     topology.miutaku/failure-domain: pve-b550m
     workload.miutaku/reventer-build: "true"
