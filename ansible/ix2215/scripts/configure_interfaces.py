@@ -14,14 +14,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "lib"))
 from ix_connect import connect, get_running_config, emit
 
 
-# These command arguments are sourced from Bitwarden Secrets Manager.
-SENSITIVE_COMMANDS = {
-    "interface GigaEthernet2.0": ("ipv6 interface-identifier ",),
-    "interface Tunnel0.0": ("tunnel destination ", "ip address "),
-    "interface Tunnel2.0": ("ip address ", "ikev2 peer "),
-}
-
-
 def get_interface_block(running: str, iface_name: str) -> str:
     """running-config から特定インターフェースのブロックのみ抽出する。
 
@@ -125,29 +117,30 @@ def main() -> None:
         running = get_running_config(conn)
 
     missing_blocks: list[tuple[str, list[str]]] = []
+    diff: list[str] = []
 
     for iface in ifaces:
         lines = iface_lines(iface)
         iface_block = get_interface_block(running, iface["name"])
         configured = {line.strip() for line in iface_block.splitlines()}
-        missing = [line for line in lines if line.strip() not in configured]
+        redacted_iface = {
+            **iface,
+            **{field: "[redacted]" for field in iface.get("sensitive_fields", []) if iface.get(field)},
+        }
+        missing = []
+        display_lines = []
+        for line, display_line in zip(lines, iface_lines(redacted_iface), strict=True):
+            if line.strip() not in configured:
+                missing.append(line)
+                display_lines.append(f"  + {display_line.strip()}")
         if missing:
-            missing_blocks.append((f"interface {iface['name']}", missing))
+            name = f"interface {iface['name']}"
+            missing_blocks.append((name, missing))
+            diff.extend([f"{name}:", *display_lines])
 
     if not missing_blocks:
         emit(False, dry_run, "Interfaces already configured")
         return
-
-    diff = []
-    for name, lines in missing_blocks:
-        diff.append(f"{name}:")
-        for line in lines:
-            command = line.strip()
-            for prefix in SENSITIVE_COMMANDS.get(name, ()):
-                if command.startswith(prefix):
-                    command = f"{prefix}[redacted]"
-                    break
-            diff.append(f"  + {command}")
 
     if dry_run:
         emit(True, True, f"Would update {len(missing_blocks)} block(s)", diff)

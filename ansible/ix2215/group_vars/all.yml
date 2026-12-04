@@ -349,6 +349,7 @@ ix_interfaces:
     shutdown: true
 
   - name: "GigaEthernet2.0"
+    sensitive_fields: [ipv6_interface_identifier]
     description: "MainLAN_AP_trunk_untag"
     ip_address: "192.168.0.254/24"
     ip_dhcp_binding: "main"
@@ -447,6 +448,7 @@ ix_interfaces:
     shutdown: false
 
   - name: "Tunnel0.0"
+    sensitive_fields: [tunnel_destination, ip_address]
     tunnel_mode: "4-over-6"
     tunnel_destination: "{{ ix2215_tunnel_dest.stdout | trim }}"
     tunnel_source: "GigaEthernet2.0"
@@ -474,6 +476,7 @@ ix_interfaces:
   # OCI Site-to-Site VPN (IKEv2 IPSec)
   # terraform apply 後に ix_vpn_oci の oci_tunnel_ip と cpe_inside_ip を確定させてから実行すること
   - name: "Tunnel2.0"
+    sensitive_fields: [ip_address, ikev2_peer]
     tunnel_mode: "ipsec-ikev2"
     ip_address: "{{ ix_vpn_oci.cpe_inside_ip }}"
     ip_tcp_adjust_mss: "auto"
