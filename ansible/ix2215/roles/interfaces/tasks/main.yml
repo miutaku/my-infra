@@ -14,3 +14,10 @@
   failed_when: "'failed=true' in result.stdout or result.rc != 0"
   check_mode: false
   no_log: true
+
+- name: Show interface result
+  ansible.builtin.debug:
+    msg:
+      status: "{{ ('Would update' if ansible_check_mode else 'Updated') if result.changed else 'Already configured' }}"
+      interfaces: >-
+        {{ result.stdout | regex_findall('(?m)^interface ([A-Za-z0-9.:-]+):$') }}
