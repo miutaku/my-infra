@@ -113,7 +113,7 @@ export function generateCatalog(root){
  if(routes.some(route=>route.owner==='my-infra'&&route.trafficKind==='runtime'))routeLinks.push('external.edge.tunnel .runtime premises.home "認証済みHTTP / Access・mTLS → 内部Service" { #overview }');
  const guestConnections=[];
  const deploymentSource=readFileSync(resolve(root,'docs/architecture/deployment.c4'),'utf8');
- const segments={native1:'native',10:'management',20:'server',30:'client',31:'guest',40:'iot'};
+ const segments={native1:'native',10:'management',11:'server',15:'iot',20:'client',25:'work',31:'guest'};
  // Preserve guest NIC facts and role aggregates. Network memberships project
  // these same guest identities inside the corresponding VLAN boundaries.
  const guests=[];
@@ -133,7 +133,7 @@ export function generateCatalog(root){
  }
  if(mappedGuests!==[...deploymentSource.matchAll(/(?:vm|container) \w+ '/g)].length)throw new Error('Every PVE guest must belong to a role pool');
  guestConnections.push('providers.warp .network homeSite.lan.server "WARP / private CIDR routes・policy" { #vlan }');
- for(const [tag,segment]of Object.entries(segments))guestConnections.push(`homeSite.ix2215 .network homeSite.lan.${segment} ${q(tag==='native1'?'native IF':tag==='40'?'BVI4 / tag40':'BVI'+tag)} { #vlan }`);
+ for(const [tag,segment]of Object.entries(segments))guestConnections.push(`homeSite.ix2215 .network homeSite.lan.${segment} ${q(tag==='native1'?'native IF':'BVI'+tag)} { #vlan }`);
  const dsl=['// Generated from declarations. Edit source files or the curated model, not this file.','model {',...declarations.values(),...extensions,`extend consumers.reventer.definitions { ${routeElements.dedicated.join('\n')} }`,`extend external.edge { component routes \"公開hostname / 設定から抽出\" { component protected \"Access保護のhostname\" { ${routeElements.protected.join('\n')} } component exceptions \"例外 / mTLS専用API\" { ${routeElements.exceptions.join('\n')} } } }`,...routeLinks,...[...grouped].map(([parent,items])=>parent==='consumers.reventer.definitions'?`extend ${parent} {\n${items.join('\n')}\n}`:`extend ${parent} { component resources "リソース定義" {\n${items.join('\n')}\n} }`),'}','deployment {',networkMemberships(root,guests),...guestConnections,...[...deployments.values()].map(({scope,namespace,instances})=>`extend ${scope} { namespace ns_${slug(namespace)} ${q(namespace)} {\n${instances.join('\n')}\n} }`),'}'].join('\n');
  return {dsl,coverage,apps,rows:[...rows,...routes],routeCount:routes.length};
 }

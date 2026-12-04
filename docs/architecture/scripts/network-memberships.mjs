@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {parseAllDocuments} from 'yaml';
 const q=value=>JSON.stringify(String(value));
-const segments={main:'native',mgmt:'management',server:'server',client:'client',guest:'guest',iot:'iot'};
+const segments={main:'native',mgmt:'management',server:'server',client:'client',work:'work',guest:'guest',iot:'iot'};
 // Project NIC memberships from canonical placement into a network perspective.
 // DHCP reservations describe configured assignments, never observed liveness.
 export function networkMemberships(root,guests){

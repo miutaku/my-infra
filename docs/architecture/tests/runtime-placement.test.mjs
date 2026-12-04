@@ -24,13 +24,15 @@ test('recorded Applications and workloads resolve to the home model or their ext
  }
  assert.notEqual('premises.home.platform.cluster_dns','premises.home.dns.coredns');
 });
-test('recorded running Proxmox guests are represented inside one cluster with actual host metadata and NIC tags',()=>{
+test('recorded running Proxmox guests are represented inside one cluster with recorded host metadata and current NIC tags',()=>{
  for(const host of pve.hosts)for(const guest of host.guests){
   const node=Object.values(model.deployments.elements).find(n=>n.metadata?.vmId===String(guest.id));
   assert.ok(node,`Missing running guest ${host.name}/${guest.id}`);
   assert.equal(node.metadata.host,host.name);
   assert.ok(node.id.startsWith(guest.id>=13001&&guest.id<=13003?'homeSite.pve.controlplanes.':'homeSite.pve.'));
-  assert.equal(node.metadata.vlan,String(guest.network[0].tag??'native1'));
+  const recordedVlan=String(guest.network[0].tag??'native1');
+  const currentVlan={20:'11',30:'20',40:'15'}[recordedVlan]??recordedVlan;
+  assert.equal(node.metadata.vlan,currentVlan);
  }
 });
 test('one PVE view contains every VM and LXC, with Talos nested in each VM and no cluster-membership arrows',()=>{

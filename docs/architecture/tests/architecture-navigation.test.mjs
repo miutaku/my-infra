@@ -104,7 +104,7 @@ test('Raspberry Pi workers are summarized, while services and control-plane VMs 
  }
 });
 test('VLAN containment replaces membership lines while every canonical guest and NIC remains available',()=>{
- const segments={native1:'native',10:'management',11:'server',20:'client',30:'client',31:'guest',15:'iot'},view=model.views.vlans;
+ const segments={native1:'native',10:'management',11:'server',20:'client',25:'work',31:'guest',15:'iot'},view=model.views.vlans;
  assert.ok(!view.nodes.some(n=>['vm','container'].includes(n.kind)||n.id.startsWith('homeSite.pve')));
  for(const guest of Object.values(model.deployments.elements).filter(n=>['vm','container'].includes(n.kind))){
   const segment=`homeSite.lan.${segments[guest.metadata.vlan]}`,projection=model.deployments.elements[segment+'.pve'];
@@ -114,8 +114,8 @@ test('VLAN containment replaces membership lines while every canonical guest and
   const nic=Object.values(model.deployments.relations).filter(r=>r.tags?.includes('nic')&&r.source.deployment===guest.id);
   assert.equal(nic.length,1,guest.id);assert.equal(nic[0].target.deployment,segment);
  }
- assert.equal(view.edges.length,7);
- assert.equal(view.edges.filter(e=>e.source==='homeSite.ix2215').length,6);
+ assert.equal(view.edges.length,8);
+ assert.equal(view.edges.filter(e=>e.source==='homeSite.ix2215').length,7);
  assert.equal(view.edges.filter(e=>e.source==='providers.warp'&&e.target==='homeSite.lan.server').length,1);
  for(const name of Object.values(segments))assert.ok(view.nodes.some(n=>n.id===`homeSite.lan.${name}`));
 });
@@ -127,7 +127,7 @@ test('VLAN membership includes physical devices, clients and virtual service add
  assert.equal(elements['homeSite.lan.management.rpi_workers'].metadata.addresses,'192.168.10.107,192.168.10.109');
  assert.equal(elements['homeSite.lan.management.nut'].metadata.addresses,'192.168.10.112,192.168.10.113');
  const config=parse(readFileSync('../../ansible/ix2215/group_vars/all.yml','utf8'));
- const names={main:'native',mgmt:'management',server:'server',client:'client',guest:'guest',iot:'iot'};
+ const names={main:'native',mgmt:'management',server:'server',client:'client',work:'work',guest:'guest',iot:'iot'};
  for(const profile of config.ix_dhcp_profiles){
   const metadata=elements[`homeSite.lan.${names[profile.name]}`].metadata;
   assert.deepEqual(JSON.parse(metadata.dhcpReservations).map(r=>r.ip),(profile.fixed_assignments??[]).map(r=>r.ip));

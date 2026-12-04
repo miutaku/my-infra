@@ -108,7 +108,7 @@ views {
     title 'VLAN / native・タグ・経路'
     description '枠の内側が同じVLAN。物理機器・端末・Service IPと、集約したPVE利用側を表示。PVEをクリックして全VM・CTへ。DHCP予約は設定上の割当であり、接続中端末の一覧ではありません。'
     include homeSite.lan, homeSite.lan.*, homeSite.lan.native.pve, homeSite.lan.native.pve_management, homeSite.lan.native.switch, homeSite.lan.native.ap, homeSite.lan.management.rpi_workers, homeSite.lan.management.nut, homeSite.lan.management.kvm, homeSite.lan.management.management_clients, homeSite.lan.server.pve, homeSite.lan.server.service_ips, homeSite.lan.server.vips, homeSite.lan.client.pve, homeSite.lan.client.physical_clients, homeSite.lan.client.wol, homeSite.lan.guest.clients, homeSite.lan.iot.pve, homeSite.lan.iot.av, homeSite.lan.iot.smart_home, homeSite.ix2215, providers.warp
-    exclude homeSite.lan.native.native, homeSite.lan.management.management, homeSite.lan.server.server, homeSite.lan.client.client, homeSite.lan.guest.guest, homeSite.lan.iot.iot
+    exclude homeSite.lan.native.native, homeSite.lan.management.management, homeSite.lan.server.server, homeSite.lan.client.client, homeSite.lan.work.work, homeSite.lan.guest.guest, homeSite.lan.iot.iot
     include homeSite.ix2215 with { navigateTo network }
     exclude * -> * where tag is not #vlan
     autoLayout TopBottom 60 40

@@ -5,6 +5,7 @@ model {
       component management 'VLAN10 / 192.168.10.0/24'
       component server 'VLAN11 / 192.168.11.0/24'
       component client 'VLAN20 / 192.168.20.0/24'
+      component work 'VLAN25 / WORK' { description 'IX の WORK インターフェースは初期状態で停止。' }
       component guest 'VLAN31 / guest' { description '他VLANへの通信は不可。全VLAN間を到達可能として描かない。' }
       component iot 'VLAN15 / 192.168.15.0/24'
     }
@@ -120,13 +121,13 @@ model {
   }
   extend premises.hardware.network {
     component router 'IX2215 / ルーター・VLAN間ACL' { description 'GigaEthernet2: native1、tagged10/11/15/20/25/31。GUESTの他VLAN横断は拒否。WORKは停止状態。' link https://github.com/miutaku/my-infra/blob/main/ansible/ix2215/group_vars/all.yml 'VLAN・ACL定義' }
-    component switch 'US-8-60W / 管理スイッチ' { description 'Port4はnative VLAN30、Port5/6/7はnative VLAN10でtaggedを遮断。uplinkはnative1とtagged VLANを運ぶ。管理IPは192.168.0.252。' link https://github.com/miutaku/my-infra/blob/main/docs/architecture/evidence/network.md '稼働確認・根拠' }
+    component switch 'US-8-60W / 管理スイッチ' { description 'Port4はnative VLAN20、Port5/6/7はnative VLAN10でtaggedを遮断。uplinkはnative1とtagged VLANを運ぶ。管理IPは192.168.0.252。' link https://github.com/miutaku/my-infra/blob/main/docs/architecture/evidence/network.md '稼働確認・根拠' }
     component ap 'FS Wi-Fi AP' { description '管理はnative VLAN1 / 192.168.0.253。' link https://github.com/miutaku/my-infra/blob/main/ansible/ix2215/group_vars/all.yml 'DHCP・AP trunk定義' }
     component ethernet '宅内Ethernet / VLAN trunk' { description 'native VLAN1と802.1QタグVLANを運ぶ宅内LAN。' }
   }
   extend premises.pve.x570 { component bridge 'enp7s0 / vmbr0' { description 'PVE管理はnative1。ゲストNICはtag20/30。vmbr0v20/v30/v40のサブインターフェースを利用。' } }
   extend premises.pve.b550m { component bridge 'enp6s0 / vmbr0' { description 'PVE管理はnative1。ゲストNICはtag20/40。vmbr0v20/v30/v40のサブインターフェースを利用。' } }
-  extend premises.pve { component windows 'Windows作業VM60000 / IaC管理外' { description 'pve-x570のWindows VM。VLAN30。' link https://github.com/miutaku/my-infra/blob/main/docs/architecture/evidence/pve-runtime.json '稼働確認' } }
+  extend premises.pve { component windows 'Windows作業VM60000 / IaC管理外' { description 'pve-x570のWindows VM。VLAN20。' link https://github.com/miutaku/my-infra/blob/main/docs/architecture/evidence/pve-runtime.json '稼働確認' } }
   extend premises.hardware.ups {
     component mains '商用AC'
     component surge_a 'UPS A / サージのみ口・非backup'

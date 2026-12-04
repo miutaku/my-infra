@@ -1,8 +1,8 @@
 // Membership is shown by VLAN containment. Only routing crosses boundaries;
-// six ordered fan-out curves and a separate WARP route never cross boxes.
+// ordered fan-out curves and a separate WARP route never cross boxes.
 export function layoutVlans(view,translate){
  const nodes=new Map(view.nodes.map(n=>[n.id,n])),lan=nodes.get('homeSite.lan'),home=nodes.get('homeSite');
- const columns=['native','management','server','client','guest','iot'].map(id=>nodes.get(`homeSite.lan.${id}`));
+ const columns=['native','management','server','client','work','guest','iot'].map(id=>nodes.get(`homeSite.lan.${id}`));
  const width=360,gap=24,leafWidth=312,leafHeight=120;
  Object.assign(lan,{x:32,y:232,width:columns.length*(width+gap)-gap+48});
  const height=Math.max(...columns.map(n=>n.children.length))*(leafHeight+20)+64;
@@ -28,7 +28,7 @@ export function layoutVlans(view,translate){
  const start=[warp.x+warp.width/2,warp.y],end=[server.x+server.width/2,server.y+server.height];
  route.points=[start,[start[0],start[1]-32],[end[0],end[1]+32],end];delete route.controlPoints;
  Object.assign(route.labelBBox,{x:end[0]+12,y:home.y+home.height+24,width:260,height:44});
- if(view.edges.length!==7)throw new Error('VLAN view must contain only six router interfaces and WARP');
+ if(view.edges.length!==columns.length+1)throw new Error('VLAN view must contain one route per router interface and WARP');
  view.bounds={x:0,y:0,width:home.x+home.width+16,height:providers.y+providers.height+16};
  return view;
 }
