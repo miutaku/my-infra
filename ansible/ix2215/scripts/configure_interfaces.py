@@ -65,6 +65,8 @@ def iface_lines(iface: dict) -> list[str]:
         lines.append(f"  ip address {iface['ip_address']}")
     if iface.get("ip_unnumbered"):
         lines.append(f"  ip unnumbered {iface['ip_unnumbered']}")
+    if iface.get("ip_policy_route_map"):
+        lines.append(f"  ip policy route-map {iface['ip_policy_route_map']}")
     if iface.get("ip_dhcp_binding"):
         lines.append(f"  ip dhcp binding {iface['ip_dhcp_binding']}")
     if iface.get("ip_filter_in"):

@@ -106,6 +106,10 @@ ix_ip_prefix_lists:
 # IP access lists
 # ---------------------------------------------------------------------------
 ix_access_lists:
+  - name: "work-pbr"
+    entries:
+      - "permit ip src 192.168.25.0/24 dest any"
+
   - name: "work-quarantine"
     entries:
       - "10 deny ip src any dest any"
@@ -124,6 +128,10 @@ ix_access_lists:
       - "22 deny ip src 192.168.31.0/24 dest 172.16.0.0/12"
       # インターネットへのアクセスを許可
       - "100 permit ip src any dest any"
+
+ix_policy_routes:
+  - { name: "work-route", sequence: 10, access_list: "work-pbr", interface: "Tunnel3.0" }
+  - { name: "work-route", sequence: 20, access_list: "work-pbr", interface: "Null0.0" }
 
 ix_ipv6_access_lists:
   - name: "block-list"
@@ -381,6 +389,7 @@ ix_interfaces:
   - name: "BVI25"
     description: "WORK"
     ip_address: "192.168.25.254/24"
+    ip_policy_route_map: "work-route"
     ip_filter_in: { seq: 1, list: "work-quarantine" }
     ip_filter_out: { seq: 1, list: "work-quarantine" }
     bridge_group: 25

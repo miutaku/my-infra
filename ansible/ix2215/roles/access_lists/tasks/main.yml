@@ -10,6 +10,7 @@
     DRY_RUN: "{{ 'true' if ansible_check_mode else 'false' }}"
     IX_ACL_JSON: "{{ ix_access_lists | to_json }}"
     IX_IPV6_ACL_JSON: "{{ ix_ipv6_access_lists | to_json }}"
+    IX_POLICY_ROUTES_JSON: "{{ ix_policy_routes | default([]) | to_json }}"
   register: result
   changed_when: "'changed=true' in result.stdout"
   failed_when: "'failed=true' in result.stdout or result.rc != 0"
