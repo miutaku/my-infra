@@ -101,6 +101,27 @@
     "file": "k8s/oci/arc-runners/github-token-secret.yaml"
   },
   {
+    "id": "k8s/oci/arc-runners/github-token-sync.yaml:Role:arc-runners:github-token-sync",
+    "type": "Role",
+    "name": "github-token-sync",
+    "namespace": "arc-runners",
+    "file": "k8s/oci/arc-runners/github-token-sync.yaml"
+  },
+  {
+    "id": "k8s/oci/arc-runners/github-token-sync.yaml:RoleBinding:arc-runners:github-token-sync",
+    "type": "RoleBinding",
+    "name": "github-token-sync",
+    "namespace": "arc-runners",
+    "file": "k8s/oci/arc-runners/github-token-sync.yaml"
+  },
+  {
+    "id": "k8s/oci/arc-runners/github-token-sync.yaml:ServiceAccount:arc-runners:github-token-sync",
+    "type": "ServiceAccount",
+    "name": "github-token-sync",
+    "namespace": "arc-runners",
+    "file": "k8s/oci/arc-runners/github-token-sync.yaml"
+  },
+  {
     "id": "k8s/oci/arc-runners/namespace.yaml:Namespace::arc-runners",
     "type": "Namespace",
     "name": "arc-runners",
