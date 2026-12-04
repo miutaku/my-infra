@@ -1004,13 +1004,6 @@
     "file": "k8s/pve/epgstation/epgstation-service.yaml"
   },
   {
-    "id": "k8s/pve/epgstation/ghcr-pull-secret.yaml:ExternalSecret:app-epgstation:ghcr-pull-secret",
-    "type": "ExternalSecret",
-    "name": "ghcr-pull-secret",
-    "namespace": "app-epgstation",
-    "file": "k8s/pve/epgstation/ghcr-pull-secret.yaml"
-  },
-  {
     "id": "k8s/pve/epgstation/namespace.yaml:Namespace::app-epgstation",
     "type": "Namespace",
     "name": "app-epgstation",
