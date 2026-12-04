@@ -13,7 +13,4 @@
   changed_when: "'changed=true' in result.stdout"
   failed_when: "'failed=true' in result.stdout or result.rc != 0"
   check_mode: false
-
-- name: Show result
-  ansible.builtin.debug:
-    msg: "{{ result.stdout }}"
+  no_log: true

@@ -106,6 +106,10 @@ ix_ip_prefix_lists:
 # IP access lists
 # ---------------------------------------------------------------------------
 ix_access_lists:
+  - name: "work-quarantine"
+    entries:
+      - "10 deny ip src any dest any"
+
   - name: "guest-acl"
     entries:
       # DHCP Discover/Request: IP取得前は src=0.0.0.0 → broadcast のため個別許可
@@ -165,6 +169,11 @@ ix_dhcp_profiles:
       - { ip: "192.168.0.253", mac: "64:9d:99:d0:c1:ec" } # FS AP （native vlanがVLAN1固定のため main プロファイルで管理）
 
   # ------------------------------------------------------------------
+  # Work の DHCP binding / DNS は会社の許可先と経路を確認後に設定する。
+  - name: "work"
+    assignable_range: "192.168.32.10 192.168.32.99"
+    default_gateway: "192.168.32.254"
+
   # guest: 来客ネットワーク (192.168.31.0/24) VLAN 31
   # BVI31 に guest-acl (in) を適用し他 VLAN への横断を遮断
   # ------------------------------------------------------------------
@@ -350,6 +359,20 @@ ix_interfaces:
     http_server_ip_enable: true
     shutdown: false
 
+  - name: "BVI32"
+    description: "WorkLAN_Interface"
+    ip_address: "192.168.32.254/24"
+    ip_filter_in: { seq: 1, list: "work-quarantine" }
+    ip_filter_out: { seq: 1, list: "work-quarantine" }
+    bridge_group: 32
+    shutdown: true
+
+  - name: "GigaEthernet2.32"
+    description: "WorkLAN_AP_tagged_vlan32"
+    encapsulation: "dot1q 32 tpid 8100"
+    bridge_group: 32
+    shutdown: true
+
   - name: "GigaEthernet2.31"
     description: "GuestLAN_AP_tagged_vlan31"
     encapsulation: "dot1q 31 tpid 8100"
@@ -431,6 +454,13 @@ ix_interfaces:
     ip_tcp_adjust_mss: "auto"
     ip_napt_enable: true
     ip_napt_eim_mode: true
+    shutdown: false
+
+  - name: "Tunnel3.0"
+    tunnel_mode: "map-e"
+    ip_address: "map-e"
+    ip_tcp_adjust_mss: "auto"
+    ip_napt_enable: true
     shutdown: false
 
   - name: "Tunnel1.0"

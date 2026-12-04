@@ -67,6 +67,9 @@ def iface_lines(iface: dict) -> list[str]:
     if iface.get("ip_filter_in"):
         f = iface["ip_filter_in"]
         lines.append(f"  ip filter {f['list']} {f['seq']} in")
+    if iface.get("ip_filter_out"):
+        f = iface["ip_filter_out"]
+        lines.append(f"  ip filter {f['list']} {f['seq']} out")
     if iface.get("ip_tcp_adjust_mss"):
         lines.append(f"  ip tcp adjust-mss {iface['ip_tcp_adjust_mss']}")
     if iface.get("ip_napt_enable"):
@@ -118,7 +121,8 @@ def main() -> None:
     for iface in ifaces:
         lines = iface_lines(iface)
         iface_block = get_interface_block(running, iface["name"])
-        missing = [l for l in lines if l.strip() not in iface_block]
+        configured = {line.strip() for line in iface_block.splitlines()}
+        missing = [line for line in lines if line.strip() not in configured]
         if missing:
             missing_blocks.append((f"interface {iface['name']}", missing))
 
@@ -138,13 +142,13 @@ def main() -> None:
     # 1インターフェースずつ送信する。一括送信するとNEC IXがBVI/サブインターフェース
     # 作成時に出力するメッセージでNetmikoのプロンプト検出が失敗するため。
     with connect() as conn:
-        for iface in ifaces:
-            lines = iface_lines(iface)
-            iface_block = get_interface_block(running, iface["name"])
-            missing = [l for l in lines if l.strip() not in iface_block]
-            if missing:
-                cmds = [f"interface {iface['name']}"] + missing + ["  exit"]
-                conn.send_config_set(cmds, read_timeout=60, cmd_verify=False)
+        for name, lines in missing_blocks:
+            conn.send_config_set(
+                [name, *lines, "  exit"],
+                read_timeout=60,
+                cmd_verify=False,
+                error_pattern=r"(?m)^\s*%",
+            )
 
         conn.save_config()
 
