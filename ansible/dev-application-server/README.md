@@ -144,3 +144,10 @@ sudo systemctl start oke-runner-token-sync.service
 トークンのローテーション時は Bitwarden の既存項目の値を更新し、同期サービスを
 起動する。ステージングの実行確認には、`my-infra` の GitHub Actions から
 `Staging Kubernetes runner check` を手動で実行する。
+
+Actions Runner Controller 0.14.2 で設定変更後に `oke-home-k8s-admin` が
+`Outdated` のまま停止した場合は、ランナーの Pod、EphemeralRunnerSet、リスナーが
+削除され、`runner-scale-set-id` アノテーションも消えていることを確認する。
+その状態で対象 AutoscalingRunnerSet の status を `Pending` に戻すと、
+コントローラーが再登録する。
+[既知の不具合](https://github.com/actions/actions-runner-controller/issues/4596)
