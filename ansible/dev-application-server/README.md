@@ -120,3 +120,27 @@ Cloudflare、Terraform）、kubeconfig、各プロジェクトの`.env`は再生
 
 バージョン更新時は`group_vars/all.yml`のバージョンと公式release assetの
 SHA-256を同時に更新する。
+
+## ステージングの GitHub Actions ランナートークン
+
+`oke-runner-token-sync.timer` は Bitwarden Secrets Manager の `my-infra`
+プロジェクトから `GITHUB_MY_INFRA_RUNNER_PAT` を毎日取得し、`oke-cloud` の
+`arc-runners/github-my-infra-runner` に同期する。管理ホストの既存の
+`~/.config/bws/environment` と `~/.kube/config` を使う。通常の同期は
+対象 Secret の取得・更新だけを許可された Kubernetes ServiceAccount として実行する。
+
+初回のセットアップや Secret の再作成時は、管理ホストで以下を実行する。
+ServiceAccount と権限は Argo CD Application `oci-arc-runners-config` で管理する。
+`runner-token-ids.json` には Bitwarden の項目 ID とプロジェクト ID をそれぞれ
+`runner_token_item_id` と `runner_token_project_id` に設定する。
+
+```bash
+cd ansible/dev-application-server
+ansible-playbook -c local oke-runner-token-sync.yml -e @runner-token-ids.json
+/usr/local/sbin/sync-oke-runner-token --bootstrap
+sudo systemctl start oke-runner-token-sync.service
+```
+
+トークンのローテーション時は Bitwarden の既存項目の値を更新し、同期サービスを
+起動する。ステージングの実行確認には、`my-infra` の GitHub Actions から
+`Staging Kubernetes runner check` を手動で実行する。
