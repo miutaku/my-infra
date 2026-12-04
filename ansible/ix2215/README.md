@@ -135,13 +135,6 @@ python3 scripts/configure_dhcp_profiles.py
 VLAN番号は `GigaEthernet2.N`、dot1qタグ、bridge-group、`BVIN` で揃える。
 既存のIPアドレスとDHCPプロファイル名は維持する。
 
-### 切り替え
-
-- IX・UniFi・PVEへコンソールからアクセスできることを確認し、設定を退避する。Terraform planでゲストのNICタグだけが変わることを確認する。
-- IXからスイッチ、AP、PVEまで新しいタグを通す。SERVERの旧VLAN 20からすべての機器を移してから、20をCLIENTに割り当てる。UniFiのネットワーク名、SSIDの割り当て、アクセスポート、PVEの手動管理ゲストも合わせて確認する。
-- IXの旧SERVERの `GigaEthernet2.20` と `BVI20`、旧CLIENTの `GigaEthernet2.30` と `BVI30`、旧IOTの `GigaEthernet2.4` と `BVI4` を現地コンソールで撤去する。旧WORKの `GigaEthernet2.32` と `BVI5` が残っていれば撤去する。旧IF名を参照する実機設定もあわせて移す。
-- `site.yml --check` で差分を確認して適用する。旧IFの設定や新IFとの競合が残っている場合、通常実行は設定変更前に停止する。切り替え後にDHCP、SERVERへの疎通、Guestの分離を確認する。
-
 ### 仕事用 Wi-Fi
 
 UniFi Networkで **WORK** を **Third-party Gateway / VLAN 25** として登録し、SSID `MIUTAKU-WORK` に割り当てる。IXのWORKは初期状態で停止。
