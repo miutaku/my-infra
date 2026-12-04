@@ -111,12 +111,44 @@ def iface_lines(iface: dict) -> list[str]:
     return lines
 
 
+def check_vlan_cutover(running: str, ifaces: list[dict]) -> None:
+    legacy = json.loads(os.environ["IX_VLAN_LEGACY_JSON"])
+    cutover = set(json.loads(os.environ["IX_VLAN_CUTOVER_JSON"]))
+    identity = ("encapsulation ", "bridge-group ", "ip address ", "ip dhcp binding ")
+    blockers = []
+
+    for name in legacy:
+        block = get_interface_block(running, name)
+        if any(line.strip().startswith(identity) for line in block.splitlines()):
+            blockers.append(f"{name}: legacy VLAN configuration remains")
+
+    for iface in ifaces:
+        name = iface["name"]
+        if name not in cutover:
+            continue
+        intended = {line.strip() for line in iface_lines(iface)}
+        configured = get_interface_block(running, name).splitlines()[1:]
+        if any(
+            line.strip().startswith((*identity, "description ")) and line.strip() not in intended
+            for line in configured
+        ):
+            blockers.append(f"{name}: existing configuration conflicts with the new VLAN")
+
+    if blockers:
+        print("\n".join(blockers))
+        sys.exit(1)
+
+
 def main() -> None:
     dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
     ifaces = json.loads(os.environ.get("IX_INTERFACES_JSON", "[]"))
 
     with connect() as conn:
         running = get_running_config(conn)
+
+    if sys.argv[1:] == ["--check-vlan-cutover"]:
+        check_vlan_cutover(running, ifaces)
+        return
 
     missing_blocks: list[tuple[str, list[str]]] = []
     diff: list[str] = []

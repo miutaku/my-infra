@@ -42,7 +42,7 @@ ix_system_services:
 
 # グローバルレベルの ip dhcp binding (BVI に binding がない VLAN 向け)
 ix_dhcp_global_bindings:
-  - "vlan40"  # BVI4 は bridge-group 4 binding が不安定なためグローバルで管理
+  - "vlan40"  # BVI15 は bridge-group 4 binding が不安定なためグローバルで管理
   - "guest"   # BVI31 はグローバル binding で DHCP を提供
 
 # UTM グループ (NEC IX の utm group 設定)
@@ -209,7 +209,7 @@ ix_dhcp_profiles:
       - { ip: "192.168.10.252", mac: "18:e8:29:b3:48:f7" } # US-8-60W (VLAN10 mgmt)
 
   # ------------------------------------------------------------------
-  # VLAN 20: サーバネットワーク (192.168.20.0/24)
+  # VLAN 11: サーバネットワーク (192.168.20.0/24)
   # VMサーバ / home-k8s / NAS
   # MetalLB プール: 192.168.20.200-226
   # Keepalived VIP:  192.168.20.227
@@ -238,7 +238,7 @@ ix_dhcp_profiles:
       - { ip: "192.168.20.250", mac: "bc:24:11:b5:00:01" } # PBS VM
 
   # ------------------------------------------------------------------
-  # VLAN 30: クライアントネットワーク (192.168.30.0/24)
+  # VLAN 20: クライアントネットワーク (192.168.30.0/24)
   # PC / Windows VM / 謎NIC 類
   # ------------------------------------------------------------------
   - name: "vlan30"
@@ -256,7 +256,7 @@ ix_dhcp_profiles:
       - { ip: "192.168.30.250", mac: "b8:27:eb:10:65:f8" } # RPiB eth0 / hostname: wol-pi / working: wol-relay and tailscale client
 
   # ------------------------------------------------------------------
-  # VLAN 40: IoT ネットワーク (192.168.40.0/24)
+  # VLAN 15: IoT ネットワーク (192.168.40.0/24)
   # ゲーム機 / TV / スマートホーム
   # ------------------------------------------------------------------
   - name: "vlan40"
@@ -265,7 +265,7 @@ ix_dhcp_profiles:
     default_gateway: "192.168.40.254"
     dns_server:
       - "192.168.20.201"  # CoreDNS (primary)
-      - "192.168.40.254"  # BVI4 (secondary)
+      - "192.168.40.254"  # BVI15 (secondary)
     fixed_assignments:
       - { ip: "192.168.40.111", mac: "04:03:d6:db:e6:65" } # Nintendo Switch
       - { ip: "192.168.40.110", mac: "52:54:00:99:00:01" } # DisplayLink kiosk VM
@@ -326,6 +326,24 @@ ix_vpn_oci:
 # ---------------------------------------------------------------------------
 # Interfaces
 # ---------------------------------------------------------------------------
+# 移行後に残ってはいけない旧ポート・BVIと、新しいゲートウェイIF。
+ix_vlan_legacy_interfaces:
+  - GigaEthernet2.4
+  - GigaEthernet2.30
+  - GigaEthernet2.32
+  - BVI4
+  - BVI5
+  - BVI30
+ix_vlan_cutover_interfaces:
+  - GigaEthernet2.11
+  - GigaEthernet2.15
+  - GigaEthernet2.20
+  - GigaEthernet2.25
+  - BVI11
+  - BVI15
+  - BVI20
+  - BVI25
+
 ix_interfaces:
   - name: "GigaEthernet0.0"
     description: ~
@@ -359,91 +377,90 @@ ix_interfaces:
     http_server_ip_enable: true
     shutdown: false
 
-  - name: "BVI5"
-    description: "WorkLAN_Interface"
+  - name: "BVI25"
+    description: "WORK"
     ip_address: "192.168.32.254/24"
     ip_filter_in: { seq: 1, list: "work-quarantine" }
     ip_filter_out: { seq: 1, list: "work-quarantine" }
-    bridge_group: 5
+    bridge_group: 25
     shutdown: true
 
-  - name: "GigaEthernet2.32"
-    description: "WorkLAN_AP_tagged_vlan32"
-    encapsulation: "dot1q 32 tpid 8100"
-    bridge_group: 5
+  - name: "GigaEthernet2.25"
+    description: "WORK"
+    encapsulation: "dot1q 25 tpid 8100"
+    bridge_group: 25
     shutdown: true
 
   - name: "GigaEthernet2.31"
-    description: "GuestLAN_AP_tagged_vlan31"
+    description: "GUEST"
     encapsulation: "dot1q 31 tpid 8100"
     auto_connect: true
     bridge_group: 31
     shutdown: false
 
   - name: "GigaEthernet2.10"
-    description: "MgmtLAN_AP_tagged_vlan10"
+    description: "MGMT"
     encapsulation: "dot1q 10 tpid 8100"
     auto_connect: true
     bridge_group: 10
     shutdown: false
 
+  - name: "GigaEthernet2.11"
+    description: "SERVER"
+    encapsulation: "dot1q 11 tpid 8100"
+    auto_connect: true
+    bridge_group: 11
+    shutdown: false
+
   - name: "GigaEthernet2.20"
-    description: "ServerLAN_AP_tagged_vlan20"
+    description: "CLIENT"
     encapsulation: "dot1q 20 tpid 8100"
     auto_connect: true
     bridge_group: 20
     shutdown: false
 
-  - name: "GigaEthernet2.30"
-    description: "ClientLAN_AP_tagged_vlan30"
-    encapsulation: "dot1q 30 tpid 8100"
+  - name: "GigaEthernet2.15"
+    description: "IOT"
+    encapsulation: "dot1q 15 tpid 8100"
     auto_connect: true
-    bridge_group: 30
-    shutdown: false
-
-  - name: "GigaEthernet2.4"
-    description: "IoTLAN_AP_tagged_vlan40"
-    encapsulation: "dot1q 40 tpid 8100"
-    auto_connect: true
-    bridge_group: 4
+    bridge_group: 15
     shutdown: false
 
   - name: "BVI31"
-    description: "GuestLAN_Interface"
+    description: "GUEST"
     ip_address: "192.168.31.254/24"
-    # ip_dhcp_binding はグローバルの "ip dhcp binding guest" で代替 (BVI4 と同様)
+    # ip_dhcp_binding はグローバルの "ip dhcp binding guest" で代替
     ip_filter_in: { seq: 1, list: "guest-acl" }
     bridge_group: 31
     shutdown: false
 
   - name: "BVI10"
-    description: "MgmtLAN_Interface"
+    description: "MGMT"
     ip_address: "192.168.10.254/24"
     ip_dhcp_binding: "vlan10"
     bridge_group: 10
     http_server_ip_enable: true
     shutdown: false
 
-  - name: "BVI20"
-    description: "ServerLAN_Interface"
+  - name: "BVI11"
+    description: "SERVER"
     ip_address: "192.168.20.254/24"
     ip_dhcp_binding: "vlan20"
+    bridge_group: 11
+    shutdown: false
+
+  - name: "BVI20"
+    description: "CLIENT"
+    ip_address: "192.168.30.254/24"
+    ip_dhcp_binding: "vlan30"
     bridge_group: 20
     shutdown: false
 
-  - name: "BVI30"
-    description: "ClientLAN_Interface"
-    ip_address: "192.168.30.254/24"
-    ip_dhcp_binding: "vlan30"
-    bridge_group: 30
-    shutdown: false
-
-  - name: "BVI4"
-    description: "IoTLAN_Interface"
+  - name: "BVI15"
+    description: "IOT"
     ip_address: "192.168.40.254/24"
     # ip_dhcp_binding はグローバルの "ip dhcp binding vlan40" で代替
-    # NEC IX2215 は bridge-group 4 の BVI でインターフェース固有バインディングを保持できない?
-    bridge_group: 4
+    bridge_group: 15
     shutdown: false
 
   - name: "Tunnel0.0"

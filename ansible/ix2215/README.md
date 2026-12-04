@@ -121,15 +121,28 @@ export IX_DHCPV6_SERVER_PROFILES_JSON='[]'
 python3 scripts/configure_dhcp_profiles.py
 ```
 
-## 仕事用 Wi-Fi
+## VLAN と機器名
 
-| 項目 | 設定 |
-|---|---|
-| SSID | `MIUTAKU-WORK` |
-| VLAN | 32 |
-| ゲートウェイ | `192.168.32.254/24` |
-| MAP-E | `Tunnel3.0`（JPIX） |
+| 名前 | VLAN / IX内部番号 | IPv4 |
+|---|---:|---|
+| MGMT | 10 | `192.168.10.0/24` |
+| SERVER | 11 | `192.168.20.0/24` |
+| IOT | 15 | `192.168.40.0/24` |
+| CLIENT | 20 | `192.168.30.0/24` |
+| WORK | 25 | `192.168.32.0/24` |
+| GUEST | 31 | `192.168.31.0/24` |
 
-VLAN 32 は初期状態で停止。会社宛の経路と DNS を設定し、MAP-E 停止時に固定 IP 回線や SDCC に転送されないことを確認してから配信する。
+VLAN番号は `GigaEthernet2.N`、dot1qタグ、bridge-group、`BVIN` で揃える。
+既存のIPアドレスとDHCPプロファイル名は維持する。
 
-UniFi Network の **Settings → Networks** で **Third-party Gateway** の VLAN 32 を作成し、IX から AP まで VLAN 32 のタグを通す。**Settings → WiFi** で `MIUTAKU-WORK` にそのネットワークを割り当てる。
+### 切り替え
+
+- IX・UniFi・PVEへコンソールからアクセスできることを確認し、設定を退避する。Terraform planでゲストのNICタグだけが変わることを確認する。
+- IXからスイッチ、AP、PVEまで新しいタグを通す。SERVERの旧VLAN 20からすべての機器を移してから、20をCLIENTに割り当てる。UniFiのネットワーク名、SSIDの割り当て、アクセスポート、PVEの手動管理ゲストも合わせて確認する。
+- IXの旧SERVERの `GigaEthernet2.20` と `BVI20`、旧CLIENTの `GigaEthernet2.30` と `BVI30`、旧IOTの `GigaEthernet2.4` と `BVI4` を現地コンソールで撤去する。旧WORKの `GigaEthernet2.32` と `BVI5` が残っていれば撤去する。旧IF名を参照する実機設定もあわせて移す。
+- `site.yml --check` で差分を確認して適用する。旧IFの設定や新IFとの競合が残っている場合、通常実行は設定変更前に停止する。切り替え後にDHCP、SERVERへの疎通、Guestの分離を確認する。
+
+### 仕事用 Wi-Fi
+
+UniFi Networkで **WORK** を **Third-party Gateway / VLAN 25** として登録し、SSID `MIUTAKU-WORK` に割り当てる。IXのWORKは初期状態で停止。
+会社宛の経路とDNSを設定し、MAP-E（`Tunnel3.0`）停止時に固定IP回線やSDCCに転送されないことを確認してから配信する。

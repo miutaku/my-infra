@@ -56,7 +56,7 @@ resource "proxmox_virtual_environment_container" "mirakurun" {
     name        = "eth0"
     bridge      = "vmbr0"
     mac_address = "BC:24:11:BE:A0:30"
-    vlan_id     = 20
+    vlan_id     = 11
   }
 
   operating_system {

@@ -11,7 +11,7 @@ module "load_balancer" {
   memory            = 1 * 1024
   clone_template    = local.ubuntu_template
   proxmox_nodes     = var.proxmox_nodes
-  vlan_tag          = 20
+  vlan_tag          = 11
   cloudinit_storage = "local-zfs"
 }
 
@@ -29,7 +29,7 @@ module "dev_application_server" {
   proxmox_nodes     = ["pve-b550m"]
   clone_template    = local.ubuntu_template
   disk_size         = 192
-  vlan_tag          = 20
+  vlan_tag          = 11
   cloudinit_storage = "local-zfs"
 }
 
@@ -50,7 +50,7 @@ module "truenas" {
   efi_storage_pool = "local-zfs"
   machine          = "q35"
   disk_size        = 24
-  vlan_tag         = 20
+  vlan_tag         = 11
   usbs = {
     usb0 = {
       mapping = {
@@ -109,7 +109,7 @@ module "pbs" {
   }
   # Limit S3 cache writes to avoid contention with control-plane disks.
   data_disk_write_mbps = 8
-  vlan_tag             = 20 # VLAN 20 (192.168.20.0/24, infra)。PVE から PBS:8007 へ到達させる
+  vlan_tag             = 11 # VLAN 11 (192.168.20.0/24, infra)。PVE から PBS:8007 へ到達させる
   cloudinit_storage    = "local-zfs"
 }
 
@@ -130,7 +130,7 @@ module "displaylink_kiosk" {
   proxmox_nodes     = ["pve-b550m"] # USB DisplayLink device is on this node
   clone_template    = local.ubuntu_template
   disk_size         = 32
-  vlan_tag          = 40
+  vlan_tag          = 15
   cloudinit_storage = "local-zfs"
   usbs = {
     usb0 = {
@@ -159,7 +159,7 @@ module "displaylink_kiosk" {
 #   machine           = "q35"
 #   disk_size         = 64
 #   data_disk_size    = 16 # game storage (scsi1)
-#   vlan_tag          = 40
+#   vlan_tag          = 15
 #   kvm_vga_type      = "none"
 #   kvm_vga_memory    = null
 #   usbs = {

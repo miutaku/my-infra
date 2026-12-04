@@ -76,7 +76,7 @@ variable "unifi_os_server_macaddr" {
 }
 
 variable "pbs_macaddr" {
-  description = "Proxmox Backup Server VM の MAC アドレス (VLAN 20, DHCP 静的リースと一致させること)"
+  description = "Proxmox Backup Server VM の MAC アドレス (VLAN 11, DHCP 静的リースと一致させること)"
   type        = string
   default     = "BC:24:11:B5:00:01"
 }

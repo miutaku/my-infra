@@ -127,7 +127,7 @@ resource "proxmox_virtual_environment_vm" "talos" {
     bridge      = "vmbr0"
     mac_address = each.value.mac_address
     model       = "virtio"
-    vlan_id     = 20
+    vlan_id     = 11
   }
 
   operating_system { type = "l26" }

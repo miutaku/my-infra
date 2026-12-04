@@ -64,7 +64,7 @@ resource "proxmox_virtual_environment_container" "loockit" {
     name        = "eth0"
     bridge      = "vmbr0"
     mac_address = each.value.mac_address
-    vlan_id     = 20
+    vlan_id     = 11
     firewall    = true
   }
 
