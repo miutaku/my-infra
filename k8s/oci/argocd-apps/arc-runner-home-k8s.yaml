@@ -17,7 +17,7 @@ spec:
       releaseName: oke-home-k8s-admin
       values: |
         githubConfigUrl: "https://github.com/miutaku/my-infra"
-        githubConfigSecret: "github-token-secret"
+        githubConfigSecret: "github-my-infra-runner"
         runnerScaleSetName: "oke-home-k8s-admin"
         controllerServiceAccount:
           namespace: arc-systems
