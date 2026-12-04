@@ -120,3 +120,16 @@ export IX_DHCPV6_CLIENT_PROFILES_JSON='[]'
 export IX_DHCPV6_SERVER_PROFILES_JSON='[]'
 python3 scripts/configure_dhcp_profiles.py
 ```
+
+## 仕事用 Wi-Fi
+
+| 項目 | 設定 |
+|---|---|
+| SSID | `MIUTAKU-WORK` |
+| VLAN | 32 |
+| ゲートウェイ | `192.168.32.254/24` |
+| MAP-E | `Tunnel3.0`（JPIX） |
+
+VLAN 32 は初期状態で停止。会社宛の経路と DNS を設定し、MAP-E 停止時に固定 IP 回線や SDCC に転送されないことを確認してから配信する。
+
+UniFi Network の **Settings → Networks** で **Third-party Gateway** の VLAN 32 を作成し、IX から AP まで VLAN 32 のタグを通す。**Settings → WiFi** で `MIUTAKU-WORK` にそのネットワークを割り当てる。
