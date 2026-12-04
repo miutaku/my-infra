@@ -359,18 +359,18 @@ ix_interfaces:
     http_server_ip_enable: true
     shutdown: false
 
-  - name: "BVI32"
+  - name: "BVI5"
     description: "WorkLAN_Interface"
     ip_address: "192.168.32.254/24"
     ip_filter_in: { seq: 1, list: "work-quarantine" }
     ip_filter_out: { seq: 1, list: "work-quarantine" }
-    bridge_group: 32
+    bridge_group: 5
     shutdown: true
 
   - name: "GigaEthernet2.32"
     description: "WorkLAN_AP_tagged_vlan32"
     encapsulation: "dot1q 32 tpid 8100"
-    bridge_group: 32
+    bridge_group: 5
     shutdown: true
 
   - name: "GigaEthernet2.31"
