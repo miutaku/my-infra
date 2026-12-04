@@ -138,4 +138,6 @@ VLAN番号は `GigaEthernet2.N`、dot1qタグ、bridge-group、`BVIN` で揃え�
 ### 仕事用 Wi-Fi
 
 UniFi Networkで **WORK** を **Third-party Gateway / VLAN 25** として登録する。SSID `MIUTAKU-WORK` と VLAN 25 の割り当ては無線を管理する FS AP 側で行う。
+GUEST の IPv4 インターネット向け通信は SDCC（`Tunnel1.0`）を使う。
+
 WORK は GUEST と同じ DNS を DHCP で配布し、宅内の他 VLAN へのアクセスを制限する。IPv4 のインターネット向け通信は MAP-E（`Tunnel3.0`）を使う。

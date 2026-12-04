@@ -120,6 +120,9 @@ ix_access_lists:
       - "21 deny ip src 192.168.25.0/24 dest 10.0.0.0/8"
       - "22 deny ip src 192.168.25.0/24 dest 172.16.0.0/12"
       - "100 permit ip src any dest any"
+  - name: "guest-pbr"
+    entries:
+      - "permit ip src 192.168.31.0/24 dest any"
   - name: "guest-acl"
     entries:
       # DHCP Discover/Request: IP取得前は src=0.0.0.0 → broadcast のため個別許可
@@ -136,6 +139,7 @@ ix_access_lists:
       - "100 permit ip src any dest any"
 
 ix_policy_routes:
+  - { name: "guest-route", sequence: 10, access_list: "guest-pbr", interface: "Tunnel1.0" }
   - { name: "work-route", sequence: 10, access_list: "work-pbr", interface: "Tunnel3.0" }
 
 ix_ipv6_access_lists:
@@ -446,6 +450,7 @@ ix_interfaces:
     ip_address: "192.168.31.254/24"
     # ip_dhcp_binding はグローバルの "ip dhcp binding guest" で代替
     ip_filter_in: { seq: 1, list: "guest-acl" }
+    ip_policy_route_map: "guest-route"
     bridge_group: 31
     shutdown: false
 
