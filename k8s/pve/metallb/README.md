@@ -11,7 +11,7 @@ ArgoCD App-of-Apps (`k8s/pve/argocd-apps/metallb.yaml`) で管理される。
 | IP プール | `192.168.11.200-192.168.11.226` |
 | インストール方法 | ArgoCD Application (MetalLB Helm chart + repo内manifest) |
 
-IP プールは VLAN 11 の DHCP 割り当て範囲外に設定すること。  
+IP プールは VLAN 11 の DHCP 割り当て範囲外に設定すること。
 DHCP サーバー (IX2215) の `ip dhcp profile server` と重複しないこと。
 
 ## ArgoCD での管理
