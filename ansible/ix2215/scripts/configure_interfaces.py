@@ -10,6 +10,8 @@ import os
 import re
 import sys
 
+from netmiko.exceptions import ConfigInvalidException
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "lib"))
 from ix_connect import connect, get_running_config, emit
 
@@ -123,20 +125,11 @@ def main() -> None:
         lines = iface_lines(iface)
         iface_block = get_interface_block(running, iface["name"])
         configured = {line.strip() for line in iface_block.splitlines()}
-        redacted_iface = {
-            **iface,
-            **{field: "[redacted]" for field in iface.get("sensitive_fields", []) if iface.get(field)},
-        }
-        missing = []
-        display_lines = []
-        for line, display_line in zip(lines, iface_lines(redacted_iface), strict=True):
-            if line.strip() not in configured:
-                missing.append(line)
-                display_lines.append(f"  + {display_line.strip()}")
+        missing = [line for line in lines if line.strip() not in configured]
         if missing:
             name = f"interface {iface['name']}"
             missing_blocks.append((name, missing))
-            diff.extend([f"{name}:", *display_lines])
+            diff.extend([f"{name}:", *(f"  + {line.strip()}" for line in missing)])
 
     if not missing_blocks:
         emit(False, dry_run, "Interfaces already configured")
@@ -150,12 +143,19 @@ def main() -> None:
     # 作成時に出力するメッセージでNetmikoのプロンプト検出が失敗するため。
     with connect() as conn:
         for name, lines in missing_blocks:
-            conn.send_config_set(
-                [name, *lines, "  exit"],
-                read_timeout=60,
-                cmd_verify=False,
-                error_pattern=r"(?m)^\s*%",
-            )
+            try:
+                conn.send_config_set(
+                    [name, *lines, "  exit"],
+                    read_timeout=60,
+                    cmd_verify=False,
+                    error_pattern=r"(?m)^[ \t]*%[^\r\n]*",
+                )
+            except ConfigInvalidException as exc:
+                print(f"failed=true msg='IX returned a CLI diagnostic in {name}'\n{exc}")
+                sys.exit(1)
+            except Exception as exc:
+                print(f"failed=true msg='{type(exc).__name__} while configuring {name}'")
+                sys.exit(1)
 
         conn.save_config()
 
@@ -166,5 +166,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        print(f"changed=false failed=true msg='{e}'")
+        print(f"changed=false failed=true msg='{type(e).__name__} while processing interfaces'")
         sys.exit(1)
