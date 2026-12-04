@@ -94,13 +94,6 @@
     "file": "k8s/oci/apps/cloudflared/tunnel-secret.yaml"
   },
   {
-    "id": "k8s/oci/arc-runners/github-token-secret.yaml:ExternalSecret:arc-runners:github-token-secret",
-    "type": "ExternalSecret",
-    "name": "github-token-secret",
-    "namespace": "arc-runners",
-    "file": "k8s/oci/arc-runners/github-token-secret.yaml"
-  },
-  {
     "id": "k8s/oci/arc-runners/github-token-sync.yaml:Role:arc-runners:github-token-sync",
     "type": "Role",
     "name": "github-token-sync",
