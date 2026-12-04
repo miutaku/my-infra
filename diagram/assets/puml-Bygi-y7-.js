@@ -1446,9 +1446,9 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
       rectangle "==TV・ゲーム機\\n\\n192.168.15.111 / 192.168.15.120 / 192.168.15.121 / 192.168.15.141" <<HomeSiteLanIotAv>> as HomeSiteLanIotAv
       rectangle "==スマートホーム\\n\\n照明・リモコン・カメラ\\nSESAME・プラグ・センサー" <<HomeSiteLanIotSmart_home>> as HomeSiteLanIotSmart_home
     }
-    rectangle "==VLAN25 / 192.168.25.0/24\\n\\nIX の WORK インターフェースは初期状態で停止。" <<HomeSiteLanWork>> as HomeSiteLanWork
+    rectangle "==VLAN25 / 192.168.25.0/24\\n\\nIPv4 のインターネット向け通信は Tunnel3.0 を使う。" <<HomeSiteLanWork>> as HomeSiteLanWork
   }
-  rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUESTの他VLAN横断は拒否。WORKは停止状態。" <<HomeSiteIx2215>> as HomeSiteIx2215
+  rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUEST と WORK の他 VLAN 横断は拒否。" <<HomeSiteIx2215>> as HomeSiteIx2215
 }
 rectangle "外部サービス" <<Providers>> as Providers {
   skinparam RectangleBorderColor<<Providers>> #737373
@@ -1680,7 +1680,7 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleFontColor<<PremisesHardwareNetwork>> #64748b
     skinparam RectangleBorderStyle<<PremisesHardwareNetwork>> dashed
 
-    rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUESTの他VLAN横断は拒否。WORKは停止状態。" <<PremisesHardwareNetworkRouter>> as PremisesHardwareNetworkRouter
+    rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUEST と WORK の他 VLAN 横断は拒否。" <<PremisesHardwareNetworkRouter>> as PremisesHardwareNetworkRouter
     rectangle "==宅内Ethernet / VLAN trunk\\n\\nnative VLAN1と802.1QタグVLANを運ぶ宅内LAN。" <<PremisesHardwareNetworkEthernet>> as PremisesHardwareNetworkEthernet
     rectangle "==US-8-60W / 管理スイッチ\\n\\nPort4はnative VLAN20、Port5/6/7はnative VLAN10でtaggedを遮断。uplinkはnative1とtagged VLANを運ぶ。管理IPは192.168.0.252。" <<PremisesHardwareNetworkSwitch>> as PremisesHardwareNetworkSwitch
     rectangle "==FS Wi-Fi AP\\n\\n管理はnative VLAN1 / 192.168.0.253。" <<PremisesHardwareNetworkAp>> as PremisesHardwareNetworkAp
