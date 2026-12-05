@@ -13,7 +13,7 @@
 
     - name: Install runner token synchronization script
       ansible.builtin.copy:
-        src: sync-oke-runner-token.py
+        src: sync-oke-token.py
         dest: /usr/local/sbin/sync-oke-runner-token
         owner: root
         group: root

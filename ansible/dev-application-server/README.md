@@ -151,3 +151,27 @@ Actions Runner Controller 0.14.2 で設定変更後に `oke-home-k8s-admin` が
 その状態で対象 AutoscalingRunnerSet の status を `Pending` に戻すと、
 コントローラーが再登録する。
 [既知の不具合](https://github.com/actions/actions-runner-controller/issues/4596)
+
+## ステージングの Cloudflare Tunnel トークン
+
+`oke-tunnel-token-sync.timer` は Bitwarden Secrets Manager の `my-infra`
+プロジェクトから `CLOUDFLARE_OKE_TUNNEL_TOKEN` を毎日取得し、`oke-cloud` の
+`cloudflared/cloudflared-oke-tunnel` に同期する。更新前にトークンの Tunnel ID
+を照合する。通常の同期は、この Secret の取得・更新だけを許可された
+Kubernetes ServiceAccount で実行する。
+
+初回のセットアップや Secret の再作成時は、管理ホストで以下を実行する。
+`tunnel-token-ids.json` に `tunnel_token_item_id`、`tunnel_token_project_id`、
+`cloudflare_tunnel_id` を設定する。ServiceAccount と権限の管理元は
+Argo CD Application `oci-cloudflared`。
+
+```bash
+cd ansible/dev-application-server
+ansible-playbook -c local oke-tunnel-token-sync.yml -e @tunnel-token-ids.json
+/usr/local/sbin/sync-oke-tunnel-token --cloudflared --bootstrap
+sudo systemctl start oke-tunnel-token-sync.service
+```
+
+ローテーション時は Bitwarden の既存項目を更新して同期サービスを起動する。
+Secret の環境変数を再読み込みするには `cloudflared` のローリング更新を行い、
+新しい Pod が `/ready` に成功することを確認する。

@@ -3,5 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - tunnel-secret.yaml
+  - tunnel-token-sync.yaml
   - deployment.yaml
   - availability.yaml

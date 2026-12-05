@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tunnel-token-sync
+  namespace: cloudflared
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tunnel-token-sync
+  namespace: cloudflared
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["cloudflared-oke-tunnel"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tunnel-token-sync
+  namespace: cloudflared
+subjects:
+  - kind: ServiceAccount
+    name: tunnel-token-sync
+    namespace: cloudflared
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tunnel-token-sync
