@@ -41,10 +41,9 @@ spec:
           name: reventer-stg
           namespace: argocd
         patch: |-
-          - op: replace
-            path: /metadata/annotations
-            value:
-              argocd.argoproj.io/sync-options: Prune=false,Delete=false
+          - op: add
+            path: /metadata/annotations/argocd.argoproj.io~1sync-options
+            value: Prune=false,Delete=false
       - target:
           group: argoproj.io
           version: v1alpha1
