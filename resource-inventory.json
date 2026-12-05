@@ -87,11 +87,25 @@
     "file": "k8s/oci/apps/cloudflared/namespace.yaml"
   },
   {
-    "id": "k8s/oci/apps/cloudflared/tunnel-secret.yaml:ExternalSecret:cloudflared:cloudflared-tunnel-token",
-    "type": "ExternalSecret",
-    "name": "cloudflared-tunnel-token",
+    "id": "k8s/oci/apps/cloudflared/tunnel-token-sync.yaml:Role:cloudflared:tunnel-token-sync",
+    "type": "Role",
+    "name": "tunnel-token-sync",
     "namespace": "cloudflared",
-    "file": "k8s/oci/apps/cloudflared/tunnel-secret.yaml"
+    "file": "k8s/oci/apps/cloudflared/tunnel-token-sync.yaml"
+  },
+  {
+    "id": "k8s/oci/apps/cloudflared/tunnel-token-sync.yaml:RoleBinding:cloudflared:tunnel-token-sync",
+    "type": "RoleBinding",
+    "name": "tunnel-token-sync",
+    "namespace": "cloudflared",
+    "file": "k8s/oci/apps/cloudflared/tunnel-token-sync.yaml"
+  },
+  {
+    "id": "k8s/oci/apps/cloudflared/tunnel-token-sync.yaml:ServiceAccount:cloudflared:tunnel-token-sync",
+    "type": "ServiceAccount",
+    "name": "tunnel-token-sync",
+    "namespace": "cloudflared",
+    "file": "k8s/oci/apps/cloudflared/tunnel-token-sync.yaml"
   },
   {
     "id": "k8s/oci/arc-runners/github-token-sync.yaml:Role:arc-runners:github-token-sync",
