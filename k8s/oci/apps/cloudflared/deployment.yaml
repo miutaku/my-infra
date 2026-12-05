@@ -52,7 +52,7 @@ spec:
             - name: TUNNEL_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: cloudflared-tunnel-token
+                  name: cloudflared-oke-tunnel
                   key: token
           resources:
             requests:
