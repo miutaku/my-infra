@@ -72,6 +72,8 @@ def dhcpv6_client_lines(profile: dict) -> list[str]:
         lines.append("  information-request")
     if "option_request" in profile:
         lines.append(f"  option-request {profile['option_request']}")
+    for subscriber in profile.get("ia_pd_subscribers", []):
+        lines.append(f"  ia-pd subscriber {subscriber}")
     return lines
 
 
@@ -125,9 +127,15 @@ def main() -> None:
     # DHCPv6 client profiles
     for p in v6_client_profiles:
         setting_lines = dhcpv6_client_lines(p)
-        missing = [l for l in setting_lines if l.strip() not in running]
-        if missing:
-            missing_cmds += [f"ipv6 dhcp client-profile {p['name']}"] + missing + ["  exit"]
+        block = re.search(r"^ipv6 dhcp client-profile " + re.escape(p["name"]) + r"\n((?:[ \t]+[^\n]*\n)*)", running, re.MULTILINE)
+        configured = {line.strip() for line in block.group(1).splitlines()} if block else set()
+        missing = [l for l in setting_lines if l.strip() not in configured]
+        remove = []
+        if p.get("information_request") is False and "information-request" in configured:
+            remove.append("  no information-request")
+        if remove or missing:
+            missing_cmds += [f"ipv6 dhcp client-profile {p['name']}"] + remove + missing + ["  exit"]
+            diff += [f"- {l.strip()[3:]}" for l in remove]
             diff += [f"+ {l.strip()}" for l in missing]
 
     # DHCPv6 server profiles
@@ -155,7 +163,7 @@ def main() -> None:
         return
 
     with connect() as conn:
-        conn.send_config_set(missing_cmds)
+        conn.send_config_set(missing_cmds, error_pattern=r"(?m)^[ \t]*%[^\r\n]*")
         conn.save_config()
 
     emit(True, False, "Applied DHCP/DHCPv6 profile settings", diff)

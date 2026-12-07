@@ -85,6 +85,12 @@ def iface_lines(iface: dict) -> list[str]:
         lines.append("  ipv6 enable")
     if iface.get("ipv6_interface_identifier"):
         lines.append(f"  ipv6 interface-identifier {iface['ipv6_interface_identifier']}")
+    if iface.get("ipv6_traffic_class"):
+        lines.append(f"  ipv6 traffic-class {iface['ipv6_traffic_class']}")
+    if iface.get("ipv6_autoselect"):
+        lines.append("  ipv6 autoselect enable")
+    if "ipv6_autoselect_ra_delay" in iface:
+        lines.append(f"  ipv6 autoselect ra-delay {iface['ipv6_autoselect_ra_delay']}")
     if iface.get("ipv6_dhcp_client"):
         lines.append(f"  ipv6 dhcp client {iface['ipv6_dhcp_client']}")
     if iface.get("ipv6_dhcp_server"):
