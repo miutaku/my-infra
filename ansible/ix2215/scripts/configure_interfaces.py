@@ -32,6 +32,17 @@ def get_interface_block(running: str, iface_name: str) -> str:
     return m.group(0) if m else ""
 
 
+def normalize_ipv6_iid(value: str) -> str:
+    """Convert a 64-bit IID to the NEC IX eight-octet CLI format."""
+    value = value.strip()
+    if re.fullmatch(r"[0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){7}", value):
+        return value.lower()
+    if re.fullmatch(r"[0-9a-fA-F]{4}(?::[0-9a-fA-F]{4}){3}", value):
+        digits = value.replace(":", "").lower()
+        return ":".join(digits[i:i + 2] for i in range(0, 16, 2))
+    raise ValueError("Invalid IPv6 interface identifier format")
+
+
 def iface_lines(iface: dict) -> list[str]:
     lines = []
 
@@ -84,7 +95,8 @@ def iface_lines(iface: dict) -> list[str]:
     if iface.get("ipv6_enable"):
         lines.append("  ipv6 enable")
     if iface.get("ipv6_interface_identifier"):
-        lines.append(f"  ipv6 interface-identifier {iface['ipv6_interface_identifier']}")
+        iid = normalize_ipv6_iid(iface["ipv6_interface_identifier"])
+        lines.append(f"  ipv6 interface-identifier {iid}")
     if iface.get("ipv6_traffic_class"):
         lines.append(f"  ipv6 traffic-class {iface['ipv6_traffic_class']}")
     if iface.get("ipv6_autoselect"):
