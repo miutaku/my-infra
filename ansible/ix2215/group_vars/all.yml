@@ -310,6 +310,11 @@ ix_dhcpv6_client_profiles:
     option_request: "dns-servers"
     ia_pd_subscribers:
       - "GigaEthernet2.0 ::/64 eui-64"
+      - "BVI10 0:0:0:10::/64 eui-64"
+      - "BVI11 0:0:0:11::/64 eui-64"
+      - "BVI15 0:0:0:15::/64 eui-64"
+      - "BVI20 0:0:0:20::/64 eui-64"
+      # WORK/GUEST remain IPv4-only to preserve their separate PBR exits.
 
 ix_dhcpv6_server_profiles:
   - name: "dhcpv6-sv"
@@ -464,6 +469,10 @@ ix_interfaces:
   - name: "BVI10"
     description: "MGMT"
     ip_address: "192.168.10.254/24"
+    ipv6_enable: true
+    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_nd_ra: true
+    ipv6_nd_ra_other_config_flag: true
     ip_dhcp_binding: "mgmt"
     bridge_group: 10
     http_server_ip_enable: true
@@ -472,6 +481,10 @@ ix_interfaces:
   - name: "BVI11"
     description: "SERVER"
     ip_address: "192.168.11.254/24"
+    ipv6_enable: true
+    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_nd_ra: true
+    ipv6_nd_ra_other_config_flag: true
     ip_dhcp_binding: "server"
     bridge_group: 11
     shutdown: false
@@ -479,6 +492,10 @@ ix_interfaces:
   - name: "BVI20"
     description: "CLIENT"
     ip_address: "192.168.20.254/24"
+    ipv6_enable: true
+    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_nd_ra: true
+    ipv6_nd_ra_other_config_flag: true
     ip_dhcp_binding: "client"
     bridge_group: 20
     shutdown: false
@@ -486,6 +503,10 @@ ix_interfaces:
   - name: "BVI15"
     description: "IOT"
     ip_address: "192.168.15.254/24"
+    ipv6_enable: true
+    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_nd_ra: true
+    ipv6_nd_ra_other_config_flag: true
     # ip_dhcp_binding はグローバルの "ip dhcp binding iot" で代替
     bridge_group: 15
     shutdown: false
