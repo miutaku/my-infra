@@ -319,6 +319,14 @@ ix_dhcpv6_client_profiles:
 ix_dhcpv6_server_profiles:
   - name: "dhcpv6-sv"
     dns_server: "dhcp"
+  - name: "dhcpv6-sv-10"
+    dns_server: "dhcp"
+  - name: "dhcpv6-sv-11"
+    dns_server: "dhcp"
+  - name: "dhcpv6-sv-15"
+    dns_server: "dhcp"
+  - name: "dhcpv6-sv-20"
+    dns_server: "dhcp"
 
 # ---------------------------------------------------------------------------
 # DDNS (v6プラス固定IP 更新用)
@@ -470,7 +478,7 @@ ix_interfaces:
     description: "MGMT"
     ip_address: "192.168.10.254/24"
     ipv6_enable: true
-    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_dhcp_server: "dhcpv6-sv-10"
     ipv6_nd_ra: true
     ipv6_nd_ra_other_config_flag: true
     ip_dhcp_binding: "mgmt"
@@ -482,7 +490,7 @@ ix_interfaces:
     description: "SERVER"
     ip_address: "192.168.11.254/24"
     ipv6_enable: true
-    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_dhcp_server: "dhcpv6-sv-11"
     ipv6_nd_ra: true
     ipv6_nd_ra_other_config_flag: true
     ip_dhcp_binding: "server"
@@ -493,7 +501,7 @@ ix_interfaces:
     description: "CLIENT"
     ip_address: "192.168.20.254/24"
     ipv6_enable: true
-    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_dhcp_server: "dhcpv6-sv-20"
     ipv6_nd_ra: true
     ipv6_nd_ra_other_config_flag: true
     ip_dhcp_binding: "client"
@@ -504,7 +512,7 @@ ix_interfaces:
     description: "IOT"
     ip_address: "192.168.15.254/24"
     ipv6_enable: true
-    ipv6_dhcp_server: "dhcpv6-sv"
+    ipv6_dhcp_server: "dhcpv6-sv-15"
     ipv6_nd_ra: true
     ipv6_nd_ra_other_config_flag: true
     # ip_dhcp_binding はグローバルの "ip dhcp binding iot" で代替
