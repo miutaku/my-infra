@@ -5,4 +5,5 @@ resources:
   - github-app-secret.yaml
   - github-token-secret.yaml
   - github-my-infra-token-secret.yaml
+  - github-tnlastation-compose-token-secret.yaml
   - reventer-cache-pvc.yaml
