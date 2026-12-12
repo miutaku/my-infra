@@ -311,6 +311,13 @@
     "file": "k8s/pve/arc-runners/reventer-cache-pvc.yaml"
   },
   {
+    "id": "k8s/pve/architecture-automation/resources.yaml:ExternalSecret:architecture-automation:github-architecture-automation-token-secret",
+    "type": "ExternalSecret",
+    "name": "github-architecture-automation-token-secret",
+    "namespace": "architecture-automation",
+    "file": "k8s/pve/architecture-automation/resources.yaml"
+  },
+  {
     "id": "k8s/pve/architecture-automation/resources.yaml:ExternalSecret:architecture-automation:github-automation-token-secret",
     "type": "ExternalSecret",
     "name": "github-automation-token-secret",
