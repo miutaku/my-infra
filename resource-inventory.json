@@ -276,6 +276,13 @@
     "file": "k8s/pve/arc-runners/github-my-infra-token-secret.yaml"
   },
   {
+    "id": "k8s/pve/arc-runners/github-tnlastation-compose-token-secret.yaml:ExternalSecret:arc-runners:github-tnlastation-compose-token-secret",
+    "type": "ExternalSecret",
+    "name": "github-tnlastation-compose-token-secret",
+    "namespace": "arc-runners",
+    "file": "k8s/pve/arc-runners/github-tnlastation-compose-token-secret.yaml"
+  },
+  {
     "id": "k8s/pve/arc-runners/github-token-secret.yaml:ExternalSecret:arc-runners:github-token-secret",
     "type": "ExternalSecret",
     "name": "github-token-secret",
