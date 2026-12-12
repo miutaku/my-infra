@@ -19,7 +19,7 @@ spec:
       releaseName: architecture-automation-codex
       values: |
         githubConfigUrl: https://github.com/miutaku/architecture-automation
-        githubConfigSecret: github-automation-token-secret
+        githubConfigSecret: github-architecture-automation-token-secret
         controllerServiceAccount:
           namespace: arc-systems
           name: arc-systems-gha-rs-controller

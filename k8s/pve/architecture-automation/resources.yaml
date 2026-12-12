@@ -27,6 +27,28 @@ spec:
       decodingStrategy: None
       metadataPolicy: None
 ---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: github-architecture-automation-token-secret
+  namespace: architecture-automation
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+  target:
+    name: github-architecture-automation-token-secret
+    creationPolicy: Owner
+    deletionPolicy: Retain
+  data:
+  - secretKey: github_token
+    remoteRef:
+      key: GITHUB_ARCHITECTURE_AUTOMATION_RUNNER_PAT
+      conversionStrategy: Default
+      decodingStrategy: None
+      metadataPolicy: None
+---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
