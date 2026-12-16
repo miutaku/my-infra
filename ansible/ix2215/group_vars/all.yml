@@ -82,6 +82,13 @@ ix_proxy_dns:
   ip_enable: true
   ip_request: "both"
   ipv6_enable: true
+  forwarders:
+    - name: "tnlastation"
+      server: "192.168.11.201"
+      priority: 200
+      domains:
+        - "tnlastation"
+        - "tnlastation.miutaku.internal"
 
 # ---------------------------------------------------------------------------
 # IP routing & UFS cache

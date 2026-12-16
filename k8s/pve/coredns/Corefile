@@ -43,7 +43,7 @@
       192.168.11.191  nas-01.miutaku.internal
       192.168.11.192  nas-02.miutaku.internal
       192.168.11.204  magic-mirror.miutaku.internal
-      192.168.11.210  tnlastation.miutaku.internal
+      192.168.11.210  tnlastation.miutaku.internal tnlastation
       192.168.11.215  tnlastation-staging.miutaku.internal
       192.168.11.228  home-k8s-vip.miutaku.internal
       192.168.11.250  pbs-01.miutaku.internal

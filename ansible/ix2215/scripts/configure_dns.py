@@ -39,6 +39,14 @@ def desired_lines() -> list[str]:
     if pdns.get("ipv6_enable"):
         lines.append("proxy-dns ipv6 enable")
 
+    for forwarder in pdns.get("forwarders", []):
+        name = forwarder["name"]
+        for domain in forwarder["domains"]:
+            lines.append(f"url-list {name} permit domain {domain}")
+        lines.append(
+            f"proxy-dns server {forwarder['server']} url-list {name} priority {forwarder['priority']}"
+        )
+
     return lines
 
 
@@ -50,7 +58,8 @@ def main() -> None:
     with connect() as conn:
         running = get_running_config(conn)
 
-    missing = [l for l in want if l not in running]
+    configured = set(running.splitlines())
+    missing = [l for l in want if l not in configured]
 
     if not missing:
         emit(False, dry_run, "DNS already configured")
@@ -63,7 +72,7 @@ def main() -> None:
         return
 
     with connect() as conn:
-        conn.send_config_set(missing)
+        conn.send_config_set(missing, error_pattern=r"(?m)^[ \t]*%[^\r\n]*")
         conn.save_config()
 
     emit(True, False, f"Applied {len(missing)} DNS line(s)", diff)
