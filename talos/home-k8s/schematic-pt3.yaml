@@ -1,0 +1,5 @@
+customization:
+  systemExtensions:
+    officialExtensions:
+      - siderolabs/dvb-pt3
+      - siderolabs/qemu-guest-agent

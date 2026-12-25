@@ -9,7 +9,7 @@
 | 基盤 | 現在の構成・役割 |
 | --- | --- |
 | 自宅 | Proxmox VE 2ホスト。Talos VM、TrueNAS、その他のVM/LXCを収容 |
-| home-k8s | Talos v1.14.1 / Kubernetes v1.35.7。control plane VM 3台、worker VM 2台、Raspberry Pi worker 2台 |
+| home-k8s | Talos v1.15.0 / Kubernetes v1.35.7。control plane VM 3台、worker VM 2台、Raspberry Pi worker 2台 |
 | STG・PRD OKE | 東京リージョン、環境別OCIアカウント。OKE BASIC / Kubernetes v1.36.4 / Flannel |
 | OKE worker | 各環境にbase 1台＋burst 0〜1台。A1 Flex、1台あたり2 OCPU・12GB RAM・boot 50GB |
 | OCI監視基盤 | OKEから独立したE2.1.Micro VM 2台／環境 |

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+image="${1:?usage: mirakurun-image-smoke-test IMAGE}"
+repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+name="mirakurun-smoke-$$"
+config="$(mktemp -d)"
+trap 'docker rm -f "$name" >/dev/null 2>&1 || true; rm -rf "$config"' EXIT
+
+ruby -ryaml -e '
+  YAML.safe_load(File.read(ARGV[0]))["data"].each { |key, value| File.write(File.join(ARGV[1], key), value) }
+' "$repo/k8s/pve/mirakurun/mirakurun-configmap.yaml" "$config"
+chmod 0755 "$config"
+
+docker run --rm --entrypoint bash "$image" -ec \
+  'node --version; for tool in arib-b25-stream-test dvbv5-zap recpt1; do command -v "$tool"; done'
+
+docker run --detach --name "$name" --publish 127.0.0.1::40772 \
+  --volume "$config/server.yml:/app-config/server.yml:ro" \
+  --volume "$config/tuners.yml:/app-config/tuners.yml:ro" \
+  --volume "$config/channels.yml:/app-config/channels.yml:ro" \
+  "$image" >/dev/null
+api="http://$(docker port "$name" 40772/tcp | head -n1)/api"
+
+for _ in $(seq 1 30); do
+  if curl -fsS --max-time 3 "$api/version" 2>/dev/null; then
+    echo
+    curl -fsS --max-time 5 "$api/tuners" | jq -e '
+      ([.[] | select(.types == ["GR"])] | length) == 2 and
+      ([.[] | select(.types == ["BS", "CS"])] | length) == 2' >/dev/null
+    echo "smoke test passed: $image"
+    exit 0
+  fi
+  sleep 2
+done
+docker logs --tail 50 "$name" >&2
+echo "Mirakurun API did not respond" >&2
+exit 1

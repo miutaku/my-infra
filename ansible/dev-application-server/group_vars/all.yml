@@ -91,8 +91,8 @@ dev_apt_packages:
   - xorg-dev
   - xvfb
 
-talosctl_version: "1.14.1"
-talosctl_sha256: 7233ece94c94296a033a6ddb5efe0baf508a94c71de7e6c7b286500705924208
+talosctl_version: "1.15.0"
+talosctl_sha256: 609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da
 
 codex_version: "0.163.0"
 codex_archive_sha256: 582646c6bf0561eb0de540f7fc85b9121b0091a826bc6e96830b7f1722122182

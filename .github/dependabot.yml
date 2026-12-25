@@ -4,6 +4,3 @@ updates:
     directory: "/docker/mirakurun"
     schedule:
       interval: "daily"
-    labels:
-      - "dependencies"
-      - "docker"

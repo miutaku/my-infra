@@ -5,6 +5,7 @@ resources:
   - mirakurun-secret.yaml
   - mirakurun-ghcr-pull-secret.yaml
   - mirakurun-configmap.yaml
+  - mirakurun-pvc.yaml
   - mirakurun-service.yaml
   - mirakurun-endpointslice.yaml
 

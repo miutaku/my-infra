@@ -3,8 +3,11 @@ FROM node:24.22.1-bookworm-slim AS node-runtime
 FROM chinachu/mirakurun:amd64-4.1.3
 
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
-ENV NODE_VERSION=24.22.1
-RUN node --version | grep -Fx v24.22.1
+# ベースイメージが持つ古い値を消す。
+ENV NODE_VERSION=
+RUN node -e 'const {engines} = require("/app/package.json"); \
+    if (!require("/app/node_modules/semver").satisfies(process.version, engines.node)) { \
+      console.error(`Node.js ${process.version} does not satisfy ${engines.node}`); process.exit(1); }'
 
 # ビルド時に recpt1 / decrypt ライブラリをインストールしておくことで
 # コンテナ起動時の長時間ビルドを回避する。
