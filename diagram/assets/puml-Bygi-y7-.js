@@ -1427,7 +1427,7 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
       skinparam RectangleBorderStyle<<HomeSiteLanClient>> dashed
 
       rectangle "==Windows / 作業環境\\n\\nデスクトップ" <<HomeSiteLanClientPve>> as HomeSiteLanClientPve
-      rectangle "==PC・クライアント端末\\n\\n192.168.20.210 / 192.168.20.212 / 192.168.20.222 / 192.168.20.223 / 192.168.20.224" <<HomeSiteLanClientPhysical_clients>> as HomeSiteLanClientPhysical_clients
+      rectangle "==PC・クライアント端末\\n\\n192.168.20.210 / 192.168.20.222 / 192.168.20.223 / 192.168.20.224" <<HomeSiteLanClientPhysical_clients>> as HomeSiteLanClientPhysical_clients
       rectangle "==WoL relay / Raspberry Pi\\n\\n192.168.20.250" <<HomeSiteLanClientWol>> as HomeSiteLanClientWol
     }
     rectangle "VLAN31 / 192.168.31.0/24" <<HomeSiteLanGuest>> as HomeSiteLanGuest {
