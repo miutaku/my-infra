@@ -30,6 +30,12 @@
     "file": "ansible/truenas/host_vars/nas-02.yml"
   },
   {
+    "id": "ansible/truenas/host_vars/nas-02.yml:dataset:raid1_case/home-k8s-mirakurun",
+    "type": "TrueNAS dataset",
+    "name": "raid1_case/home-k8s-mirakurun",
+    "file": "ansible/truenas/host_vars/nas-02.yml"
+  },
+  {
     "id": "ansible/truenas/host_vars/nas-02.yml:dataset:raid1_case/home-k8s-nextcloud-html",
     "type": "TrueNAS dataset",
     "name": "raid1_case/home-k8s-nextcloud-html",
@@ -1415,6 +1421,20 @@
     "name": "ghcr-pull-secret",
     "namespace": "app-mirakurun",
     "file": "k8s/pve/mirakurun/mirakurun-ghcr-pull-secret.yaml"
+  },
+  {
+    "id": "k8s/pve/mirakurun/mirakurun-pvc.yaml:PersistentVolume::home-k8s-mirakurun-nfs",
+    "type": "PersistentVolume",
+    "name": "home-k8s-mirakurun-nfs",
+    "namespace": "",
+    "file": "k8s/pve/mirakurun/mirakurun-pvc.yaml"
+  },
+  {
+    "id": "k8s/pve/mirakurun/mirakurun-pvc.yaml:PersistentVolumeClaim:app-mirakurun:mirakurun-data",
+    "type": "PersistentVolumeClaim",
+    "name": "mirakurun-data",
+    "namespace": "app-mirakurun",
+    "file": "k8s/pve/mirakurun/mirakurun-pvc.yaml"
   },
   {
     "id": "k8s/pve/mirakurun/mirakurun-secret.yaml:ExternalSecret:app-mirakurun:mirakurun-bcas-keys",
