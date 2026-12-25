@@ -1,0 +1,10 @@
+machine:
+  install:
+    image: factory.talos.dev/metal-installer/d0744584b8bb21a42c470d4a10412b1a061b09e6e0198770326ae4a8dde9663e@sha256:567e746d6ed3958ba387f946fa7e81679f0e8d1c5edf2a7692d929beb122c9a9
+  kernel:
+    modules:
+      # 拡張が自動ロードを抑止するため明示する。
+      - name: earth-pt3
+  nodeLabels:
+    hardware.miutaku/dvb: "true"
+    hardware.miutaku/pt3: "true"

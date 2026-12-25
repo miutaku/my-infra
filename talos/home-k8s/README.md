@@ -4,8 +4,9 @@ home-k8sの本番クラスタ。API endpointはTalos内蔵L2 VIP
 `https://192.168.11.228:6443`。VLAN 11にコントロールプレーン3台（`.137`–`.139`）、汎用worker 2台（`.140`、`.141`）、
 ビルド用worker 1台（`.143`）を置く。VLAN 10にはRaspberry Pi 4 worker 2台（`.107`、`.109`）を置く。machine config、PKI、kubeconfigは
 `.generated`だけへ生成し、GitやBSMへ平文保存しない。
-installerはv1.14.1 amd64 manifestのdigestを`cluster.env`で固定し、version更新時は
-Image Factory registryから新digestを再取得する。
+installerはv1.15.0 amd64 manifestのdigestを`cluster.env`で固定し、version更新時は
+Image Factory registryから新digestを再取得する。PT3を載せる`worker-01`とRaspberry Piはschematicが
+異なるため、`patches/worker-01-pt3.yaml`と`patches/worker-rpi4.yaml`のdigestも同時に更新する。
 
 1. ProxmoxのVM ID、IX2215の固定IP、MACアドレスの重複がないことを確認する。
 2. IX2215の固定DHCP 5件を反映する。
@@ -28,7 +29,7 @@ Image Factory registryから新digestを再取得する。
 | `worker-04-talos-home-rpi4-arm64` | `192.168.10.109` | 4 GB | arm64 | `/dev/sda` |
 
 Piは`rpi_generic` schematic `ee21ef4a5ef808a9b7484cc0dda0f25075021691c8c09a276591eedb638ea1f9`
-のTalos v1.14.1 raw imageから起動する。machine configには`patches/worker-rpi4.yaml`と各hostname patchを
+のTalos v1.15.0 raw imageから起動する。machine configには`patches/worker-rpi4.yaml`と各hostname patchを
 適用し、`qemu-guest-agent`を含めない。両nodeはVLAN 10のDHCP予約を
 維持し、API VIP `192.168.11.228`へroutingする。
 
@@ -45,6 +46,37 @@ VLAN 11のMetalLB speakerとWoLは既存のLAN区間を維持するためnetwork
 HAのreplicaは物理failure domain単位に分散する。schedulerがresource requestを基に配置を選ぶ。
 共有NFSはネットワークストレージなので、NASへの依存だけではPVE固定の理由にしない。
 残る制約と検証方法は[配置方針](../../docs/home-workload-placement.md)を参照。
+
+## PT3 worker
+
+`worker-01-talos-home-pve-amd64`（`192.168.11.140`、VM `13004`、`pve-x570`）はEarthsoft PT3を使う。
+`schematic-pt3.yaml`は公式の`siderolabs/dvb-pt3`拡張を加えたamd64専用のschematicで、他のnodeには使わない。
+`patches/worker-01-hostname.yaml`に加えて`patches/worker-01-pt3.yaml`を適用し、installer image、
+`earth-pt3` module、`hardware.miutaku/dvb=true`と`hardware.miutaku/pt3=true`のnode labelを設定する。
+汎用workerを兼ねるためtaintは付けない。
+
+PT3はProxmoxのPCI mapping `earthsoft_pt3`でVMへ渡す。割り当ての変更はVMを停止・起動すると有効になる。
+
+## Talosのversion更新
+
+`cluster.env`と同versionの`talosctl`を使い、etcd snapshotを取得してから1台ずつ更新する。
+control planeを先に更新し、各nodeのReadyとetcd 3 memberを確認してから次へ進む。
+image参照はnodeの種類ごとに異なる。
+
+| node | image |
+|---|---|
+| control plane 3台、`worker-02`、`worker-05` | `cluster.env`の`SCHEMATIC_ID`と`INSTALLER_DIGEST` |
+| `worker-01` | `patches/worker-01-pt3.yaml` |
+| `worker-03`、`worker-04` | `patches/worker-rpi4.yaml` |
+
+```bash
+talosctl -e 192.168.11.137 -n "$NODE_IP" patch machineconfig --patch "@$PATCH" --dry-run
+talosctl -e 192.168.11.137 -n "$NODE_IP" patch machineconfig --patch "@$PATCH" --mode=no-reboot
+talosctl -e 192.168.11.137 -n "$NODE_IP" upgrade --image "$INSTALLER_IMAGE"
+```
+
+`machine.install.image`もupgradeと同じ参照へ更新する。起動しない場合は`talosctl rollback`で
+直前のversionへ戻す。Proxmoxに置く初期起動用ISOは`terraform/pve`で別に管理する。
 
 管理端末では資格情報そのものをshell設定へ埋め込まず、次のパスだけを環境変数に設定する。
 
