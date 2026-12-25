@@ -1,0 +1,112 @@
+diff --git a/docs/architecture/README.md b/docs/architecture/README.md
+index 788f5ab7..95cb5458 100644
+--- a/docs/architecture/README.md
++++ b/docs/architecture/README.md
+@@ -75,7 +75,7 @@ replica数・一時Job/runner Pod・各アプリの内部実装を個別サー
+ 
+ Windows VM60000はTerraform管理外だが省略しない。`npm run audit:pve` は既存SSH接続を使う読み取り専用の調査で、ゲスト名・ID・状態・bridge/tagのみ保存する。
+ 
+-包含は線ではなく境界で表す。PVEは共通クラスタとして、その中にVM/LXC、さらにTalos LinuxやDockerを入れる。VMの物理ホストはmetadata、VLANは各ゲストの属性に保持し、配置図は全14 VM・4 LXCを一ページにまとめる。home-k8sのサービス・DB・監視・運用基盤もクラスタ内に入れる。全体は要約した接続だけを表示し、通信・保存先の詳細は要素を開いて確認する。TrueNASはrunner cache用nas-01とアプリデータ用nas-02を分け、TNLAStationはPRD/STGごとにチューナー・DB・NFSパスを対応させる。
++包含は線ではなく境界で表す。PVEは共通クラスタとして、その中にVM/LXC、さらにTalos LinuxやDockerを入れる。VMの物理ホストはmetadata、VLANは各ゲストの属性に保持し、配置図は全14 VM・3 LXCを一ページにまとめる。home-k8sのサービス・DB・監視・運用基盤もクラスタ内に入れる。全体は要約した接続だけを表示し、通信・保存先の詳細は要素を開いて確認する。TrueNASはrunner cache用nas-01とアプリデータ用nas-02を分け、TNLAStationはPRD/STGごとにチューナー・DB・NFSパスを対応させる。
+ 
+ ネットワーク機器からIX2215・US-8-60W・FS APとPVEの接続、VLANを開ける。native1とtag10/11/15/20/31、VMのNIC tag、guest ACLを区別する。PVEはvmbr0とVLAN subinterface/bridgeを使用し、vlan-aware設定があるとは記載しない。設定上のDHCP予約を現在の管理IPと混同しない。正確なケーブルポートとAPのSSID別VLAN割当は未確認として残す。根拠と限界は `evidence/network.md`。
+ 
+diff --git a/docs/architecture/deployment.c4 b/docs/architecture/deployment.c4
+index ddbf8f86..0548ba18 100644
+--- a/docs/architecture/deployment.c4
++++ b/docs/architecture/deployment.c4
+@@ -27,7 +27,6 @@ deployment {
+         container loockit2 'Loockit 02 / CT12903 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12903" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_b } }
+       }
+       cluster tuners 'Mirakurun / チューナー' {
+-        container tuner_prod '旧Mirakurun / CT12901 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun' { instanceOf premises.pve.tuner_prod } }
+         container tuner_stg 'Mirakurun STG / CT12904・PX-S1UD / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/mirakurun-staging-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun_staging" vmId "12904" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Mirakurun / PX-S1UD' { instanceOf premises.pve.tuner_stg } }
+       }
+       cluster network_management 'ネットワーク管理' {
+diff --git a/docs/architecture/details.c4 b/docs/architecture/details.c4
+index 1c8dfd34..64c68972 100644
+--- a/docs/architecture/details.c4
++++ b/docs/architecture/details.c4
+@@ -112,7 +112,6 @@ model {
+     component unifi 'UniFi OS / VM13201' { description '192.168.0.132:11443 / native1。US-8-60Wの構成・監視を管理。' }
+     component loockit_a 'Loockit 01 / CT12902' { description '192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。' }
+     component loockit_b 'Loockit 02 / CT12903' { description '192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。' }
+-    component tuner_prod '旧Mirakurun / LXC12901' { description '192.168.11.132:40772。' }
+     component tuner_stg 'Mirakurun STG / LXC12904' { description '192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。' }
+   }
+   extend premises.hardware {
+diff --git a/docs/architecture/evidence/pve-runtime.json b/docs/architecture/evidence/pve-runtime.json
+index dfe4ba87..d017e918 100644
+--- a/docs/architecture/evidence/pve-runtime.json
++++ b/docs/architecture/evidence/pve-runtime.json
+@@ -95,25 +95,6 @@
+             }
+           ]
+         },
+-        {
+-          "id": 12901,
+-          "name": "mirakurun-01-ubuntu-26-04-home-lxc-amd64",
+-          "kind": "lxc",
+-          "status": "running",
+-          "network": [
+-            {
+-              "interface": "net0",
+-              "bridge": "vmbr0",
+-              "tag": 20
+-            }
+-          ],
+-          "runtimeContainers": [
+-            {
+-              "name": "mirakurun",
+-              "image": "ghcr.io/miutaku/mirakurun:e47c455"
+-            }
+-          ]
+-        },
+         {
+           "id": 12902,
+           "name": "loockit-01-ubuntu-26-04-home-lxc-amd64",
+diff --git a/docs/architecture/tests/architecture-navigation.test.mjs b/docs/architecture/tests/architecture-navigation.test.mjs
+index bab60541..03541cf4 100644
+--- a/docs/architecture/tests/architecture-navigation.test.mjs
++++ b/docs/architecture/tests/architecture-navigation.test.mjs
+@@ -70,7 +70,7 @@ test('TNLAStation PRD and STG each use their own tuner and DB as declared in Kus
+  assert.ok(!relation('premises.home.recording.tnlastation.backend','premises.pve.tuner_stg','runtime'));
+  assert.ok(!relation('premises.home.recording.tnlastation_staging.backend',prodTuner,'runtime'));
+  assert.ok(relation('premises.home.recording.epgstation',prodTuner,'runtime'));
+- assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.pve.tuner_prod'||n.id==='premises.home.recording.mirakurun_staging'));
++ assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.home.recording.mirakurun_staging'));
+ });
+ test('NUT Pi identities and cross-power monitoring match both Ansible host_vars, with UniFi managing the switch',()=>{
+  for(const [suffix,ref]of [['112','pi_a'],['113','pi_b']]){
+diff --git a/docs/architecture/tests/model-coverage.test.mjs b/docs/architecture/tests/model-coverage.test.mjs
+index f365a19e..8715006f 100644
+--- a/docs/architecture/tests/model-coverage.test.mjs
++++ b/docs/architecture/tests/model-coverage.test.mjs
+@@ -22,12 +22,12 @@ test('every source declaration resolves into the compiled model and every Applic
+  }
+ });
+ test('manual details preserve independent media workers, LXC, DB, NUT and correct local monitoring storage',()=>{
+- for(const ref of ['premises.home.recording.tnlastation.encode','premises.home.recording.tnlastation.streaming','premises.home.recording.tnlastation.mediamtx','premises.pve.loockit_a','premises.pve.loockit_b','premises.pve.tuner_prod','premises.pve.tuner_stg','premises.home.databases.postgres','premises.home.databases.mariadb','premises.pve.pbs','external.idrive','premises.hardware.ups.pi_a','premises.hardware.ups.pi_b'])assert.ok(model.elements[ref],ref);
++ for(const ref of ['premises.home.recording.tnlastation.encode','premises.home.recording.tnlastation.streaming','premises.home.recording.tnlastation.mediamtx','premises.pve.loockit_a','premises.pve.loockit_b','premises.pve.tuner_stg','premises.home.databases.postgres','premises.home.databases.mariadb','premises.pve.pbs','external.idrive','premises.hardware.ups.pi_a','premises.hardware.ups.pi_b'])assert.ok(model.elements[ref],ref);
+  const relations=Object.values(model.relations);
+  assert.ok(relations.some(r=>r.source.model==='premises.home.agent.collector'&&r.target.model==='premises.home.agent.local_store'));
+  assert.ok(!relations.some(r=>r.source.model==='premises.home.agent'&&r.target.model==='monitoring.vms'));
+  const physical=Object.values(model.deployments.elements);
+- assert.equal(physical.filter(r=>r.kind==='container').length,4);
++ assert.equal(physical.filter(r=>r.kind==='container').length,3);
+  for(const element of Object.values(model.elements))for(const link of element.links??[]){
+   const prefix='https://github.com/miutaku/my-infra/';if(!link.url.startsWith(prefix))continue;
+   const path=link.url.replace(/^https:\/\/github.com\/miutaku\/my-infra\/(blob|tree)\/main\//,'');
+diff --git a/docs/architecture/views.c4 b/docs/architecture/views.c4
+index 1d9e492c..3f712bea 100644
+--- a/docs/architecture/views.c4
++++ b/docs/architecture/views.c4
+@@ -87,7 +87,7 @@ views {
+   deployment view placement {
+     title 'Proxmox VEクラスタ / 全VM・LXC'
+     description '2ノードの共通クラスタ内でVM/LXCを役割別に分類。各ゲストにVLANを記載し、詳細に配置ホストを保持。home-k8s VM内はTalos Linux、LXC内はDockerサービス。'
+-    include homeSite.pve, homeSite.pve.controlplanes, homeSite.pve.workers, homeSite.pve.loadbalancers, homeSite.pve.storage, homeSite.pve.smartlocks, homeSite.pve.tuners, homeSite.pve.network_management, homeSite.pve.development, homeSite.pve.desktop, homeSite.pve.display, homeSite.pve.controlplanes.cp1, homeSite.pve.controlplanes.cp2, homeSite.pve.controlplanes.cp3, homeSite.pve.workers.worker1, homeSite.pve.workers.worker2, homeSite.pve.workers.worker5, homeSite.pve.loadbalancers.lb1, homeSite.pve.loadbalancers.lb2, homeSite.pve.storage.nas1, homeSite.pve.storage.nas2, homeSite.pve.storage.pbs, homeSite.pve.smartlocks.loockit1, homeSite.pve.smartlocks.loockit2, homeSite.pve.tuners.tuner_prod, homeSite.pve.tuners.tuner_stg, homeSite.pve.network_management.unifi, homeSite.pve.development.dev, homeSite.pve.desktop.windows, homeSite.pve.display.kiosk, homeSite.pve.controlplanes.cp1.talos, homeSite.pve.controlplanes.cp2.talos, homeSite.pve.controlplanes.cp3.talos, homeSite.pve.workers.worker1.talos, homeSite.pve.workers.worker2.talos, homeSite.pve.workers.worker5.talos, homeSite.pve.smartlocks.loockit1.app, homeSite.pve.smartlocks.loockit2.app, homeSite.pve.tuners.tuner_prod.app, homeSite.pve.tuners.tuner_stg.app, homeSite.pve.network_management.unifi.app
++    include homeSite.pve, homeSite.pve.controlplanes, homeSite.pve.workers, homeSite.pve.loadbalancers, homeSite.pve.storage, homeSite.pve.smartlocks, homeSite.pve.tuners, homeSite.pve.network_management, homeSite.pve.development, homeSite.pve.desktop, homeSite.pve.display, homeSite.pve.controlplanes.cp1, homeSite.pve.controlplanes.cp2, homeSite.pve.controlplanes.cp3, homeSite.pve.workers.worker1, homeSite.pve.workers.worker2, homeSite.pve.workers.worker5, homeSite.pve.loadbalancers.lb1, homeSite.pve.loadbalancers.lb2, homeSite.pve.storage.nas1, homeSite.pve.storage.nas2, homeSite.pve.storage.pbs, homeSite.pve.smartlocks.loockit1, homeSite.pve.smartlocks.loockit2, homeSite.pve.tuners.tuner_stg, homeSite.pve.network_management.unifi, homeSite.pve.development.dev, homeSite.pve.desktop.windows, homeSite.pve.display.kiosk, homeSite.pve.controlplanes.cp1.talos, homeSite.pve.controlplanes.cp2.talos, homeSite.pve.controlplanes.cp3.talos, homeSite.pve.workers.worker1.talos, homeSite.pve.workers.worker2.talos, homeSite.pve.workers.worker5.talos, homeSite.pve.smartlocks.loockit1.app, homeSite.pve.smartlocks.loockit2.app, homeSite.pve.tuners.tuner_stg.app, homeSite.pve.network_management.unifi.app
+     exclude homeSite.pve.bluez1, homeSite.pve.bluez2
+     exclude * -> *
+     autoLayout TopBottom 45 35
