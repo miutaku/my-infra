@@ -10,6 +10,13 @@ on:
     paths:
       - 'docker/mirakurun/**'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: mirakurun-image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository_owner }}/mirakurun
@@ -24,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
@@ -45,13 +54,64 @@ jobs:
             type=sha,prefix=,format=short
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
 
-      - name: Build and push
+      - name: Build
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: docker/mirakurun
           platforms: linux/amd64
-          push: ${{ github.event_name == 'push' }}
-          tags: ${{ steps.meta.outputs.tags }}
+          load: true
+          tags: mirakurun:test
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,ignore-error=true,mode=max
+
+      - name: Smoke test with the production ConfigMap
+        run: scripts/mirakurun-image-smoke-test mirakurun:test
+
+      - name: Push
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: docker/mirakurun
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  update-image-tag:
+    needs: build-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      # 残した GITHUB_TOKEN のヘッダーは PAT より優先され、ruleset に拒否される。
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Kustomize
+        uses: imranismail/setup-kustomize@2ba527d4d055ab63514ba50a99456fc35684947f # v2
+
+      - name: Install pinned Bitwarden Secrets Manager CLI
+        run: |
+          curl --fail --silent --show-error --location \
+            https://github.com/bitwarden/sdk-sm/releases/download/bws-v2.0.0/bws-x86_64-unknown-linux-gnu-2.0.0.zip \
+            --output "$RUNNER_TEMP/bws.zip"
+          echo "a8340ce01da609200441f2eca0e591173e124f012c88a16afda574279c052013  $RUNNER_TEMP/bws.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/bws.zip" bws -d "$RUNNER_TEMP/bws-bin"
+
+      - name: Commit the image tag for Argo CD
+        env:
+          BWS_ACCESS_TOKEN: ${{ secrets.GH_MY_INFRA_BWS_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          GITOPS_PAT="$("$RUNNER_TEMP/bws-bin/bws" secret list |
+            jq -er '.[] | select(.key == "my-infra-gitops-push") | .value')"
+          echo "::add-mask::$GITOPS_PAT"
+          export GITOPS_PAT
+          unset BWS_ACCESS_TOKEN
+          scripts/mirakurun-update-image-tag "$GITHUB_SHA"

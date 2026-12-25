@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+sha="${1:?usage: mirakurun-update-image-tag COMMIT_SHA}"
+tag="${sha:0:7}"
+image=ghcr.io/miutaku/mirakurun
+overlay=k8s/pve/mirakurun
+: "${GITOPS_PAT:?}"
+export GITOPS_PAT
+
+git config user.name 'github-actions[bot]'
+git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+for attempt in 1 2 3 4 5; do
+  git fetch --quiet --depth=1 origin main
+  git checkout --quiet --force --detach FETCH_HEAD
+
+  if ! git diff --quiet "$sha" HEAD -- docker/mirakurun; then
+    echo "main has a newer docker/mirakurun than $sha; skipping"
+    exit 0
+  fi
+
+  (cd "$overlay" && kustomize edit set image "$image=$image:$tag")
+  if git diff --quiet -- "$overlay/kustomization.yaml"; then
+    echo "image tag is already $tag"
+    exit 0
+  fi
+  git commit --quiet --message "chore(mirakurun): update image tag to $tag" -- "$overlay/kustomization.yaml"
+
+  # shellcheck disable=SC2016
+  if git -c credential.helper= \
+    -c credential.helper='!f() { echo username=x-access-token; echo "password=$GITOPS_PAT"; }; f' \
+    push origin HEAD:refs/heads/main; then
+    exit 0
+  fi
+  echo "push attempt $attempt failed; retrying from the latest main" >&2
+  sleep $((attempt * 3))
+done
+echo "could not update $overlay on main" >&2
+exit 1
