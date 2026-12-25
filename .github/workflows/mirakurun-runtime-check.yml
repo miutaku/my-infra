@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           failed=0
-          for host in 192.168.11.132 192.168.11.142; do
+          for host in 192.168.11.203 192.168.11.142; do
             echo "Mirakurun host: $host"
             if ! curl -fsS --connect-timeout 5 --max-time 15 "http://$host:40772/api/status" |
               jq '{version,process:{arch:.process.arch,platform:.process.platform,versions:.process.versions},errorCount,timerAccuracy}'; then
@@ -24,15 +24,27 @@ jobs:
             fi
           done
           exit "$failed"
-      - name: Check configured Ansible SSH access
+      - name: Check production PT3 tuners
         if: always()
         shell: bash
         run: |
           set -euo pipefail
-          for target in miutaku@192.168.0.115 root@192.168.0.119; do
-            echo "Checking existing SSH access: $target"
-            ssh -o BatchMode=yes -o ConnectTimeout=5 -o ConnectionAttempts=1 \
-              -o StrictHostKeyChecking=accept-new \
-              -o UserKnownHostsFile="${RUNNER_TEMP}/mirakurun-known-hosts" \
-              "$target" 'id -un' || true
-          done
+          curl -fsS --connect-timeout 5 --max-time 15 http://192.168.11.203:40772/api/tuners |
+            jq -e '
+              map({name,types,isAvailable,isFault}),
+              if ([.[] | select(.isAvailable and (.isFault | not))] |
+                  ([.[] | select(.types | index("GR"))] | length) == 2 and
+                  ([.[] | select(.types | index("BS"))] | length) == 2)
+              then "2 GR and 2 BS/CS tuners are available"
+              else error("expected 2 GR and 2 BS/CS tuners") end'
+      - name: Check staging Ansible SSH access
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=root@192.168.0.119
+          echo "Checking existing SSH access: $target"
+          ssh -o BatchMode=yes -o ConnectTimeout=5 -o ConnectionAttempts=1 \
+            -o StrictHostKeyChecking=accept-new \
+            -o UserKnownHostsFile="${RUNNER_TEMP}/mirakurun-known-hosts" \
+            "$target" 'id -un' || true

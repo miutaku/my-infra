@@ -7,7 +7,7 @@ if (!type || !channel) {
 }
 
 const request = http.get({
-  host: "192.168.11.132",
+  host: "192.168.11.203",
   port: 40772,
   path: `/api/channels/${encodeURIComponent(type)}/${encodeURIComponent(channel)}/stream?decode=1`,
   headers: {
