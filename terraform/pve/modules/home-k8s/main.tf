@@ -1,4 +1,5 @@
 locals {
+  # Changing this replaces the protected ISOs. Upgrade running nodes with talosctl.
   talos_version = "v1.14.1"
   schematic_id  = "ce4c980550dd2ab1b17bbf2b08801c7eb59418eafe8f279833297925d67c7515"
   iso_url       = "https://factory.talos.dev/image/${local.schematic_id}/${local.talos_version}/metal-amd64.iso"
@@ -24,6 +25,7 @@ locals {
       name        = "worker-01-talos-home-pve-amd64", node_name = "pve-x570", vm_id = 13004
       mac_address = "02:54:00:13:00:04", ipv4_address = "192.168.11.140"
       cpu_cores   = 16, memory_mb = 20480, disk_gb = 96
+      pci_mapping = "earthsoft_pt3"
     }
     worker_02 = {
       name        = "worker-02-talos-home-pve-amd64", node_name = "pve-b550m", vm_id = 13005
@@ -132,6 +134,14 @@ resource "proxmox_virtual_environment_vm" "talos" {
     }
   }
 
+  dynamic "hostpci" {
+    for_each = lookup(each.value, "pci_mapping", null) != null ? [each.value.pci_mapping] : []
+    content {
+      device  = "hostpci0"
+      mapping = hostpci.value
+    }
+  }
+
   cdrom {
     file_id   = proxmox_download_file.talos_iso[each.value.node_name].id
     interface = "ide2"
@@ -150,8 +160,9 @@ resource "proxmox_virtual_environment_vm" "talos" {
 
   lifecycle {
     prevent_destroy = true
-    # The importer checks ide3 and cannot read an existing ide2 ISO. The other
-    # two settings are provider-only and are not stored by Proxmox.
-    ignore_changes = [cdrom, reboot_after_update, stop_on_destroy]
+    # The importer checks ide3 and cannot read an existing ide2 ISO, and
+    # stop_on_destroy is not stored by Proxmox. Do not add reboot_after_update:
+    # imported VMs keep true, and the automatic apply would restart them.
+    ignore_changes = [cdrom, stop_on_destroy]
   }
 }
