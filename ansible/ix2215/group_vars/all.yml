@@ -246,7 +246,6 @@ ix_dhcp_profiles:
       - "192.168.11.254"  # BVI11 (secondary)
     fixed_assignments:
       - { ip: "192.168.11.101", mac: "52:54:00:25:01:01" } # dev-app-server
-      - { ip: "192.168.11.132", mac: "bc:24:11:be:a0:30" } # Mirakurun LXC (PT3 via Proxmox host)
       - { ip: "192.168.11.133", mac: "bc:24:11:be:a0:31" } # Loockit LXC (Bluetooth via Proxmox host)
       - { ip: "192.168.11.135", mac: "bc:24:11:ad:44:01" } # lb-01
       - { ip: "192.168.11.136", mac: "bc:24:11:ad:44:02" } # lb-02

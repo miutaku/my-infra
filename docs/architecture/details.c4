@@ -112,7 +112,6 @@ model {
     component unifi 'UniFi OS / VM13201' { description '192.168.0.132:11443 / native1。US-8-60Wの構成・監視を管理。' }
     component loockit_a 'Loockit 01 / CT12902' { description '192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。' }
     component loockit_b 'Loockit 02 / CT12903' { description '192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。' }
-    component tuner_prod '旧Mirakurun / LXC12901' { description '192.168.11.132:40772。' }
     component tuner_stg 'Mirakurun STG / LXC12904' { description '192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。' }
   }
   extend premises.hardware {

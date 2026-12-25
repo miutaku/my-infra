@@ -22,12 +22,12 @@ test('every source declaration resolves into the compiled model and every Applic
  }
 });
 test('manual details preserve independent media workers, LXC, DB, NUT and correct local monitoring storage',()=>{
- for(const ref of ['premises.home.recording.tnlastation.encode','premises.home.recording.tnlastation.streaming','premises.home.recording.tnlastation.mediamtx','premises.pve.loockit_a','premises.pve.loockit_b','premises.pve.tuner_prod','premises.pve.tuner_stg','premises.home.databases.postgres','premises.home.databases.mariadb','premises.pve.pbs','external.idrive','premises.hardware.ups.pi_a','premises.hardware.ups.pi_b'])assert.ok(model.elements[ref],ref);
+ for(const ref of ['premises.home.recording.tnlastation.encode','premises.home.recording.tnlastation.streaming','premises.home.recording.tnlastation.mediamtx','premises.pve.loockit_a','premises.pve.loockit_b','premises.pve.tuner_stg','premises.home.databases.postgres','premises.home.databases.mariadb','premises.pve.pbs','external.idrive','premises.hardware.ups.pi_a','premises.hardware.ups.pi_b'])assert.ok(model.elements[ref],ref);
  const relations=Object.values(model.relations);
  assert.ok(relations.some(r=>r.source.model==='premises.home.agent.collector'&&r.target.model==='premises.home.agent.local_store'));
  assert.ok(!relations.some(r=>r.source.model==='premises.home.agent'&&r.target.model==='monitoring.vms'));
  const physical=Object.values(model.deployments.elements);
- assert.equal(physical.filter(r=>r.kind==='container').length,4);
+ assert.equal(physical.filter(r=>r.kind==='container').length,3);
  for(const element of Object.values(model.elements))for(const link of element.links??[]){
   const prefix='https://github.com/miutaku/my-infra/';if(!link.url.startsWith(prefix))continue;
   const path=link.url.replace(/^https:\/\/github.com\/miutaku\/my-infra\/(blob|tree)\/main\//,'');
