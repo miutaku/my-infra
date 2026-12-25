@@ -42,6 +42,7 @@ locals {
       cpu_cores    = 6
       memory_mb    = 12288
       disk_gb      = 96
+      data_disk    = { size = 8, serial = "reventer-ledger-05" }
     }
   })
 
@@ -116,6 +117,19 @@ resource "proxmox_virtual_environment_vm" "talos" {
     discard      = "on"
     iothread     = true
     ssd          = true
+  }
+
+  dynamic "disk" {
+    for_each = lookup(each.value, "data_disk", null) != null ? [each.value.data_disk] : []
+    content {
+      datastore_id = "local-zfs"
+      interface    = "scsi1"
+      size         = disk.value.size
+      serial       = disk.value.serial
+      discard      = "on"
+      iothread     = true
+      ssd          = true
+    }
   }
 
   cdrom {
