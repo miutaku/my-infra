@@ -2294,7 +2294,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
   "physical_clients" [
     likec4_id = "homeSite.lan.client.physical_clients";
     likec4_level = 3;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">PC・クライアント端末</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#d4d4d4">192.168.20.210 / 192.168.20.222 /<BR/>192.168.20.223 / 192.168.20.224</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">PC・クライアント端末</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#d4d4d4">192.168.20.210 / 192.168.20.212 /<BR/>192.168.20.222 / 192.168.20.223 /<BR/>192.168.20.224</FONT></TD></TR></TABLE>>;
     margin = "0.139,0.139";
     width = 3.334;
     height = 1.875;
@@ -5931,9 +5931,10 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node13" class="node">
 <title>physical_clients</title>
 <polygon fill="#737373" stroke="#525252" stroke-width="0" points="2303.69,-597 2046.31,-597 2046.31,-462 2303.69,-462 2303.69,-597"/>
-<text xml:space="preserve" text-anchor="start" x="2086.09" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">PC・クライアント端末</text>
-<text xml:space="preserve" text-anchor="start" x="2060.31" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.210 / 192.168.20.222 /</text>
-<text xml:space="preserve" text-anchor="start" x="2064.48" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.223 / 192.168.20.224</text>
+<text xml:space="preserve" text-anchor="start" x="2086.09" y="-550.5" font-family="Arial" font-size="20.00" fill="#fafafa">PC・クライアント端末</text>
+<text xml:space="preserve" text-anchor="start" x="2060.31" y="-527.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.210 / 192.168.20.212 /</text>
+<text xml:space="preserve" text-anchor="start" x="2060.31" y="-509.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.222 / 192.168.20.223 /</text>
+<text xml:space="preserve" text-anchor="start" x="2122.87" y="-491.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.224</text>
 </g>
 <!-- wol -->
 <g id="node14" class="node">
