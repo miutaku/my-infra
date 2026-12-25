@@ -83,7 +83,7 @@ Windows VM60000はTerraform管理外だが省略しない。`npm run audit:pve` 
 
 最初の図はPVEクラスタ内のhome-k8s VM・TrueNAS・PBSと、宅内ネットワーク・RPi・外部サービスを示す。包含は入れ子、線は公開入口・秘密情報・バックアップ・LAN接続だけを表示する。監視の詳細は監視ビュー、VM/LXCの全件は共通の配置ビューから開く。
 
-- PVE → Loockit/MirakurunのLXC → Dockerサービス。CT名には用途を含め、VMIDだけの表示にしない。
+- PVE → Loockit/Mirakurun STGのLXC → Dockerサービス。CT名には用途を含め、VMIDだけの表示にしない。
 - home-k8s → 各サービス → Web/API・DB・NFS・外部API。LoockitはHAProxy→LXC→BlueZ/Lease、録画はAPI/encode/streaming/HLS/チューナーへ。
 - home-k8sのクラスタ基盤 → API・worker・CNI・Service・DNSと、CSR承認/metrics/ESO/ArgoCD/ARCの実際の接点。
 - ネットワーク機器 → ルーター/SW/AP/トランク → VLAN。配線が未確認の部分は引き続き断定しない。
@@ -92,6 +92,6 @@ LikeC4標準の要素詳細と関係ブラウザは置き換えず使用する�
 
 包含だけの配置図は`containment-layout.mjs`で、その時点のモデルをLikeC4標準の`.likec4.snap`へ整列する。全体は5本の接続を保持したままVMを段組みし、PVE詳細ではコントロールプレーン、ワーカー、ロードバランサー、ストレージ、Loockit、Mirakurunなどを役割別の枠にまとめて整列する。どのビューも物理ホスト別の枠は設けず、クラスタに2ノード構成と記載し、配置ホストは各ゲストのmetadataに保持する。生成スナップショットはGit管理せず、毎回のビルドで作り直す。整列のための架空の通信線は追加しない。
 
-録画図の通信先はMirakurun LXCとし、Service名で接続することを線に記す。Kubernetes Serviceはselectorなし・EndpointSliceでLXCを指定する設定であり、中継プロセスを追加した箱にはしない。ネットワーク機器図の`LAN / VLAN・経路`という抽象ノードは表示せず、VLANセグメントとACLはIX2215から開く。
+録画図の通信先は、PRDがhome-k8sのMirakurun、STGがMirakurun LXCとし、Service名で接続することを線に記す。STGのKubernetes Serviceはselectorなし・EndpointSliceでLXCを指定する設定であり、中継プロセスを追加した箱にはしない。ネットワーク機器図の`LAN / VLAN・経路`という抽象ノードは表示せず、VLANセグメントとACLはIX2215から開く。
 
 全体図のRaspberry Pi worker03/04は一つに集約し、詳細モデルには2台の実体を保持する。home-k8sのサービスはクラスタ直下に置く。VLAN図はVLANごとの枠内に利用側のまとまりを配置し、所属を表す線と個別VM/LXCの箱は表示しない。ルーターの6 IFとWARP経路の7本だけを表示する。PVE利用側の要約は配置モデルのNIC tagから生成し、クリックすると役割別の全VM/CT配置へ進む。物理機器・端末はIX2215の割当定義、RPi workerはTalos設定を根拠とし、DHCP予約全件とソースをmetadataに保持する。予約を稼働実績と混同しない。SW管理IPはnative側を表示し、VLAN10の重複予約を別の稼働機器として描かない。MetalLBのプールとAPI/LB VIPも実定義から取得する。復元元の図はバックアップ経路のみとし、NFSのオンライン利用は専用ビューに分け、両者を相互リンクする。

@@ -27,7 +27,7 @@ deployment {
         container loockit2 'Loockit 02 / CT12903 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12903" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_b } }
       }
       cluster tuners 'Mirakurun / チューナー' {
-        container tuner_prod 'Mirakurun本番 / CT12901・PT3 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun / PT3' { instanceOf premises.pve.tuner_prod } }
+        container tuner_prod '旧Mirakurun / CT12901 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun' { instanceOf premises.pve.tuner_prod } }
         container tuner_stg 'Mirakurun STG / CT12904・PX-S1UD / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/mirakurun-staging-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun_staging" vmId "12904" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Mirakurun / PX-S1UD' { instanceOf premises.pve.tuner_stg } }
       }
       cluster network_management 'ネットワーク管理' {

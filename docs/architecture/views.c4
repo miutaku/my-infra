@@ -139,12 +139,12 @@ views {
   }
   view recording of premises.home.recording {
     title '録画・配信 / PRD・STG'
-    description 'TNLAStation・EPGStationはKubernetes Service名でMirakurun LXCへ接続。PRDは192.168.11.132、STGは192.168.11.142。STG MirakurunのBS/CSはPRDへのfallback。録画領域はnas-02上で分離。'
+    description 'TNLAStation・EPGStationはKubernetes Service名でMirakurunへ接続。PRDはhome-k8sのPod、STGはLXCの192.168.11.142。STG MirakurunのBS/CSはPRDへのfallback。録画領域はnas-02上で分離。'
     include premises.pve
-    include premises.home, premises.home.recording, premises.home.recording.epgstation, premises.home.recording.tnlastation, premises.home.recording.tnlastation_staging, premises.pve.tuner_prod, premises.pve.tuner_stg
+    include premises.home, premises.home.recording, premises.home.recording.epgstation, premises.home.recording.tnlastation, premises.home.recording.tnlastation_staging, premises.home.recording.mirakurun, premises.pve.tuner_stg
     include premises.home.recording.tnlastation with { navigateTo recording_prd }
     include premises.home.recording.tnlastation_staging with { navigateTo recording_stg }
-    include premises.pve.tuner_prod, premises.pve.tuner_stg with { navigateTo placement }
+    include premises.pve.tuner_stg with { navigateTo placement }
     exclude external.edge.routes.** -> *
     exclude * -> * where kind is not runtime
     autoLayout LeftRight 55 40
@@ -190,7 +190,7 @@ views {
     title 'TNLAStation PRD / 制御・エンコード・配信'
     description 'GatewayからWeb・API・HLSへ。APIが録画とffmpeg workerを制御し、専用DBとnas-02の録画領域を使用。'
     include premises.pve
-    include premises.home, premises.home.recording.tnlastation, premises.home.recording.tnlastation.*, premises.pve.tuner_prod, premises.home.databases.postgres, premises.pve.nas02
+    include premises.home, premises.home.recording.tnlastation, premises.home.recording.tnlastation.*, premises.home.recording.mirakurun, premises.home.databases.postgres, premises.pve.nas02
     include premises.pve.nas02 with { navigateTo storage }
     exclude external.edge.routes.** -> *
     exclude * -> * where kind is not runtime
