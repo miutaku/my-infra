@@ -110,7 +110,7 @@ jobs:
         run: |
           set -euo pipefail
           GITOPS_PAT="$("$RUNNER_TEMP/bws-bin/bws" secret list |
-            jq -er '.[] | select(.key == "my-infra-gitops-push") | .value')"
+            jq -er '.[] | select(.key == "MY_INFRA_GITOPS_PUSH") | .value')"
           echo "::add-mask::$GITOPS_PAT"
           export GITOPS_PAT
           unset BWS_ACCESS_TOKEN
