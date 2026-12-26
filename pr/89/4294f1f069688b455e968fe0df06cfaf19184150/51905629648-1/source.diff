@@ -1,0 +1,140 @@
+diff --git a/docs/architecture/README.md b/docs/architecture/README.md
+index 38f294ef..788f5ab7 100644
+--- a/docs/architecture/README.md
++++ b/docs/architecture/README.md
+@@ -83,7 +83,7 @@ Windows VM60000はTerraform管理外だが省略しない。`npm run audit:pve`
+ 
+ 最初の図はPVEクラスタ内のhome-k8s VM・TrueNAS・PBSと、宅内ネットワーク・RPi・外部サービスを示す。包含は入れ子、線は公開入口・秘密情報・バックアップ・LAN接続だけを表示する。監視の詳細は監視ビュー、VM/LXCの全件は共通の配置ビューから開く。
+ 
+-- PVE → Loockit/MirakurunのLXC → Dockerサービス。CT名には用途を含め、VMIDだけの表示にしない。
++- PVE → Loockit/Mirakurun STGのLXC → Dockerサービス。CT名には用途を含め、VMIDだけの表示にしない。
+ - home-k8s → 各サービス → Web/API・DB・NFS・外部API。LoockitはHAProxy→LXC→BlueZ/Lease、録画はAPI/encode/streaming/HLS/チューナーへ。
+ - home-k8sのクラスタ基盤 → API・worker・CNI・Service・DNSと、CSR承認/metrics/ESO/ArgoCD/ARCの実際の接点。
+ - ネットワーク機器 → ルーター/SW/AP/トランク → VLAN。配線が未確認の部分は引き続き断定しない。
+@@ -92,6 +92,6 @@ LikeC4標準の要素詳細と関係ブラウザは置き換えず使用する
+ 
+ 包含だけの配置図は`containment-layout.mjs`で、その時点のモデルをLikeC4標準の`.likec4.snap`へ整列する。全体は5本の接続を保持したままVMを段組みし、PVE詳細ではコントロールプレーン、ワーカー、ロードバランサー、ストレージ、Loockit、Mirakurunなどを役割別の枠にまとめて整列する。どのビューも物理ホスト別の枠は設けず、クラスタに2ノード構成と記載し、配置ホストは各ゲストのmetadataに保持する。生成スナップショットはGit管理せず、毎回のビルドで作り直す。整列のための架空の通信線は追加しない。
+ 
+-録画図の通信先はMirakurun LXCとし、Service名で接続することを線に記す。Kubernetes Serviceはselectorなし・EndpointSliceでLXCを指定する設定であり、中継プロセスを追加した箱にはしない。ネットワーク機器図の`LAN / VLAN・経路`という抽象ノードは表示せず、VLANセグメントとACLはIX2215から開く。
++録画図の通信先は、PRDがhome-k8sのMirakurun、STGがMirakurun LXCとし、Service名で接続することを線に記す。STGのKubernetes Serviceはselectorなし・EndpointSliceでLXCを指定する設定であり、中継プロセスを追加した箱にはしない。ネットワーク機器図の`LAN / VLAN・経路`という抽象ノードは表示せず、VLANセグメントとACLはIX2215から開く。
+ 
+ 全体図のRaspberry Pi worker03/04は一つに集約し、詳細モデルには2台の実体を保持する。home-k8sのサービスはクラスタ直下に置く。VLAN図はVLANごとの枠内に利用側のまとまりを配置し、所属を表す線と個別VM/LXCの箱は表示しない。ルーターの6 IFとWARP経路の7本だけを表示する。PVE利用側の要約は配置モデルのNIC tagから生成し、クリックすると役割別の全VM/CT配置へ進む。物理機器・端末はIX2215の割当定義、RPi workerはTalos設定を根拠とし、DHCP予約全件とソースをmetadataに保持する。予約を稼働実績と混同しない。SW管理IPはnative側を表示し、VLAN10の重複予約を別の稼働機器として描かない。MetalLBのプールとAPI/LB VIPも実定義から取得する。復元元の図はバックアップ経路のみとし、NFSのオンライン利用は専用ビューに分け、両者を相互リンクする。
+diff --git a/docs/architecture/deployment.c4 b/docs/architecture/deployment.c4
+index 21d2f095..ddbf8f86 100644
+--- a/docs/architecture/deployment.c4
++++ b/docs/architecture/deployment.c4
+@@ -27,7 +27,7 @@ deployment {
+         container loockit2 'Loockit 02 / CT12903 / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/loockit-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.loockit" vmId "12903" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Loockit REST・gRPC' { instanceOf premises.pve.loockit_b } }
+       }
+       cluster tuners 'Mirakurun / チューナー' {
+-        container tuner_prod 'Mirakurun本番 / CT12901・PT3 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun / PT3' { instanceOf premises.pve.tuner_prod } }
++        container tuner_prod '旧Mirakurun / CT12901 / VLAN11' { description 'pve-x570' metadata { sourceFile "terraform/mirakurun-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun" vmId "12901" vlan "11" bridge "vmbr0" host "pve-x570" } workload app 'Docker / Mirakurun' { instanceOf premises.pve.tuner_prod } }
+         container tuner_stg 'Mirakurun STG / CT12904・PX-S1UD / VLAN11' { description 'pve-b550m' metadata { sourceFile "terraform/mirakurun-staging-lxc/main.tf" resourceRef "proxmox_virtual_environment_container.mirakurun_staging" vmId "12904" vlan "11" bridge "vmbr0" host "pve-b550m" } workload app 'Docker / Mirakurun / PX-S1UD' { instanceOf premises.pve.tuner_stg } }
+       }
+       cluster network_management 'ネットワーク管理' {
+diff --git a/docs/architecture/details.c4 b/docs/architecture/details.c4
+index ac74f133..1c8dfd34 100644
+--- a/docs/architecture/details.c4
++++ b/docs/architecture/details.c4
+@@ -72,7 +72,7 @@ model {
+       component streaming 'ffmpeg streaming worker'
+       component mediamtx 'MediaMTX / HLS配信'
+     }
+-    component mirakurun 'Mirakurun PRD / Kubernetes Service' { description 'selectorなしLoadBalancer Service。mirakurun.app-mirakurun.svc.cluster.local:40772をEndpointSliceの192.168.11.132:40772へ転送する。' }
++    component mirakurun 'Mirakurun PRD / Kubernetes' { description 'app-mirakurun。worker-01（VM13004）のPT3を使用。192.168.11.203:40772とmirakurun.app-mirakurun.svc.cluster.local:40772でチューナーAPIを提供。' }
+     component mirakurun_staging 'Mirakurun STG / Kubernetes Service' { description 'selectorなしClusterIP Service。mirakurun.app-mirakurun-staging.svc.cluster.local:40772をEndpointSliceの192.168.11.142:40772へ転送する。' }
+     component annict_sync 'Annict録画同期 / CronJob'
+   }
+@@ -112,7 +112,7 @@ model {
+     component unifi 'UniFi OS / VM13201' { description '192.168.0.132:11443 / native1。US-8-60Wの構成・監視を管理。' }
+     component loockit_a 'Loockit 01 / CT12902' { description '192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。' }
+     component loockit_b 'Loockit 02 / CT12903' { description '192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。' }
+-    component tuner_prod 'Mirakurun PRD / LXC12901' { description '192.168.11.132:40772。x570のPT3を使用。EPGStation/TNLAStationへチューナーAPIを提供。' }
++    component tuner_prod '旧Mirakurun / LXC12901' { description '192.168.11.132:40772。' }
+     component tuner_stg 'Mirakurun STG / LXC12904' { description '192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。' }
+   }
+   extend premises.hardware {
+@@ -162,11 +162,10 @@ model {
+   premises.home.recording.tnlastation.streaming .runtime premises.home.recording.tnlastation.mediamtx '配信'
+   premises.home.recording.tnlastation.backend .runtime premises.home.databases.postgres 'PostgreSQL'
+   premises.home.recording.tnlastation.encode .runtime premises.home.databases.postgres 'encode状態'
+-  premises.home.recording.tnlastation.backend .runtime premises.pve.tuner_prod 'Service名で接続 / PRD :40772'
+-  premises.home.recording.epgstation .runtime premises.pve.tuner_prod 'Service名で接続 / PRD :40772'
+-  premises.home.recording.mirakurun .network premises.pve.tuner_prod 'EndpointSlice / 外部LXC'
++  premises.home.recording.tnlastation.backend .runtime premises.home.recording.mirakurun 'Service名で接続 / PRD :40772'
++  premises.home.recording.epgstation .runtime premises.home.recording.mirakurun 'Service名で接続 / PRD :40772'
+   premises.home.recording.mirakurun_staging .network premises.pve.tuner_stg 'EndpointSlice / 外部LXC'
+-  premises.pve.tuner_stg .runtime premises.pve.tuner_prod 'BS/CS TCP fallback'
++  premises.pve.tuner_stg .runtime premises.home.recording.mirakurun 'BS/CS TCP fallback'
+   premises.home.recording.annict_sync .runtime premises.home.annict_scraper '番組照合'
+   premises.home.recording.annict_sync .runtime premises.home.recording.tnlastation.backend '録画登録API'
+   premises.home.annict_scraper .runtime external.annict 'Annict API'
+diff --git a/docs/architecture/tests/architecture-navigation.test.mjs b/docs/architecture/tests/architecture-navigation.test.mjs
+index e2e8a54d..bab60541 100644
+--- a/docs/architecture/tests/architecture-navigation.test.mjs
++++ b/docs/architecture/tests/architecture-navigation.test.mjs
+@@ -52,22 +52,25 @@ test('TNLAStation PRD and STG each use their own tuner and DB as declared in Kus
+  const base=parse(readFileSync('../../k8s/pve/tnlastation/configmap.yaml','utf8'));
+  const stg=parse(readFileSync('../../k8s/pve/tnlastation-staging/kustomization.yaml','utf8'));
+  assert.match(base.data['config.yml'],/mirakurun\.app-mirakurun\.svc/);
+- for(const [folder,file,endpoint,ref]of [['mirakurun','mirakurun-endpointslice.yaml','192.168.11.132','tuner_prod'],['mirakurun-staging','endpointslice.yaml','192.168.11.142','tuner_stg']]){
+-  const slice=parse(readFileSync(`../../k8s/pve/${folder}/${file}`,'utf8'));
+-  assert.equal(slice.endpoints[0].addresses[0],endpoint);
+-  assert.ok(model.elements[`premises.pve.${ref}`].description.txt.includes(endpoint));
+- }
++ const service=parse(readFileSync('../../k8s/pve/mirakurun/mirakurun-service.yaml','utf8'));
++ const deployment=parse(readFileSync('../../k8s/pve/mirakurun/mirakurun-deployment.yaml','utf8'));
++ assert.deepEqual(service.spec.selector,deployment.spec.template.metadata.labels);
++ const slice=parse(readFileSync('../../k8s/pve/mirakurun-staging/endpointslice.yaml','utf8'));
++ assert.equal(slice.endpoints[0].addresses[0],'192.168.11.142');
++ assert.ok(model.elements['premises.pve.tuner_stg'].description.txt.includes('192.168.11.142'));
++ const prodTuner='premises.home.recording.mirakurun';
++ assert.ok(relation('premises.pve.tuner_stg',prodTuner,'runtime'));
+  assert.ok(stg.configMapGenerator[0].literals.some(l=>l.includes('mirakurun.app-mirakurun-staging.svc')));
+- for(const [app,tuner,db]of [['tnlastation','tuner_prod','postgres'],['tnlastation_staging','tuner_stg','postgres_staging']]){
+-  const source=`premises.home.recording.${app}`,target=`premises.pve.${tuner}`;
++ for(const [app,tuner,db]of [['tnlastation',prodTuner,'postgres'],['tnlastation_staging','premises.pve.tuner_stg','postgres_staging']]){
++  const source=`premises.home.recording.${app}`,target=tuner;
+   assert.ok(relation(source+'.backend',target,'runtime'));
+   assert.ok(hasEdge('recording',source,target));
+   assert.ok(relation(source+'.backend',`premises.home.databases.${db}`,'runtime'));
+  }
+  assert.ok(!relation('premises.home.recording.tnlastation.backend','premises.pve.tuner_stg','runtime'));
+- assert.ok(!relation('premises.home.recording.tnlastation_staging.backend','premises.pve.tuner_prod','runtime'));
+- assert.ok(relation('premises.home.recording.epgstation','premises.pve.tuner_prod','runtime'));
+- assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.home.recording.mirakurun'||n.id==='premises.home.recording.mirakurun_staging'));
++ assert.ok(!relation('premises.home.recording.tnlastation_staging.backend',prodTuner,'runtime'));
++ assert.ok(relation('premises.home.recording.epgstation',prodTuner,'runtime'));
++ assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.pve.tuner_prod'||n.id==='premises.home.recording.mirakurun_staging'));
+ });
+ test('NUT Pi identities and cross-power monitoring match both Ansible host_vars, with UniFi managing the switch',()=>{
+  for(const [suffix,ref]of [['112','pi_a'],['113','pi_b']]){
+diff --git a/docs/architecture/views.c4 b/docs/architecture/views.c4
+index da5f78e2..1d9e492c 100644
+--- a/docs/architecture/views.c4
++++ b/docs/architecture/views.c4
+@@ -139,12 +139,12 @@ views {
+   }
+   view recording of premises.home.recording {
+     title '録画・配信 / PRD・STG'
+-    description 'TNLAStation・EPGStationはKubernetes Service名でMirakurun LXCへ接続。PRDは192.168.11.132、STGは192.168.11.142。STG MirakurunのBS/CSはPRDへのfallback。録画領域はnas-02上で分離。'
++    description 'TNLAStation・EPGStationはKubernetes Service名でMirakurunへ接続。PRDはhome-k8sのPod、STGはLXCの192.168.11.142。STG MirakurunのBS/CSはPRDへのfallback。録画領域はnas-02上で分離。'
+     include premises.pve
+-    include premises.home, premises.home.recording, premises.home.recording.epgstation, premises.home.recording.tnlastation, premises.home.recording.tnlastation_staging, premises.pve.tuner_prod, premises.pve.tuner_stg
++    include premises.home, premises.home.recording, premises.home.recording.epgstation, premises.home.recording.tnlastation, premises.home.recording.tnlastation_staging, premises.home.recording.mirakurun, premises.pve.tuner_stg
+     include premises.home.recording.tnlastation with { navigateTo recording_prd }
+     include premises.home.recording.tnlastation_staging with { navigateTo recording_stg }
+-    include premises.pve.tuner_prod, premises.pve.tuner_stg with { navigateTo placement }
++    include premises.pve.tuner_stg with { navigateTo placement }
+     exclude external.edge.routes.** -> *
+     exclude * -> * where kind is not runtime
+     autoLayout LeftRight 55 40
+@@ -190,7 +190,7 @@ views {
+     title 'TNLAStation PRD / 制御・エンコード・配信'
+     description 'GatewayからWeb・API・HLSへ。APIが録画とffmpeg workerを制御し、専用DBとnas-02の録画領域を使用。'
+     include premises.pve
+-    include premises.home, premises.home.recording.tnlastation, premises.home.recording.tnlastation.*, premises.pve.tuner_prod, premises.home.databases.postgres, premises.pve.nas02
++    include premises.home, premises.home.recording.tnlastation, premises.home.recording.tnlastation.*, premises.home.recording.mirakurun, premises.home.databases.postgres, premises.pve.nas02
+     include premises.pve.nas02 with { navigateTo storage }
+     exclude external.edge.routes.** -> *
+     exclude * -> * where kind is not runtime
