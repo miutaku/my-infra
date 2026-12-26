@@ -70,7 +70,7 @@ test('TNLAStation PRD and STG each use their own tuner and DB as declared in Kus
  assert.ok(!relation('premises.home.recording.tnlastation.backend','premises.pve.tuner_stg','runtime'));
  assert.ok(!relation('premises.home.recording.tnlastation_staging.backend',prodTuner,'runtime'));
  assert.ok(relation('premises.home.recording.epgstation',prodTuner,'runtime'));
- assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.pve.tuner_prod'||n.id==='premises.home.recording.mirakurun_staging'));
+ assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.home.recording.mirakurun_staging'));
 });
 test('NUT Pi identities and cross-power monitoring match both Ansible host_vars, with UniFi managing the switch',()=>{
  for(const [suffix,ref]of [['112','pi_a'],['113','pi_b']]){

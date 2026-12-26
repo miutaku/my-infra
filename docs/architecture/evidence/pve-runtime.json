@@ -96,25 +96,6 @@
           ]
         },
         {
-          "id": 12901,
-          "name": "mirakurun-01-ubuntu-26-04-home-lxc-amd64",
-          "kind": "lxc",
-          "status": "running",
-          "network": [
-            {
-              "interface": "net0",
-              "bridge": "vmbr0",
-              "tag": 20
-            }
-          ],
-          "runtimeContainers": [
-            {
-              "name": "mirakurun",
-              "image": "ghcr.io/miutaku/mirakurun:e47c455"
-            }
-          ]
-        },
-        {
           "id": 12902,
           "name": "loockit-01-ubuntu-26-04-home-lxc-amd64",
           "kind": "lxc",

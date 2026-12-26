@@ -57,7 +57,6 @@ pbs_local:
     - vm/40000
     - ct/12902
     - ct/12903
-    - ct/12901
 
 # BSM シークレット ID (bws secret list で確認)
 bsm_pbs_admin_password_id: "970b08a7-62be-44de-a842-b46000bd0e9f"
