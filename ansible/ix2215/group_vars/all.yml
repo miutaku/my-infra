@@ -273,7 +273,7 @@ ix_dhcp_profiles:
       - "192.168.11.201"  # CoreDNS (primary)
       - "192.168.20.254"  # BVI20 (secondary)
     fixed_assignments:
-      - { ip: "192.168.20.210", mac: "9c:6b:00:96:87:c6" } # gaming-pc
+      - { ip: "192.168.20.210", mac: "00:e0:4c:1e:5e:d5" } # gaming-pc
       - { ip: "192.168.20.222", mac: "00:22:cf:ed:a9:7a" } # PLANEX NIC
       - { ip: "192.168.20.223", mac: "cc:e1:d5:40:32:d2" } # BUFFALO NIC
       - { ip: "192.168.20.224", mac: "00:e0:4d:ac:58:ec" } # 謎NIC
