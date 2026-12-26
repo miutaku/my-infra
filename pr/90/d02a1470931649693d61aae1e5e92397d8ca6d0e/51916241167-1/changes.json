@@ -1,0 +1,2391 @@
+{
+  "base": "c523ebaa5582e968d85adcda37ceb56e49a8f2ce",
+  "head": "d02a1470931649693d61aae1e5e92397d8ca6d0e",
+  "environments": {
+    "infra": {
+      "changes": {
+        "elements": [
+          {
+            "id": "premises.hardware.resources.r_c3a468d85871a2",
+            "status": "removed",
+            "before": {
+              "metadata": {
+                "owner": "my-infra",
+                "referenceOnly": "false",
+                "resourceId": "terraform/mirakurun-lxc/main.tf:resource:proxmox_virtual_environment_container:mirakurun",
+                "resourceType": "proxmox_virtual_environment_container",
+                "sourceFile": "terraform/mirakurun-lxc/main.tf"
+              },
+              "style": {
+                "color": "muted"
+              },
+              "links": [
+                {
+                  "url": "https://github.com/miutaku/my-infra/blob/main/terraform/mirakurun-lxc/main.tf",
+                  "title": "定義"
+                }
+              ],
+              "description": {
+                "txt": "proxmox_virtual_environment_container / terraform/mirakurun-lxc/main.tf"
+              },
+              "title": "mirakurun",
+              "kind": "component",
+              "id": "premises.hardware.resources.r_c3a468d85871a2"
+            }
+          },
+          {
+            "id": "premises.pve.tuner_prod",
+            "status": "removed",
+            "before": {
+              "style": {
+                "color": "muted"
+              },
+              "description": {
+                "txt": "192.168.11.132:40772。"
+              },
+              "title": "旧Mirakurun / LXC12901",
+              "kind": "component",
+              "id": "premises.pve.tuner_prod"
+            }
+          },
+          {
+            "id": "deployment:homeSite.lan.server",
+            "status": "changed",
+            "before": {
+              "style": {
+                "color": "blue"
+              },
+              "kind": "cluster",
+              "title": "VLAN11 / 192.168.11.0/24",
+              "id": "homeSite.lan.server",
+              "tags": null,
+              "links": null,
+              "metadata": {
+                "sourceFile": "ansible/ix2215/group_vars/all.yml",
+                "gateway": "192.168.11.254/24",
+                "routeInterface": "BVI11",
+                "dhcpRange": "192.168.11.1 192.168.11.50",
+                "dhcpReservations": "[{\"ip\":\"192.168.11.101\"},{\"ip\":\"192.168.11.132\"},{\"ip\":\"192.168.11.133\"},{\"ip\":\"192.168.11.135\"},{\"ip\":\"192.168.11.136\"},{\"ip\":\"192.168.11.137\"},{\"ip\":\"192.168.11.138\"},{\"ip\":\"192.168.11.139\"},{\"ip\":\"192.168.11.140\"},{\"ip\":\"192.168.11.141\"},{\"ip\":\"192.168.11.142\"},{\"ip\":\"192.168.11.143\"},{\"ip\":\"192.168.11.191\"},{\"ip\":\"192.168.11.192\"},{\"ip\":\"192.168.11.211\"},{\"ip\":\"192.168.11.250\"}]"
+              }
+            },
+            "after": {
+              "style": {
+                "color": "blue"
+              },
+              "kind": "cluster",
+              "title": "VLAN11 / 192.168.11.0/24",
+              "id": "homeSite.lan.server",
+              "tags": null,
+              "links": null,
+              "metadata": {
+                "sourceFile": "ansible/ix2215/group_vars/all.yml",
+                "gateway": "192.168.11.254/24",
+                "routeInterface": "BVI11",
+                "dhcpRange": "192.168.11.1 192.168.11.50",
+                "dhcpReservations": "[{\"ip\":\"192.168.11.101\"},{\"ip\":\"192.168.11.133\"},{\"ip\":\"192.168.11.135\"},{\"ip\":\"192.168.11.136\"},{\"ip\":\"192.168.11.137\"},{\"ip\":\"192.168.11.138\"},{\"ip\":\"192.168.11.139\"},{\"ip\":\"192.168.11.140\"},{\"ip\":\"192.168.11.141\"},{\"ip\":\"192.168.11.142\"},{\"ip\":\"192.168.11.143\"},{\"ip\":\"192.168.11.191\"},{\"ip\":\"192.168.11.192\"},{\"ip\":\"192.168.11.211\"},{\"ip\":\"192.168.11.250\"}]"
+              }
+            }
+          },
+          {
+            "id": "deployment:homeSite.lan.server.pve",
+            "status": "changed",
+            "before": {
+              "id": "homeSite.lan.server.pve",
+              "element": "premises.pve",
+              "title": "Proxmox / サーバ基盤",
+              "description": {
+                "txt": "home-k8s・LB・NAS・PBS\nLoockit・Mirakurun・開発"
+              },
+              "style": {},
+              "metadata": {
+                "sourceFile": "docs/architecture/deployment.c4",
+                "drillDown": "placement",
+                "placementRefs": "homeSite.pve.controlplanes.cp1,homeSite.pve.controlplanes.cp2,homeSite.pve.controlplanes.cp3,homeSite.pve.workers.worker1,homeSite.pve.workers.worker2,homeSite.pve.workers.worker5,homeSite.pve.loadbalancers.lb1,homeSite.pve.loadbalancers.lb2,homeSite.pve.storage.nas1,homeSite.pve.storage.nas2,homeSite.pve.storage.pbs,homeSite.pve.smartlocks.loockit1,homeSite.pve.smartlocks.loockit2,homeSite.pve.tuners.tuner_prod,homeSite.pve.tuners.tuner_stg,homeSite.pve.development.dev",
+                "guestCount": "16"
+              }
+            },
+            "after": {
+              "id": "homeSite.lan.server.pve",
+              "element": "premises.pve",
+              "title": "Proxmox / サーバ基盤",
+              "description": {
+                "txt": "home-k8s・LB・NAS・PBS\nLoockit・Mirakurun・開発"
+              },
+              "style": {},
+              "metadata": {
+                "sourceFile": "docs/architecture/deployment.c4",
+                "drillDown": "placement",
+                "placementRefs": "homeSite.pve.controlplanes.cp1,homeSite.pve.controlplanes.cp2,homeSite.pve.controlplanes.cp3,homeSite.pve.workers.worker1,homeSite.pve.workers.worker2,homeSite.pve.workers.worker5,homeSite.pve.loadbalancers.lb1,homeSite.pve.loadbalancers.lb2,homeSite.pve.storage.nas1,homeSite.pve.storage.nas2,homeSite.pve.storage.pbs,homeSite.pve.smartlocks.loockit1,homeSite.pve.smartlocks.loockit2,homeSite.pve.tuners.tuner_stg,homeSite.pve.development.dev",
+                "guestCount": "15"
+              }
+            }
+          },
+          {
+            "id": "deployment:homeSite.pve.tuners.tuner_prod",
+            "status": "removed",
+            "before": {
+              "style": {
+                "color": "muted",
+                "size": "xs",
+                "textSize": "md",
+                "padding": "sm"
+              },
+              "kind": "container",
+              "description": {
+                "txt": "pve-x570"
+              },
+              "metadata": {
+                "sourceFile": "terraform/mirakurun-lxc/main.tf",
+                "resourceRef": "proxmox_virtual_environment_container.mirakurun",
+                "vmId": "12901",
+                "vlan": "11",
+                "bridge": "vmbr0",
+                "host": "pve-x570"
+              },
+              "title": "旧Mirakurun / CT12901 / VLAN11",
+              "id": "homeSite.pve.tuners.tuner_prod"
+            }
+          },
+          {
+            "id": "deployment:homeSite.pve.tuners.tuner_prod.app",
+            "status": "removed",
+            "before": {
+              "style": {
+                "color": "muted",
+                "size": "xs",
+                "textSize": "md",
+                "padding": "sm"
+              },
+              "kind": "workload",
+              "title": "Docker / Mirakurun",
+              "id": "homeSite.pve.tuners.tuner_prod.app"
+            }
+          },
+          {
+            "id": "deployment:homeSite.pve.tuners.tuner_prod.app.tuner_prod",
+            "status": "removed",
+            "before": {
+              "id": "homeSite.pve.tuners.tuner_prod.app.tuner_prod",
+              "element": "premises.pve.tuner_prod",
+              "style": {}
+            }
+          }
+        ],
+        "relations": [],
+        "views": [
+          {
+            "id": "placement",
+            "status": "changed",
+            "before": {
+              "_type": "deployment",
+              "tags": null,
+              "links": null,
+              "_stage": "computed",
+              "sourcePath": "views.c4",
+              "description": {
+                "txt": "2ノードの共通クラスタ内でVM/LXCを役割別に分類。各ゲストにVLANを記載し、詳細に配置ホストを保持。home-k8s VM内はTalos Linux、LXC内はDockerサービス。"
+              },
+              "title": "Proxmox VEクラスタ / 全VM・LXC",
+              "id": "placement",
+              "autoLayout": {
+                "direction": "TB",
+                "nodeSep": 35,
+                "rankSep": 45
+              },
+              "edges": [],
+              "nodes": [
+                {
+                  "id": "homeSite.pve",
+                  "parent": null,
+                  "level": 0,
+                  "children": [
+                    "homeSite.pve.controlplanes",
+                    "homeSite.pve.workers",
+                    "homeSite.pve.loadbalancers",
+                    "homeSite.pve.storage",
+                    "homeSite.pve.smartlocks",
+                    "homeSite.pve.tuners",
+                    "homeSite.pve.network_management",
+                    "homeSite.pve.development",
+                    "homeSite.pve.desktop",
+                    "homeSite.pve.display"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve",
+                  "title": "Proxmox VEクラスタ（2ノード構成）",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "description": {
+                    "txt": "pve-x570（192.168.0.115）・pve-b550m（192.168.0.119）。"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 3
+                },
+                {
+                  "id": "homeSite.pve.controlplanes",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp1",
+                    "homeSite.pve.controlplanes.cp2",
+                    "homeSite.pve.controlplanes.cp3"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes",
+                  "title": "home-k8s コントロールプレーン",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.workers",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.workers.worker1",
+                    "homeSite.pve.workers.worker2",
+                    "homeSite.pve.workers.worker5"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers",
+                  "title": "home-k8s ワーカー",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.loadbalancers",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.loadbalancers.lb1",
+                    "homeSite.pve.loadbalancers.lb2"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.loadbalancers",
+                  "title": "ロードバランサー",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.storage",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.storage.nas1",
+                    "homeSite.pve.storage.nas2",
+                    "homeSite.pve.storage.pbs"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage",
+                  "title": "ストレージ・バックアップ",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.smartlocks",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.smartlocks.loockit1",
+                    "homeSite.pve.smartlocks.loockit2"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks",
+                  "title": "Loockit / Bluetooth制御",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.tuners",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.tuners.tuner_prod",
+                    "homeSite.pve.tuners.tuner_stg"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners",
+                  "title": "Mirakurun / チューナー",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.network_management",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.network_management.unifi"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.network_management",
+                  "title": "ネットワーク管理",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.unifi",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.development",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.development.dev"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.development",
+                  "title": "開発環境",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.dev",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.desktop",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.desktop.windows"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.desktop",
+                  "title": "デスクトップ",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.windows",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.display",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.display.kiosk"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.display",
+                  "title": "表示端末",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.kiosk",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp1",
+                  "parent": "homeSite.pve.controlplanes",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp1.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp1",
+                  "title": "コントロールプレーン01 / VM13001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp2",
+                  "parent": "homeSite.pve.controlplanes",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp2.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp2",
+                  "title": "コントロールプレーン02 / VM13002 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp3",
+                  "parent": "homeSite.pve.controlplanes",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp3.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp3",
+                  "title": "コントロールプレーン03 / VM13003 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.workers.worker1",
+                  "parent": "homeSite.pve.workers",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.workers.worker1.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker1",
+                  "title": "home-k8s worker01 / VM13004 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.workers.worker2",
+                  "parent": "homeSite.pve.workers",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.workers.worker2.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker2",
+                  "title": "home-k8s worker02 / VM13005 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.workers.worker5",
+                  "parent": "homeSite.pve.workers",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.workers.worker5.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker5",
+                  "title": "home-k8s ビルド worker05 / VM13006 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.loadbalancers.lb1",
+                  "parent": "homeSite.pve.loadbalancers",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.loadbalancers.lb1",
+                  "title": "HAProxy / Keepalived VM10001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.lb",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.loadbalancers.lb2",
+                  "parent": "homeSite.pve.loadbalancers",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.loadbalancers.lb2",
+                  "title": "HAProxy / Keepalived VM10002 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.lb",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.storage.nas1",
+                  "parent": "homeSite.pve.storage",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage.nas1",
+                  "title": "nas-01 / TrueNAS VM69001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "storage",
+                  "modelRef": "premises.pve.nas01",
+                  "description": {
+                    "txt": "runner cache用NFS / pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/blob/main/ansible/truenas/host_vars/nas-01.yml",
+                      "title": "dataset定義"
+                    }
+                  ],
+                  "notation": null
+                },
+                {
+                  "id": "homeSite.pve.storage.nas2",
+                  "parent": "homeSite.pve.storage",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage.nas2",
+                  "title": "nas-02 / TrueNAS VM69002 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "storage",
+                  "modelRef": "premises.pve.nas02",
+                  "description": {
+                    "txt": "アプリ・DB・録画データ用NFS / pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/blob/main/ansible/truenas/host_vars/nas-02.yml",
+                      "title": "dataset定義"
+                    }
+                  ],
+                  "notation": null
+                },
+                {
+                  "id": "homeSite.pve.storage.pbs",
+                  "parent": "homeSite.pve.storage",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage.pbs",
+                  "title": "PBS VM14001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "storage",
+                  "modelRef": "premises.pve.pbs",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/tree/main/ansible/pbs",
+                      "title": "定義"
+                    }
+                  ],
+                  "notation": null
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit1",
+                  "parent": "homeSite.pve.smartlocks",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.smartlocks.loockit1.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit1",
+                  "title": "Loockit 01 / CT12902 / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_a",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit2",
+                  "parent": "homeSite.pve.smartlocks",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.smartlocks.loockit2.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit2",
+                  "title": "Loockit 02 / CT12903 / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_b",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.tuners.tuner_prod",
+                  "parent": "homeSite.pve.tuners",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.tuners.tuner_prod.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners.tuner_prod",
+                  "title": "旧Mirakurun / CT12901 / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_prod",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.tuners.tuner_stg",
+                  "parent": "homeSite.pve.tuners",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.tuners.tuner_stg.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners.tuner_stg",
+                  "title": "Mirakurun STG / CT12904・PX-S1UD / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_stg",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.network_management.unifi",
+                  "parent": "homeSite.pve.network_management",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.network_management.unifi.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.network_management.unifi",
+                  "title": "UniFi OS VM13201 / native1",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.unifi",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.development.dev",
+                  "parent": "homeSite.pve.development",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.development.dev",
+                  "title": "開発用Docker / VM40000 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.dev",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.desktop.windows",
+                  "parent": "homeSite.pve.desktop",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.desktop.windows",
+                  "title": "Windows / VM60000 / VLAN20",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.windows",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/blob/main/docs/architecture/evidence/pve-runtime.json",
+                      "title": "稼働確認"
+                    }
+                  ]
+                },
+                {
+                  "id": "homeSite.pve.display.kiosk",
+                  "parent": "homeSite.pve.display",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.display.kiosk",
+                  "title": "MagicMirror表示 / VM5000 / VLAN15",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.kiosk",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp1.talos",
+                  "parent": "homeSite.pve.controlplanes.cp1",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp1.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp2.talos",
+                  "parent": "homeSite.pve.controlplanes.cp2",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp2.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp3.talos",
+                  "parent": "homeSite.pve.controlplanes.cp3",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp3.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.workers.worker1.talos",
+                  "parent": "homeSite.pve.workers.worker1",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker1.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のkubelet・containerd。2 VMと2 RPi。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.workers.worker2.talos",
+                  "parent": "homeSite.pve.workers.worker2",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker2.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のkubelet・containerd。2 VMと2 RPi。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.workers.worker5.talos",
+                  "parent": "homeSite.pve.workers.worker5",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker5.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のkubelet・containerd。2 VMと2 RPi。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit1.app",
+                  "parent": "homeSite.pve.smartlocks.loockit1",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit1.app",
+                  "title": "Docker / Loockit REST・gRPC",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_a",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit2.app",
+                  "parent": "homeSite.pve.smartlocks.loockit2",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit2.app",
+                  "title": "Docker / Loockit REST・gRPC",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_b",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.tuners.tuner_prod.app",
+                  "parent": "homeSite.pve.tuners.tuner_prod",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners.tuner_prod.app",
+                  "title": "Docker / Mirakurun",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_prod",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.132:40772。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.tuners.tuner_stg.app",
+                  "parent": "homeSite.pve.tuners.tuner_stg",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners.tuner_stg.app",
+                  "title": "Docker / Mirakurun / PX-S1UD",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_stg",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.network_management.unifi.app",
+                  "parent": "homeSite.pve.network_management.unifi",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.network_management.unifi.app",
+                  "title": "Podman / UniFi OS・Network",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.unifi",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.0.132:11443 / native1。US-8-60Wの構成・監視を管理。"
+                  },
+                  "technology": null
+                }
+              ],
+              "hash": "zm093jkmttG-133J6dpjexBDZ7oFL588-o9VL3U12BA",
+              "hasManualLayout": true
+            },
+            "after": {
+              "_type": "deployment",
+              "tags": null,
+              "links": null,
+              "_stage": "computed",
+              "sourcePath": "views.c4",
+              "description": {
+                "txt": "2ノードの共通クラスタ内でVM/LXCを役割別に分類。各ゲストにVLANを記載し、詳細に配置ホストを保持。home-k8s VM内はTalos Linux、LXC内はDockerサービス。"
+              },
+              "title": "Proxmox VEクラスタ / 全VM・LXC",
+              "id": "placement",
+              "autoLayout": {
+                "direction": "TB",
+                "nodeSep": 35,
+                "rankSep": 45
+              },
+              "edges": [],
+              "nodes": [
+                {
+                  "id": "homeSite.pve",
+                  "parent": null,
+                  "level": 0,
+                  "children": [
+                    "homeSite.pve.controlplanes",
+                    "homeSite.pve.workers",
+                    "homeSite.pve.loadbalancers",
+                    "homeSite.pve.storage",
+                    "homeSite.pve.smartlocks",
+                    "homeSite.pve.tuners",
+                    "homeSite.pve.network_management",
+                    "homeSite.pve.development",
+                    "homeSite.pve.desktop",
+                    "homeSite.pve.display"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve",
+                  "title": "Proxmox VEクラスタ（2ノード構成）",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "description": {
+                    "txt": "pve-x570（192.168.0.115）・pve-b550m（192.168.0.119）。"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 3
+                },
+                {
+                  "id": "homeSite.pve.controlplanes",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp1",
+                    "homeSite.pve.controlplanes.cp2",
+                    "homeSite.pve.controlplanes.cp3"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes",
+                  "title": "home-k8s コントロールプレーン",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.workers",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.workers.worker1",
+                    "homeSite.pve.workers.worker2",
+                    "homeSite.pve.workers.worker5"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers",
+                  "title": "home-k8s ワーカー",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.loadbalancers",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.loadbalancers.lb1",
+                    "homeSite.pve.loadbalancers.lb2"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.loadbalancers",
+                  "title": "ロードバランサー",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.storage",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.storage.nas1",
+                    "homeSite.pve.storage.nas2",
+                    "homeSite.pve.storage.pbs"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage",
+                  "title": "ストレージ・バックアップ",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.smartlocks",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.smartlocks.loockit1",
+                    "homeSite.pve.smartlocks.loockit2"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks",
+                  "title": "Loockit / Bluetooth制御",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.tuners",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.tuners.tuner_stg"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners",
+                  "title": "Mirakurun / チューナー",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_stg",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.network_management",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.network_management.unifi"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.network_management",
+                  "title": "ネットワーク管理",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.unifi",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 2
+                },
+                {
+                  "id": "homeSite.pve.development",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.development.dev"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.development",
+                  "title": "開発環境",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.dev",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.desktop",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.desktop.windows"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.desktop",
+                  "title": "デスクトップ",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.windows",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.display",
+                  "parent": "homeSite.pve",
+                  "level": 1,
+                  "children": [
+                    "homeSite.pve.display.kiosk"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.display",
+                  "title": "表示端末",
+                  "kind": "cluster",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.kiosk",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp1",
+                  "parent": "homeSite.pve.controlplanes",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp1.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp1",
+                  "title": "コントロールプレーン01 / VM13001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp2",
+                  "parent": "homeSite.pve.controlplanes",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp2.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp2",
+                  "title": "コントロールプレーン02 / VM13002 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp3",
+                  "parent": "homeSite.pve.controlplanes",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.controlplanes.cp3.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp3",
+                  "title": "コントロールプレーン03 / VM13003 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.workers.worker1",
+                  "parent": "homeSite.pve.workers",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.workers.worker1.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker1",
+                  "title": "home-k8s worker01 / VM13004 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.workers.worker2",
+                  "parent": "homeSite.pve.workers",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.workers.worker2.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker2",
+                  "title": "home-k8s worker02 / VM13005 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.workers.worker5",
+                  "parent": "homeSite.pve.workers",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.workers.worker5.talos"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker5",
+                  "title": "home-k8s ビルド worker05 / VM13006 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.loadbalancers.lb1",
+                  "parent": "homeSite.pve.loadbalancers",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.loadbalancers.lb1",
+                  "title": "HAProxy / Keepalived VM10001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.lb",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.loadbalancers.lb2",
+                  "parent": "homeSite.pve.loadbalancers",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.loadbalancers.lb2",
+                  "title": "HAProxy / Keepalived VM10002 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.lb",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.storage.nas1",
+                  "parent": "homeSite.pve.storage",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage.nas1",
+                  "title": "nas-01 / TrueNAS VM69001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "storage",
+                  "modelRef": "premises.pve.nas01",
+                  "description": {
+                    "txt": "runner cache用NFS / pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/blob/main/ansible/truenas/host_vars/nas-01.yml",
+                      "title": "dataset定義"
+                    }
+                  ],
+                  "notation": null
+                },
+                {
+                  "id": "homeSite.pve.storage.nas2",
+                  "parent": "homeSite.pve.storage",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage.nas2",
+                  "title": "nas-02 / TrueNAS VM69002 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "storage",
+                  "modelRef": "premises.pve.nas02",
+                  "description": {
+                    "txt": "アプリ・DB・録画データ用NFS / pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/blob/main/ansible/truenas/host_vars/nas-02.yml",
+                      "title": "dataset定義"
+                    }
+                  ],
+                  "notation": null
+                },
+                {
+                  "id": "homeSite.pve.storage.pbs",
+                  "parent": "homeSite.pve.storage",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.storage.pbs",
+                  "title": "PBS VM14001 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "storage",
+                  "modelRef": "premises.pve.pbs",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/tree/main/ansible/pbs",
+                      "title": "定義"
+                    }
+                  ],
+                  "notation": null
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit1",
+                  "parent": "homeSite.pve.smartlocks",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.smartlocks.loockit1.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit1",
+                  "title": "Loockit 01 / CT12902 / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_a",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit2",
+                  "parent": "homeSite.pve.smartlocks",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.smartlocks.loockit2.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit2",
+                  "title": "Loockit 02 / CT12903 / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_b",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.tuners.tuner_stg",
+                  "parent": "homeSite.pve.tuners",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.tuners.tuner_stg.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners.tuner_stg",
+                  "title": "Mirakurun STG / CT12904・PX-S1UD / VLAN11",
+                  "kind": "container",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_stg",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.network_management.unifi",
+                  "parent": "homeSite.pve.network_management",
+                  "level": 2,
+                  "children": [
+                    "homeSite.pve.network_management.unifi.app"
+                  ],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.network_management.unifi",
+                  "title": "UniFi OS VM13201 / native1",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.unifi",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "depth": 1
+                },
+                {
+                  "id": "homeSite.pve.development.dev",
+                  "parent": "homeSite.pve.development",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.development.dev",
+                  "title": "開発用Docker / VM40000 / VLAN11",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.dev",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.desktop.windows",
+                  "parent": "homeSite.pve.desktop",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.desktop.windows",
+                  "title": "Windows / VM60000 / VLAN20",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.windows",
+                  "description": {
+                    "txt": "pve-x570"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null,
+                  "links": [
+                    {
+                      "url": "https://github.com/miutaku/my-infra/blob/main/docs/architecture/evidence/pve-runtime.json",
+                      "title": "稼働確認"
+                    }
+                  ]
+                },
+                {
+                  "id": "homeSite.pve.display.kiosk",
+                  "parent": "homeSite.pve.display",
+                  "level": 2,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.display.kiosk",
+                  "title": "MagicMirror表示 / VM5000 / VLAN15",
+                  "kind": "vm",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.kiosk",
+                  "description": {
+                    "txt": "pve-b550m"
+                  },
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp1.talos",
+                  "parent": "homeSite.pve.controlplanes.cp1",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp1.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp2.talos",
+                  "parent": "homeSite.pve.controlplanes.cp2",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp2.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.controlplanes.cp3.talos",
+                  "parent": "homeSite.pve.controlplanes.cp3",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.controlplanes.cp3.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.controlplane",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のAPI server・etcd・scheduler・controller-manager。3 VMで構成。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.workers.worker1.talos",
+                  "parent": "homeSite.pve.workers.worker1",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker1.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のkubelet・containerd。2 VMと2 RPi。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.workers.worker2.talos",
+                  "parent": "homeSite.pve.workers.worker2",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker2.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のkubelet・containerd。2 VMと2 RPi。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.workers.worker5.talos",
+                  "parent": "homeSite.pve.workers.worker5",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.workers.worker5.talos",
+                  "title": "Talos Linux",
+                  "kind": "os",
+                  "color": "blue",
+                  "shape": "rectangle",
+                  "modelRef": "premises.home.platform.worker",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "Talos Linux上のkubelet・containerd。2 VMと2 RPi。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit1.app",
+                  "parent": "homeSite.pve.smartlocks.loockit1",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit1.app",
+                  "title": "Docker / Loockit REST・gRPC",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_a",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.133:8080 / :50051。x570のUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.smartlocks.loockit2.app",
+                  "parent": "homeSite.pve.smartlocks.loockit2",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.smartlocks.loockit2.app",
+                  "title": "Docker / Loockit REST・gRPC",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.loockit_b",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.tuners.tuner_stg.app",
+                  "parent": "homeSite.pve.tuners.tuner_stg",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.tuners.tuner_stg.app",
+                  "title": "Docker / Mirakurun / PX-S1UD",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.tuner_stg",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。"
+                  },
+                  "technology": null
+                },
+                {
+                  "id": "homeSite.pve.network_management.unifi.app",
+                  "parent": "homeSite.pve.network_management.unifi",
+                  "level": 3,
+                  "children": [],
+                  "inEdges": [],
+                  "outEdges": [],
+                  "deploymentRef": "homeSite.pve.network_management.unifi.app",
+                  "title": "Podman / UniFi OS・Network",
+                  "kind": "workload",
+                  "color": "muted",
+                  "shape": "rectangle",
+                  "modelRef": "premises.pve.unifi",
+                  "tags": [],
+                  "style": {
+                    "opacity": 15,
+                    "size": "xs",
+                    "padding": "sm",
+                    "textSize": "md"
+                  },
+                  "description": {
+                    "txt": "192.168.0.132:11443 / native1。US-8-60Wの構成・監視を管理。"
+                  },
+                  "technology": null
+                }
+              ],
+              "hash": "4mZTDuSuPovOzo-aZkuuc8OUplylMOy4tLb3YKVsNXI",
+              "hasManualLayout": true
+            }
+          }
+        ],
+        "specification": [],
+        "inventory": [
+          {
+            "id": "terraform/mirakurun-lxc/main.tf:resource:proxmox_virtual_environment_container:mirakurun",
+            "status": "removed",
+            "before": {
+              "id": "terraform/mirakurun-lxc/main.tf:resource:proxmox_virtual_environment_container:mirakurun",
+              "type": "proxmox_virtual_environment_container",
+              "name": "mirakurun",
+              "file": "terraform/mirakurun-lxc/main.tf"
+            }
+          }
+        ]
+      },
+      "views": {
+        "access": {
+          "title": "入口・認証 / 原則Access・例外mTLS",
+          "before": true,
+          "after": true
+        },
+        "delivery": {
+          "title": "自宅基盤の変更・同期",
+          "before": true,
+          "after": true
+        },
+        "home_apps": {
+          "title": "home-k8sのサービスと接続",
+          "before": true,
+          "after": true
+        },
+        "index": {
+          "title": "自宅インフラの全体",
+          "before": true,
+          "after": true
+        },
+        "loockit": {
+          "title": "Loockit / HAProxy → LXC → Bluetooth",
+          "before": true,
+          "after": true
+        },
+        "network": {
+          "title": "ネットワーク機器 / ルーター・SW・AP",
+          "before": true,
+          "after": true
+        },
+        "nextcloud": {
+          "title": "Nextcloud / DB・ロック・ファイル保存",
+          "before": true,
+          "after": true
+        },
+        "nfs": {
+          "title": "NFSの利用経路 / nas-01・nas-02",
+          "before": true,
+          "after": true
+        },
+        "observability": {
+          "title": "監視の収集・保存・照会",
+          "before": true,
+          "after": true
+        },
+        "placement": {
+          "title": "Proxmox VEクラスタ / 全VM・LXC",
+          "before": true,
+          "after": true
+        },
+        "platform": {
+          "title": "home-k8s / クラスタ基盤",
+          "before": true,
+          "after": true
+        },
+        "power": {
+          "title": "電源・安全停止 / UPS・NUTのcross-power",
+          "before": true,
+          "after": true
+        },
+        "recording": {
+          "title": "録画・配信 / PRD・STG",
+          "before": true,
+          "after": true
+        },
+        "recording_prd": {
+          "title": "TNLAStation PRD / 制御・エンコード・配信",
+          "before": true,
+          "after": true
+        },
+        "recording_stg": {
+          "title": "TNLAStation STG / 制御・エンコード・配信",
+          "before": true,
+          "after": true
+        },
+        "secrets": {
+          "title": "秘密情報の管理・注入",
+          "before": true,
+          "after": true
+        },
+        "storage": {
+          "title": "保存・バックアップ / 復元元の区別",
+          "before": true,
+          "after": true
+        },
+        "vlans": {
+          "title": "VLAN / native・タグ・経路",
+          "before": true,
+          "after": true
+        }
+      }
+    }
+  }
+}
