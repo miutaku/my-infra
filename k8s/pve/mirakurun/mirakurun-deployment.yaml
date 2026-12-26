@@ -18,11 +18,6 @@ spec:
       nodeSelector:
         hardware.miutaku/dvb: "true"
         hardware.miutaku/pt3: "true"
-      tolerations:
-        - key: hardware.miutaku/dvb
-          operator: Equal
-          value: "true"
-          effect: NoSchedule
       imagePullSecrets:
         - name: ghcr-pull-secret
       containers:
@@ -36,6 +31,7 @@ spec:
               value: Asia/Tokyo
             - name: BCAS_KEYS_FILE
               value: /opt/bin/bcas_keys
+          # Opening the host DVB character devices needs device cgroup access.
           securityContext:
             privileged: true
           volumeMounts:
@@ -56,15 +52,13 @@ spec:
               mountPath: /app-data
             - name: dev-dvb
               mountPath: /dev/dvb
-            - name: dev-bus
-              mountPath: /dev/bus
           resources:
             requests:
               cpu: "200m"
               memory: "256Mi"
             limits:
-              cpu: "1000m"
-              memory: "1Gi"
+              cpu: "2"
+              memory: "2Gi"
           readinessProbe:
             httpGet:
               path: /api/version
@@ -90,8 +84,4 @@ spec:
         - name: dev-dvb
           hostPath:
             path: /dev/dvb
-            type: Directory
-        - name: dev-bus
-          hostPath:
-            path: /dev/bus
             type: Directory

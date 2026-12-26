@@ -740,7 +740,7 @@
   {
     "id": "pve-guest",
     "title": "Required PVE guest stopped",
-    "expression": "max by(id,name,node) ((pve_up{job=\"pve\",id=~\"qemu/(13001|13002|13003|13004|13005|69001|69002|14001)|lxc/12901\"} == bool 0) * on(id,instance) group_left(name,node) pve_guest_info{job=\"pve\",template=\"0\"}) or vector(0)",
+    "expression": "max by(id,name,node) ((pve_up{job=\"pve\",id=~\"qemu/(13001|13002|13003|13004|13005|69001|69002|14001)\"} == bool 0) * on(id,instance) group_left(name,node) pve_guest_info{job=\"pve\",template=\"0\"}) or vector(0)",
     "duration": "3m",
     "severity": "critical",
     "service": "infrastructure",

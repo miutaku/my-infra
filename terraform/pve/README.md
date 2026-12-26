@@ -178,8 +178,8 @@ Error: ... clone: template "template-ubuntu-26-04-home-amd64" not found
 2. IX2215 コンソールで `show ip dhcp binding` を実行してリースが有効か確認
 3. PVE Web UI でコンソール接続し、DHCP リクエストのログを確認
 
-### PCI passthrough エラー (prd_rec_server)
+### PCI passthrough エラー (home-k8s worker-01)
 
-録画サーバーは `pve-x570` に固定で PCI デバイス (PT3 チューナー) をパススルーしている。  
+`worker-01`（VM 13004）は `pve-x570` に固定で、PCI mapping `earthsoft_pt3`（PT3 チューナー）をパススルーしている。
 PCI passthrough には IOMMU の設定が必要。設定済みでない場合は `pve-x570` の BIOS で  
 VT-d または AMD-V + IOMMU を有効にし、カーネルパラメータを設定する。

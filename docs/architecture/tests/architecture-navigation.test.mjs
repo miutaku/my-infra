@@ -52,22 +52,25 @@ test('TNLAStation PRD and STG each use their own tuner and DB as declared in Kus
  const base=parse(readFileSync('../../k8s/pve/tnlastation/configmap.yaml','utf8'));
  const stg=parse(readFileSync('../../k8s/pve/tnlastation-staging/kustomization.yaml','utf8'));
  assert.match(base.data['config.yml'],/mirakurun\.app-mirakurun\.svc/);
- for(const [folder,file,endpoint,ref]of [['mirakurun','mirakurun-endpointslice.yaml','192.168.11.132','tuner_prod'],['mirakurun-staging','endpointslice.yaml','192.168.11.142','tuner_stg']]){
-  const slice=parse(readFileSync(`../../k8s/pve/${folder}/${file}`,'utf8'));
-  assert.equal(slice.endpoints[0].addresses[0],endpoint);
-  assert.ok(model.elements[`premises.pve.${ref}`].description.txt.includes(endpoint));
- }
+ const service=parse(readFileSync('../../k8s/pve/mirakurun/mirakurun-service.yaml','utf8'));
+ const deployment=parse(readFileSync('../../k8s/pve/mirakurun/mirakurun-deployment.yaml','utf8'));
+ assert.deepEqual(service.spec.selector,deployment.spec.template.metadata.labels);
+ const slice=parse(readFileSync('../../k8s/pve/mirakurun-staging/endpointslice.yaml','utf8'));
+ assert.equal(slice.endpoints[0].addresses[0],'192.168.11.142');
+ assert.ok(model.elements['premises.pve.tuner_stg'].description.txt.includes('192.168.11.142'));
+ const prodTuner='premises.home.recording.mirakurun';
+ assert.ok(relation('premises.pve.tuner_stg',prodTuner,'runtime'));
  assert.ok(stg.configMapGenerator[0].literals.some(l=>l.includes('mirakurun.app-mirakurun-staging.svc')));
- for(const [app,tuner,db]of [['tnlastation','tuner_prod','postgres'],['tnlastation_staging','tuner_stg','postgres_staging']]){
-  const source=`premises.home.recording.${app}`,target=`premises.pve.${tuner}`;
+ for(const [app,tuner,db]of [['tnlastation',prodTuner,'postgres'],['tnlastation_staging','premises.pve.tuner_stg','postgres_staging']]){
+  const source=`premises.home.recording.${app}`,target=tuner;
   assert.ok(relation(source+'.backend',target,'runtime'));
   assert.ok(hasEdge('recording',source,target));
   assert.ok(relation(source+'.backend',`premises.home.databases.${db}`,'runtime'));
  }
  assert.ok(!relation('premises.home.recording.tnlastation.backend','premises.pve.tuner_stg','runtime'));
- assert.ok(!relation('premises.home.recording.tnlastation_staging.backend','premises.pve.tuner_prod','runtime'));
- assert.ok(relation('premises.home.recording.epgstation','premises.pve.tuner_prod','runtime'));
- assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.home.recording.mirakurun'||n.id==='premises.home.recording.mirakurun_staging'));
+ assert.ok(!relation('premises.home.recording.tnlastation_staging.backend',prodTuner,'runtime'));
+ assert.ok(relation('premises.home.recording.epgstation',prodTuner,'runtime'));
+ assert.ok(!model.views.recording.nodes.some(n=>n.id==='premises.pve.tuner_prod'||n.id==='premises.home.recording.mirakurun_staging'));
 });
 test('NUT Pi identities and cross-power monitoring match both Ansible host_vars, with UniFi managing the switch',()=>{
  for(const [suffix,ref]of [['112','pi_a'],['113','pi_b']]){
