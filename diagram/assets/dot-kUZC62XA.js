@@ -1678,7 +1678,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
   "app_2" [
     likec4_id = "homeSite.pve.tuners.tuner_prod.app";
     likec4_level = 3;
-    label = <<FONT POINT-SIZE="20">Docker / Mirakurun / PT3</FONT>>;
+    label = <<FONT POINT-SIZE="20">Docker / Mirakurun</FONT>>;
     margin = "0.139,0.139";
     width = 2.5;
     height = 1.389;
@@ -1877,7 +1877,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         color = "#2d333d";
         style = "filled";
         margin = 32;
-        label = <<FONT POINT-SIZE="11" COLOR="#cbd5e1b3"><B>MIRAKURUN本番 / CT12901・PT3 / VLAN11</B></FONT>>;
+        label = <<FONT POINT-SIZE="11" COLOR="#cbd5e1b3"><B>旧MIRAKURUN / CT12901 / VLAN11</B></FONT>>;
         "app_2";
       }
       subgraph "cluster_tuner_stg" {
@@ -3111,13 +3111,15 @@ var e=e=>{switch(e){case`index`:return`digraph {
             epgstation [color="#475569",
                 fillcolor="#64748b",
                 fontcolor="#f8fafc",
+                group="premises.home.recording",
                 height=1.389,
                 label=<<FONT POINT-SIZE="20">EPGStation</FONT>>,
                 likec4_id="premises.home.recording.epgstation",
                 likec4_level=2,
                 margin="0.139,0.139",
                 width=2.5];
-            tnlastation [height=1.389,
+            tnlastation [group="premises.home.recording",
+                height=1.389,
                 label=<<FONT POINT-SIZE="20">TNLAStation PRD</FONT>>,
                 likec4_id="premises.home.recording.tnlastation",
                 likec4_level=2,
@@ -3126,6 +3128,16 @@ var e=e=>{switch(e){case`index`:return`digraph {
             tnlastation_staging [height=1.389,
                 label=<<FONT POINT-SIZE="20">TNLAStation STG</FONT>>,
                 likec4_id="premises.home.recording.tnlastation_staging",
+                likec4_level=2,
+                margin="0.139,0.139",
+                width=2.5];
+            mirakurun [color="#475569",
+                fillcolor="#64748b",
+                fontcolor="#f8fafc",
+                group="premises.home.recording",
+                height=1.389,
+                label=<<FONT POINT-SIZE="20">Mirakurun PRD / Kubernetes</FONT>>,
+                likec4_id="premises.home.recording.mirakurun",
                 likec4_level=2,
                 margin="0.139,0.139",
                 width=2.5];
@@ -3138,7 +3150,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
             likec4_depth=1,
             likec4_id="premises.pve",
             likec4_level=0,
-            margin=40,
+            margin=32,
             style=filled
         ];
         tuner_stg [color="#475569",
@@ -3150,30 +3162,23 @@ var e=e=>{switch(e){case`index`:return`digraph {
             likec4_level=1,
             margin="0.139,0.139",
             width=2.5];
-        tuner_prod [color="#475569",
-            fillcolor="#64748b",
-            fontcolor="#f8fafc",
-            height=1.389,
-            label=<<FONT POINT-SIZE="20">Mirakurun PRD / LXC12901</FONT>>,
-            likec4_id="premises.pve.tuner_prod",
-            likec4_level=1,
-            margin="0.139,0.139",
-            width=2.5];
     }
-    epgstation -> tuner_prod [arrowhead=normal,
+    epgstation -> mirakurun [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Service名で接続 / PRD :40772</FONT></TD></TR></TABLE>>,
-        likec4_id=kfwk77,
+        likec4_id="12e7e0y",
         minlen=1,
-        style=dashed];
-    tnlastation -> tuner_prod [arrowhead=normal,
+        style=dashed,
+        weight=4];
+    tnlastation -> mirakurun [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Service名で接続 / PRD :40772</FONT></TD></TR></TABLE>>,
-        likec4_id="1kmwao6",
+        likec4_id="1ihrm13",
         minlen=1,
-        style=dashed];
+        style=dashed,
+        weight=4];
     tnlastation_staging -> tuner_stg [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
@@ -3181,14 +3186,12 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_id="1v2uymp",
         minlen=1,
         style=dashed];
-    tuner_stg -> tuner_prod [arrowhead=normal,
+    tuner_stg -> mirakurun [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">BS/CS TCP fallback</FONT></TD></TR></TABLE>>,
-        likec4_id="1wjvo77",
-        minlen=0,
-        style=dashed,
-        weight=4];
+        likec4_id="1ufyvgi",
+        style=dashed];
 }
 `;case`nextcloud`:return`digraph {
     graph [TBbalance=min,
@@ -4066,6 +4069,28 @@ var e=e=>{switch(e){case`index`:return`digraph {
         penwidth=2,
         style=""
     ];
+    subgraph cluster_pve {
+        graph [color="#1e3524",
+            fillcolor="#2c4e32",
+            label=<<FONT POINT-SIZE="11" COLOR="#c2f0c2b3"><B>PROXMOX VEクラスタ（2ノード構成）</B></FONT>>,
+            likec4_depth=1,
+            likec4_id="premises.pve",
+            likec4_level=0,
+            margin=32,
+            style=filled
+        ];
+        nas02 [color="#7E451D",
+            fillcolor="#A35829",
+            fontcolor="#FFE0C2",
+            height=1.389,
+            label=<<FONT POINT-SIZE="20">nas-02 / TrueNAS VM69002</FONT>>,
+            likec4_id="premises.pve.nas02",
+            likec4_level=1,
+            margin="0.139,0",
+            penwidth=2,
+            shape=cylinder,
+            width=2.5];
+    }
     subgraph cluster_home {
         graph [color="#1c3979",
             fillcolor="#1a468d",
@@ -4156,6 +4181,15 @@ var e=e=>{switch(e){case`index`:return`digraph {
                 margin="0.139,0.139",
                 width=2.5];
         }
+        mirakurun [color="#475569",
+            fillcolor="#64748b",
+            fontcolor="#f8fafc",
+            height=1.389,
+            label=<<FONT POINT-SIZE="20">Mirakurun PRD / Kubernetes</FONT>>,
+            likec4_id="premises.home.recording.mirakurun",
+            likec4_level=1,
+            margin="0.139,0.139",
+            width=2.5];
         postgres [color="#7E451D",
             fillcolor="#A35829",
             fontcolor="#FFE0C2",
@@ -4166,37 +4200,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
             margin="0.139,0",
             penwidth=2,
             shape=cylinder,
-            width=2.5];
-    }
-    subgraph cluster_pve {
-        graph [color="#1e3524",
-            fillcolor="#2c4e32",
-            label=<<FONT POINT-SIZE="11" COLOR="#c2f0c2b3"><B>PROXMOX VEクラスタ（2ノード構成）</B></FONT>>,
-            likec4_depth=1,
-            likec4_id="premises.pve",
-            likec4_level=0,
-            margin=40,
-            style=filled
-        ];
-        nas02 [color="#7E451D",
-            fillcolor="#A35829",
-            fontcolor="#FFE0C2",
-            height=1.389,
-            label=<<FONT POINT-SIZE="20">nas-02 / TrueNAS VM69002</FONT>>,
-            likec4_id="premises.pve.nas02",
-            likec4_level=1,
-            margin="0.139,0",
-            penwidth=2,
-            shape=cylinder,
-            width=2.5];
-        tuner_prod [color="#475569",
-            fillcolor="#64748b",
-            fontcolor="#f8fafc",
-            height=1.389,
-            label=<<FONT POINT-SIZE="20">Mirakurun PRD / LXC12901</FONT>>,
-            likec4_id="premises.pve.tuner_prod",
-            likec4_level=1,
-            margin="0.139,0.139",
             width=2.5];
     }
     gateway -> frontend [arrowhead=normal,
@@ -4212,7 +4215,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">API</FONT></TD></TR></TABLE>>,
         likec4_id="1ngsxrq",
         style=dashed,
-        weight=5];
+        weight=4];
     gateway -> mediamtx [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
@@ -4225,27 +4228,27 @@ var e=e=>{switch(e){case`index`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">encode制御</FONT></TD></TR></TABLE>>,
         likec4_id="1nmvcfc",
         style=dashed,
-        weight=5];
+        weight=4];
     backend -> streaming [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">streaming制御</FONT></TD></TR></TABLE>>,
         likec4_id="1tqocwi",
         style=dashed,
-        weight=5];
+        weight=4];
+    backend -> mirakurun [arrowhead=normal,
+        color="#15803d",
+        fontcolor="#bbfcd3",
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Service名で接続 / PRD :40772</FONT></TD></TR></TABLE>>,
+        likec4_id=wrafbh,
+        minlen=1,
+        style=dashed,
+        weight=3];
     backend -> postgres [arrowhead=normal,
         color="#15803d",
         fontcolor="#bbfcd3",
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">PostgreSQL</FONT></TD></TR></TABLE>>,
         likec4_id="12fvb9p",
-        style=dashed,
-        weight=2];
-    backend -> tuner_prod [arrowhead=normal,
-        color="#15803d",
-        fontcolor="#bbfcd3",
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Service名で接続 / PRD :40772</FONT></TD></TR></TABLE>>,
-        likec4_id=dc4p1o,
-        minlen=1,
         style=dashed];
     encode -> postgres [arrowhead=normal,
         color="#15803d",
@@ -5443,12 +5446,12 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="7402pt" height="474pt"
- viewBox="0.00 0.00 7402.00 474.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="7348pt" height="474pt"
+ viewBox="0.00 0.00 7348.00 474.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 458.66)">
 <g id="clust1" class="cluster">
 <title>cluster_pve</title>
-<polygon fill="#1c417d" stroke="#1c356c" points="8,-8 8,-435.61 7364,-435.61 7364,-8 8,-8"/>
+<polygon fill="#1c417d" stroke="#1c356c" points="8,-8 8,-435.61 7310,-435.61 7310,-8 8,-8"/>
 <text xml:space="preserve" text-anchor="start" x="16" y="-422.71" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">PROXMOX VEクラスタ（2ノード構成）</text>
 </g>
 <g id="clust2" class="cluster">
@@ -5518,43 +5521,43 @@ var e=e=>{switch(e){case`index`:return`digraph {
 </g>
 <g id="clust15" class="cluster">
 <title>cluster_tuners</title>
-<polygon fill="#1a468d" stroke="#1c3979" points="4818,-58 4818,-364.41 5630,-364.41 5630,-58 4818,-58"/>
+<polygon fill="#1a468d" stroke="#1c3979" points="4818,-58 4818,-364.41 5576,-364.41 5576,-58 4818,-58"/>
 <text xml:space="preserve" text-anchor="start" x="4826" y="-351.51" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">MIRAKURUN / チューナー</text>
 </g>
 <g id="clust16" class="cluster">
 <title>cluster_tuner_prod</title>
-<polygon fill="#3e4651" stroke="#2d333d" points="4868,-108 4868,-293.21 5174,-293.21 5174,-108 4868,-108"/>
-<text xml:space="preserve" text-anchor="start" x="4876" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">MIRAKURUN本番 / CT12901・PT3 / VLAN11</text>
+<polygon fill="#3e4651" stroke="#2d333d" points="4868,-108 4868,-293.21 5120,-293.21 5120,-108 4868,-108"/>
+<text xml:space="preserve" text-anchor="start" x="4876" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">旧MIRAKURUN / CT12901 / VLAN11</text>
 </g>
 <g id="clust17" class="cluster">
 <title>cluster_tuner_stg</title>
-<polygon fill="#3e4651" stroke="#2d333d" points="5224,-108 5224,-293.21 5580,-293.21 5580,-108 5224,-108"/>
-<text xml:space="preserve" text-anchor="start" x="5232" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">MIRAKURUN STG / CT12904・PX&#45;S1UD / VLAN11</text>
+<polygon fill="#3e4651" stroke="#2d333d" points="5170,-108 5170,-293.21 5526,-293.21 5526,-108 5170,-108"/>
+<text xml:space="preserve" text-anchor="start" x="5178" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">MIRAKURUN STG / CT12904・PX&#45;S1UD / VLAN11</text>
 </g>
 <g id="clust18" class="cluster">
 <title>cluster_network_management</title>
-<polygon fill="#1a468d" stroke="#1c3979" points="5680,-76 5680,-346.41 6090,-346.41 6090,-76 5680,-76"/>
-<text xml:space="preserve" text-anchor="start" x="5688" y="-333.51" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">ネットワーク管理</text>
+<polygon fill="#1a468d" stroke="#1c3979" points="5626,-76 5626,-346.41 6036,-346.41 6036,-76 5626,-76"/>
+<text xml:space="preserve" text-anchor="start" x="5634" y="-333.51" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">ネットワーク管理</text>
 </g>
 <g id="clust19" class="cluster">
 <title>cluster_unifi</title>
-<polygon fill="#3e4651" stroke="#2d333d" points="5712,-108 5712,-293.21 6058,-293.21 6058,-108 5712,-108"/>
-<text xml:space="preserve" text-anchor="start" x="5720" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">UNIFI OS VM13201 / NATIVE1</text>
+<polygon fill="#3e4651" stroke="#2d333d" points="5658,-108 5658,-293.21 6004,-293.21 6004,-108 5658,-108"/>
+<text xml:space="preserve" text-anchor="start" x="5666" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">UNIFI OS VM13201 / NATIVE1</text>
 </g>
 <g id="clust20" class="cluster">
 <title>cluster_development</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="6140,-108 6140,-293.21 6530,-293.21 6530,-108 6140,-108"/>
-<text xml:space="preserve" text-anchor="start" x="6148" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">開発環境</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="6086,-108 6086,-293.21 6476,-293.21 6476,-108 6086,-108"/>
+<text xml:space="preserve" text-anchor="start" x="6094" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">開発環境</text>
 </g>
 <g id="clust21" class="cluster">
 <title>cluster_desktop</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="6580,-108 6580,-293.21 6938,-293.21 6938,-108 6580,-108"/>
-<text xml:space="preserve" text-anchor="start" x="6588" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">デスクトップ</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="6526,-108 6526,-293.21 6884,-293.21 6884,-108 6526,-108"/>
+<text xml:space="preserve" text-anchor="start" x="6534" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">デスクトップ</text>
 </g>
 <g id="clust22" class="cluster">
 <title>cluster_display</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="6988,-108 6988,-293.21 7314,-293.21 7314,-108 6988,-108"/>
-<text xml:space="preserve" text-anchor="start" x="6996" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">表示端末</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="6934,-108 6934,-293.21 7260,-293.21 7260,-108 6934,-108"/>
+<text xml:space="preserve" text-anchor="start" x="6942" y="-280.31" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">表示端末</text>
 </g>
 <!-- lb1 -->
 <g id="node1" class="node">
@@ -5592,20 +5595,20 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- dev -->
 <g id="node6" class="node">
 <title>dev</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="6498.41,-240.01 6171.59,-240.01 6171.59,-140 6498.41,-140 6498.41,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="6181.6" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">開発用Docker / VM40000 / VLAN11</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="6444.41,-240.01 6117.59,-240.01 6117.59,-140 6444.41,-140 6444.41,-240.01"/>
+<text xml:space="preserve" text-anchor="start" x="6127.6" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">開発用Docker / VM40000 / VLAN11</text>
 </g>
 <!-- windows -->
 <g id="node7" class="node">
 <title>windows</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="6906.3,-240.01 6611.7,-240.01 6611.7,-140 6906.3,-140 6906.3,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="6621.71" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Windows / VM60000 / VLAN20</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="6852.3,-240.01 6557.7,-240.01 6557.7,-140 6852.3,-140 6852.3,-240.01"/>
+<text xml:space="preserve" text-anchor="start" x="6567.71" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Windows / VM60000 / VLAN20</text>
 </g>
 <!-- kiosk -->
 <g id="node8" class="node">
 <title>kiosk</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="7281.59,-240.01 7020.41,-240.01 7020.41,-140 7281.59,-140 7281.59,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="7030.41" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">MagicMirror表示 / VM5000 /</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="7227.59,-240.01 6966.41,-240.01 6966.41,-140 7227.59,-140 7227.59,-240.01"/>
+<text xml:space="preserve" text-anchor="start" x="6976.41" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">MagicMirror表示 / VM5000 /</text>
 </g>
 <!-- talos -->
 <g id="node9" class="node">
@@ -5658,20 +5661,20 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- app_2 -->
 <g id="node17" class="node">
 <title>app_2</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5142.15,-240.01 4899.85,-240.01 4899.85,-140 5142.15,-140 5142.15,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="4909.86" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Docker / Mirakurun / PT3</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5088.48,-240.01 4899.52,-240.01 4899.52,-140 5088.48,-140 5088.48,-240.01"/>
+<text xml:space="preserve" text-anchor="start" x="4909.53" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Docker / Mirakurun</text>
 </g>
 <!-- app_3 -->
 <g id="node18" class="node">
 <title>app_3</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5548.16,-240.01 5255.84,-240.01 5255.84,-140 5548.16,-140 5548.16,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="5265.85" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Docker / Mirakurun / PX&#45;S1UD</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5494.16,-240.01 5201.84,-240.01 5201.84,-140 5494.16,-140 5494.16,-240.01"/>
+<text xml:space="preserve" text-anchor="start" x="5211.85" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Docker / Mirakurun / PX&#45;S1UD</text>
 </g>
 <!-- app_4 -->
 <g id="node19" class="node">
 <title>app_4</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="6026.16,-240.01 5743.84,-240.01 5743.84,-140 6026.16,-140 6026.16,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="5753.85" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Podman / UniFi OS・Network</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5972.16,-240.01 5689.84,-240.01 5689.84,-140 5972.16,-140 5972.16,-240.01"/>
+<text xml:space="preserve" text-anchor="start" x="5699.85" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Podman / UniFi OS・Network</text>
 </g>
 </g>
 </svg>
@@ -6467,85 +6470,85 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="922pt" height="612pt"
- viewBox="0.00 0.00 922.00 612.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 597.05)">
+<svg width="898pt" height="805pt"
+ viewBox="0.00 0.00 898.00 805.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 790.05)">
 <g id="clust1" class="cluster">
 <title>cluster_home</title>
-<polygon fill="#1a468d" stroke="#1c3979" points="8,-8 8,-574 333.19,-574 333.19,-8 8,-8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-561.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">HOME&#45;K8S（TALOS LINUX）</text>
+<polygon fill="#1a468d" stroke="#1c3979" points="8,-201 8,-767 859.72,-767 859.72,-201 8,-201"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-754.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">HOME&#45;K8S（TALOS LINUX）</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_recording</title>
-<polygon fill="#3e4651" stroke="#2d333d" points="40,-40 40,-521 301.19,-521 301.19,-40 40,-40"/>
-<text xml:space="preserve" text-anchor="start" x="48" y="-508.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">録画・配信 / EPGSTATION・TNLASTATION</text>
+<polygon fill="#3e4651" stroke="#2d333d" points="40,-233 40,-714 827.72,-714 827.72,-233 40,-233"/>
+<text xml:space="preserve" text-anchor="start" x="48" y="-701.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#cbd5e1" fill-opacity="0.701961">録画・配信 / EPGSTATION・TNLASTATION</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_pve</title>
-<polygon fill="#2c4e32" stroke="#1e3524" points="536.48,-40 536.48,-404 884.39,-404 884.39,-40 536.48,-40"/>
-<text xml:space="preserve" text-anchor="start" x="544.48" y="-391.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#c2f0c2" fill-opacity="0.701961">PROXMOX VEクラスタ（2ノード構成）</text>
+<polygon fill="#2c4e32" stroke="#1e3524" points="484.48,-8 484.48,-193 815.28,-193 815.28,-8 484.48,-8"/>
+<text xml:space="preserve" text-anchor="start" x="492.48" y="-180.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#c2f0c2" fill-opacity="0.701961">PROXMOX VEクラスタ（2ノード構成）</text>
 </g>
 <!-- epgstation -->
 <g id="node1" class="node">
 <title>epgstation</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="260.59,-460 80.59,-460 80.59,-360 260.59,-360 260.59,-460"/>
-<text xml:space="preserve" text-anchor="start" x="118.34" y="-402" font-family="Arial" font-size="20.00" fill="#f8fafc">EPGStation</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="260.59,-513 80.59,-513 80.59,-413 260.59,-413 260.59,-513"/>
+<text xml:space="preserve" text-anchor="start" x="118.34" y="-455" font-family="Arial" font-size="20.00" fill="#f8fafc">EPGStation</text>
 </g>
 <!-- tnlastation -->
 <g id="node2" class="node">
 <title>tnlastation</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="261.19,-320 80,-320 80,-220 261.19,-220 261.19,-320"/>
-<text xml:space="preserve" text-anchor="start" x="90.01" y="-262" font-family="Arial" font-size="20.00" fill="#eff6ff">TNLAStation PRD</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="261.19,-653 80,-653 80,-553 261.19,-553 261.19,-653"/>
+<text xml:space="preserve" text-anchor="start" x="90.01" y="-595" font-family="Arial" font-size="20.00" fill="#eff6ff">TNLAStation PRD</text>
 </g>
 <!-- tnlastation_staging -->
 <g id="node3" class="node">
 <title>tnlastation_staging</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="260.63,-180 80.56,-180 80.56,-80 260.63,-80 260.63,-180"/>
-<text xml:space="preserve" text-anchor="start" x="90.56" y="-122" font-family="Arial" font-size="20.00" fill="#eff6ff">TNLAStation STG</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="260.63,-373 80.56,-373 80.56,-273 260.63,-273 260.63,-373"/>
+<text xml:space="preserve" text-anchor="start" x="90.56" y="-315" font-family="Arial" font-size="20.00" fill="#eff6ff">TNLAStation STG</text>
+</g>
+<!-- mirakurun -->
+<g id="node4" class="node">
+<title>mirakurun</title>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="787.72,-513 512.04,-513 512.04,-413 787.72,-413 787.72,-513"/>
+<text xml:space="preserve" text-anchor="start" x="522.05" y="-455" font-family="Arial" font-size="20.00" fill="#f8fafc">Mirakurun PRD / Kubernetes</text>
 </g>
 <!-- tuner_stg -->
-<g id="node4" class="node">
-<title>tuner_stg</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="843.83,-180 577.04,-180 577.04,-80 843.83,-80 843.83,-180"/>
-<text xml:space="preserve" text-anchor="start" x="587.05" y="-122" font-family="Arial" font-size="20.00" fill="#f8fafc">Mirakurun STG / LXC12904</text>
-</g>
-<!-- tuner_prod -->
 <g id="node5" class="node">
-<title>tuner_prod</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="844.39,-343 576.48,-343 576.48,-243 844.39,-243 844.39,-343"/>
-<text xml:space="preserve" text-anchor="start" x="586.49" y="-285" font-family="Arial" font-size="20.00" fill="#f8fafc">Mirakurun PRD / LXC12901</text>
+<title>tuner_stg</title>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="783.28,-140 516.48,-140 516.48,-40 783.28,-40 783.28,-140"/>
+<text xml:space="preserve" text-anchor="start" x="526.49" y="-82" font-family="Arial" font-size="20.00" fill="#f8fafc">Mirakurun STG / LXC12904</text>
 </g>
-<!-- epgstation&#45;&gt;tuner_prod -->
+<!-- epgstation&#45;&gt;mirakurun -->
 <g id="edge1" class="edge">
-<title>epgstation&#45;&gt;tuner_prod</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M260.41,-390.68C343.54,-372.59 469.18,-345.26 566.44,-324.11"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="566.93,-326.69 573.7,-322.53 565.81,-321.56 566.93,-326.69"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="341.19,-372.16 341.19,-394.96 528.48,-394.96 528.48,-372.16 341.19,-372.16"/>
-<text xml:space="preserve" text-anchor="start" x="344.19" y="-377.96" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / PRD :40772</text>
+<title>epgstation&#45;&gt;mirakurun</title>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M260.53,-463C328.15,-463 422.68,-463 501.55,-463"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="501.54,-465.63 509.04,-463 501.54,-460.38 501.54,-465.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="289.19,-463 289.19,-485.8 476.48,-485.8 476.48,-463 289.19,-463"/>
+<text xml:space="preserve" text-anchor="start" x="292.19" y="-468.8" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / PRD :40772</text>
 </g>
-<!-- tnlastation&#45;&gt;tuner_prod -->
+<!-- tnlastation&#45;&gt;mirakurun -->
 <g id="edge2" class="edge">
-<title>tnlastation&#45;&gt;tuner_prod</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M261.01,-273.82C344.09,-277.38 469.22,-282.73 566.21,-286.88"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="566.07,-289.5 573.68,-287.19 566.29,-284.25 566.07,-289.5"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="341.19,-285.23 341.19,-308.03 528.48,-308.03 528.48,-285.23 341.19,-285.23"/>
-<text xml:space="preserve" text-anchor="start" x="344.19" y="-291.03" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / PRD :40772</text>
+<title>tnlastation&#45;&gt;mirakurun</title>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M261.09,-576.75C328.91,-556.86 423.55,-529.09 502.36,-505.98"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="503.02,-508.52 509.48,-503.89 501.54,-503.48 503.02,-508.52"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="289.19,-565.45 289.19,-588.25 476.48,-588.25 476.48,-565.45 289.19,-565.45"/>
+<text xml:space="preserve" text-anchor="start" x="292.19" y="-571.25" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / PRD :40772</text>
 </g>
 <!-- tnlastation_staging&#45;&gt;tuner_stg -->
 <g id="edge3" class="edge">
 <title>tnlastation_staging&#45;&gt;tuner_stg</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M260.41,-130C343.6,-130 469.36,-130 566.65,-130"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="566.64,-132.63 574.14,-130 566.64,-127.38 566.64,-132.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="341.58,-130 341.58,-152.8 528.09,-152.8 528.09,-130 341.58,-130"/>
-<text xml:space="preserve" text-anchor="start" x="344.58" y="-135.8" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / STG :40772</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M260.53,-279.58C338.77,-241.39 453.04,-185.6 537.38,-144.43"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="538.43,-146.84 544.02,-141.19 536.13,-142.12 538.43,-146.84"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="289.58,-260.51 289.58,-283.31 476.09,-283.31 476.09,-260.51 289.58,-260.51"/>
+<text xml:space="preserve" text-anchor="start" x="292.58" y="-266.31" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / STG :40772</text>
 </g>
-<!-- tuner_stg&#45;&gt;tuner_prod -->
+<!-- tuner_stg&#45;&gt;mirakurun -->
 <g id="edge4" class="edge">
-<title>tuner_stg&#45;&gt;tuner_prod</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M710.44,-179.79C710.44,-196.62 710.44,-215.58 710.44,-233.11"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="707.81,-232.71 710.44,-240.21 713.06,-232.71 707.81,-232.71"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="630.41,-200.1 630.41,-222.9 761.67,-222.9 761.67,-200.1 630.41,-200.1"/>
-<text xml:space="preserve" text-anchor="start" x="633.41" y="-205.9" font-family="Arial" font-size="14.00" fill="#bbfcd3">BS/CS TCP fallback</text>
+<title>tuner_stg&#45;&gt;mirakurun</title>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M649.88,-139.92C649.88,-207.94 649.88,-329.62 649.88,-402.67"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="647.26,-402.55 649.88,-410.05 652.51,-402.55 647.26,-402.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="569.85,-265.1 569.85,-287.9 701.11,-287.9 701.11,-265.1 569.85,-265.1"/>
+<text xml:space="preserve" text-anchor="start" x="572.85" y="-270.9" font-family="Arial" font-size="14.00" fill="#bbfcd3">BS/CS TCP fallback</text>
 </g>
 </g>
 </svg>
@@ -7149,85 +7152,85 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="1911pt" height="810pt"
- viewBox="0.00 0.00 1911.00 810.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 795.05)">
+<svg width="1915pt" height="913pt"
+ viewBox="0.00 0.00 1915.00 913.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 898.05)">
 <g id="clust1" class="cluster">
-<title>cluster_home</title>
-<polygon fill="#1a468d" stroke="#1c3979" points="8,-8 8,-772 1504.71,-772 1504.71,-8 8,-8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-759.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">HOME&#45;K8S（TALOS LINUX）</text>
+<title>cluster_pve</title>
+<polygon fill="#2c4e32" stroke="#1e3524" points="1541.76,-181 1541.76,-366 1877.01,-366 1877.01,-181 1541.76,-181"/>
+<text xml:space="preserve" text-anchor="start" x="1549.76" y="-353.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#c2f0c2" fill-opacity="0.701961">PROXMOX VEクラスタ（2ノード構成）</text>
 </g>
 <g id="clust2" class="cluster">
-<title>cluster_tnlastation</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="48,-48 48,-571 1464.71,-571 1464.71,-48 48,-48"/>
-<text xml:space="preserve" text-anchor="start" x="56" y="-558.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">TNLASTATION PRD</text>
+<title>cluster_home</title>
+<polygon fill="#1a468d" stroke="#1c3979" points="8,-8 8,-875 1524.76,-875 1524.76,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-862.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">HOME&#45;K8S（TALOS LINUX）</text>
 </g>
 <g id="clust3" class="cluster">
-<title>cluster_pve</title>
-<polygon fill="#2c4e32" stroke="#1e3524" points="1521.71,-73 1521.71,-414 1872.96,-414 1872.96,-73 1521.71,-73"/>
-<text xml:space="preserve" text-anchor="start" x="1529.71" y="-401.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#c2f0c2" fill-opacity="0.701961">PROXMOX VEクラスタ（2ノード構成）</text>
+<title>cluster_tnlastation</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="48,-48 48,-571 1484.76,-571 1484.76,-48 48,-48"/>
+<text xml:space="preserve" text-anchor="start" x="56" y="-558.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">TNLASTATION PRD</text>
+</g>
+<!-- nas02 -->
+<g id="node1" class="node">
+<title>nas02</title>
+<path fill="#a35829" stroke="#7e451d" stroke-width="2" d="M1845.01,-303.91C1845.01,-308.93 1784.22,-313 1709.38,-313 1634.55,-313 1573.76,-308.93 1573.76,-303.91 1573.76,-303.91 1573.76,-222.09 1573.76,-222.09 1573.76,-217.07 1634.55,-213 1709.38,-213 1784.22,-213 1845.01,-217.07 1845.01,-222.09 1845.01,-222.09 1845.01,-303.91 1845.01,-303.91"/>
+<path fill="none" stroke="#7e451d" stroke-width="2" d="M1845.01,-303.91C1845.01,-298.9 1784.22,-294.82 1709.38,-294.82 1634.55,-294.82 1573.76,-298.9 1573.76,-303.91"/>
+<text xml:space="preserve" text-anchor="start" x="1583.76" y="-255" font-family="Arial" font-size="20.00" fill="#ffe0c2">nas&#45;02 / TrueNAS VM69002</text>
 </g>
 <!-- resources -->
-<g id="node1" class="node">
+<g id="node2" class="node">
 <title>resources</title>
 <polygon fill="#64748b" stroke="#475569" stroke-width="0" points="268,-209 88,-209 88,-109 268,-109 268,-209"/>
 <text xml:space="preserve" text-anchor="start" x="127.99" y="-151" font-family="Arial" font-size="20.00" fill="#f8fafc">リソース定義</text>
 </g>
 <!-- gateway -->
-<g id="node2" class="node">
+<g id="node3" class="node">
 <title>gateway</title>
 <polygon fill="#64748b" stroke="#475569" stroke-width="0" points="268,-370 88,-370 88,-270 268,-270 268,-370"/>
 <text xml:space="preserve" text-anchor="start" x="138.54" y="-312" font-family="Arial" font-size="20.00" fill="#f8fafc">Gateway</text>
 </g>
 <!-- frontend -->
-<g id="node3" class="node">
+<g id="node4" class="node">
 <title>frontend</title>
 <polygon fill="#64748b" stroke="#475569" stroke-width="0" points="563.84,-188 383.84,-188 383.84,-88 563.84,-88 563.84,-188"/>
 <text xml:space="preserve" text-anchor="start" x="433.81" y="-130" font-family="Arial" font-size="20.00" fill="#f8fafc">Frontend</text>
 </g>
 <!-- backend -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>backend</title>
 <polygon fill="#64748b" stroke="#475569" stroke-width="0" points="588.89,-370 358.79,-370 358.79,-270 588.89,-270 588.89,-370"/>
 <text xml:space="preserve" text-anchor="start" x="368.79" y="-312" font-family="Arial" font-size="20.00" fill="#f8fafc">Backend / API・録画制御</text>
 </g>
 <!-- encode -->
-<g id="node5" class="node">
+<g id="node6" class="node">
 <title>encode</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="964.69,-510 746.8,-510 746.8,-410 964.69,-410 964.69,-510"/>
-<text xml:space="preserve" text-anchor="start" x="756.8" y="-452" font-family="Arial" font-size="20.00" fill="#f8fafc">ffmpeg encode worker</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="1078.97,-510 861.08,-510 861.08,-410 1078.97,-410 1078.97,-510"/>
+<text xml:space="preserve" text-anchor="start" x="871.09" y="-452" font-family="Arial" font-size="20.00" fill="#f8fafc">ffmpeg encode worker</text>
 </g>
 <!-- streaming -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>streaming</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="975.79,-370 735.7,-370 735.7,-270 975.79,-270 975.79,-370"/>
-<text xml:space="preserve" text-anchor="start" x="745.7" y="-312" font-family="Arial" font-size="20.00" fill="#f8fafc">ffmpeg streaming worker</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="1090.07,-370 849.98,-370 849.98,-270 1090.07,-270 1090.07,-370"/>
+<text xml:space="preserve" text-anchor="start" x="859.99" y="-312" font-family="Arial" font-size="20.00" fill="#f8fafc">ffmpeg streaming worker</text>
 </g>
 <!-- mediamtx -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>mediamtx</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="1424.71,-353 1219.09,-353 1219.09,-253 1424.71,-253 1424.71,-353"/>
-<text xml:space="preserve" text-anchor="start" x="1229.09" y="-295" font-family="Arial" font-size="20.00" fill="#f8fafc">MediaMTX / HLS配信</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="1444.76,-313 1239.13,-313 1239.13,-213 1444.76,-213 1444.76,-313"/>
+<text xml:space="preserve" text-anchor="start" x="1249.14" y="-255" font-family="Arial" font-size="20.00" fill="#f8fafc">MediaMTX / HLS配信</text>
+</g>
+<!-- mirakurun -->
+<g id="node9" class="node">
+<title>mirakurun</title>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="1107.87,-711 832.19,-711 832.19,-611 1107.87,-611 1107.87,-711"/>
+<text xml:space="preserve" text-anchor="start" x="842.19" y="-653" font-family="Arial" font-size="20.00" fill="#f8fafc">Mirakurun PRD / Kubernetes</text>
 </g>
 <!-- postgres -->
-<g id="node8" class="node">
-<title>postgres</title>
-<path fill="#a35829" stroke="#7e451d" stroke-width="2" d="M1411.9,-701.91C1411.9,-706.93 1371.56,-711 1321.9,-711 1272.24,-711 1231.9,-706.93 1231.9,-701.91 1231.9,-701.91 1231.9,-620.09 1231.9,-620.09 1231.9,-615.07 1272.24,-611 1321.9,-611 1371.56,-611 1411.9,-615.07 1411.9,-620.09 1411.9,-620.09 1411.9,-701.91 1411.9,-701.91"/>
-<path fill="none" stroke="#7e451d" stroke-width="2" d="M1411.9,-701.91C1411.9,-696.9 1371.56,-692.82 1321.9,-692.82 1272.24,-692.82 1231.9,-696.9 1231.9,-701.91"/>
-<text xml:space="preserve" text-anchor="start" x="1243.53" y="-653" font-family="Arial" font-size="20.00" fill="#ffe0c2">PostgreSQL PRD</text>
-</g>
-<!-- nas02 -->
-<g id="node9" class="node">
-<title>nas02</title>
-<path fill="#a35829" stroke="#7e451d" stroke-width="2" d="M1832.96,-343.91C1832.96,-348.93 1772.17,-353 1697.34,-353 1622.5,-353 1561.71,-348.93 1561.71,-343.91 1561.71,-343.91 1561.71,-262.09 1561.71,-262.09 1561.71,-257.07 1622.5,-253 1697.34,-253 1772.17,-253 1832.96,-257.07 1832.96,-262.09 1832.96,-262.09 1832.96,-343.91 1832.96,-343.91"/>
-<path fill="none" stroke="#7e451d" stroke-width="2" d="M1832.96,-343.91C1832.96,-338.9 1772.17,-334.82 1697.34,-334.82 1622.5,-334.82 1561.71,-338.9 1561.71,-343.91"/>
-<text xml:space="preserve" text-anchor="start" x="1571.72" y="-295" font-family="Arial" font-size="20.00" fill="#ffe0c2">nas&#45;02 / TrueNAS VM69002</text>
-</g>
-<!-- tuner_prod -->
 <g id="node10" class="node">
-<title>tuner_prod</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="1831.29,-213 1563.38,-213 1563.38,-113 1831.29,-113 1831.29,-213"/>
-<text xml:space="preserve" text-anchor="start" x="1573.39" y="-155" font-family="Arial" font-size="20.00" fill="#f8fafc">Mirakurun PRD / LXC12901</text>
+<title>postgres</title>
+<path fill="#a35829" stroke="#7e451d" stroke-width="2" d="M1431.95,-753.91C1431.95,-758.93 1391.61,-763 1341.95,-763 1292.28,-763 1251.95,-758.93 1251.95,-753.91 1251.95,-753.91 1251.95,-672.09 1251.95,-672.09 1251.95,-667.07 1292.28,-663 1341.95,-663 1391.61,-663 1431.95,-667.07 1431.95,-672.09 1431.95,-672.09 1431.95,-753.91 1431.95,-753.91"/>
+<path fill="none" stroke="#7e451d" stroke-width="2" d="M1431.95,-753.91C1431.95,-748.9 1391.61,-744.82 1341.95,-744.82 1292.28,-744.82 1251.95,-748.9 1251.95,-753.91"/>
+<text xml:space="preserve" text-anchor="start" x="1263.58" y="-705" font-family="Arial" font-size="20.00" fill="#ffe0c2">PostgreSQL PRD</text>
 </g>
 <!-- gateway&#45;&gt;frontend -->
 <g id="edge1" class="edge">
@@ -7248,66 +7251,66 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- gateway&#45;&gt;mediamtx -->
 <g id="edge3" class="edge">
 <title>gateway&#45;&gt;mediamtx</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M267.61,-278C296.07,-266.56 328.17,-255.75 358.79,-250 662.2,-193.02 1028.13,-245.73 1208.78,-279.6"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1208.26,-282.17 1216.11,-280.99 1209.23,-277.01 1208.26,-282.17"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="645.68,-225.16 645.68,-247.96 678.91,-247.96 678.91,-225.16 645.68,-225.16"/>
-<text xml:space="preserve" text-anchor="start" x="648.68" y="-230.96" font-family="Arial" font-size="14.00" fill="#bbfcd3">HLS</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M267.61,-278C296.07,-266.56 328.17,-255.75 358.79,-250 669.67,-191.61 1045.68,-224.66 1229.23,-247.3"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1228.66,-249.87 1236.42,-248.2 1229.31,-244.66 1228.66,-249.87"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="693.92,-220.41 693.92,-243.21 727.16,-243.21 727.16,-220.41 693.92,-220.41"/>
+<text xml:space="preserve" text-anchor="start" x="696.92" y="-226.21" font-family="Arial" font-size="14.00" fill="#bbfcd3">HLS</text>
 </g>
 <!-- backend&#45;&gt;encode -->
 <g id="edge4" class="edge">
 <title>backend&#45;&gt;encode</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M588.82,-362C635.75,-379.3 690.08,-399.32 737.36,-416.74"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="736.24,-419.13 744.18,-419.26 738.05,-414.2 736.24,-419.13"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="624.66,-402.54 624.66,-425.34 699.93,-425.34 699.93,-402.54 624.66,-402.54"/>
-<text xml:space="preserve" text-anchor="start" x="627.66" y="-408.34" font-family="Arial" font-size="14.00" fill="#bbfcd3">encode制御</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M588.53,-350.95C652.06,-368.38 732.61,-390.7 804.19,-411.2 819.51,-415.59 835.62,-420.27 851.51,-424.93"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="850.53,-427.38 858.47,-426.98 852.01,-422.35 850.53,-427.38"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="672.9,-411.2 672.9,-434 748.17,-434 748.17,-411.2 672.9,-411.2"/>
+<text xml:space="preserve" text-anchor="start" x="675.9" y="-417" font-family="Arial" font-size="14.00" fill="#bbfcd3">encode制御</text>
 </g>
 <!-- backend&#45;&gt;streaming -->
 <g id="edge5" class="edge">
 <title>backend&#45;&gt;streaming</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M588.82,-320C631.91,-320 681.24,-320 725.62,-320"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="725.37,-322.63 732.87,-320 725.37,-317.38 725.37,-322.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="616.89,-320 616.89,-342.8 707.7,-342.8 707.7,-320 616.89,-320"/>
-<text xml:space="preserve" text-anchor="start" x="619.89" y="-325.8" font-family="Arial" font-size="14.00" fill="#bbfcd3">streaming制御</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M588.84,-320C663.72,-320 761.85,-320 839.66,-320"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="839.48,-322.63 846.98,-320 839.48,-317.38 839.48,-322.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="665.13,-320 665.13,-342.8 755.94,-342.8 755.94,-320 665.13,-320"/>
+<text xml:space="preserve" text-anchor="start" x="668.13" y="-325.8" font-family="Arial" font-size="14.00" fill="#bbfcd3">streaming制御</text>
+</g>
+<!-- backend&#45;&gt;mirakurun -->
+<g id="edge6" class="edge">
+<title>backend&#45;&gt;mirakurun</title>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M528.2,-369.98C554.19,-393.43 586.35,-421.16 616.89,-444 707.71,-511.93 735.37,-521.92 832.19,-581 845.61,-589.19 859.86,-597.71 873.89,-606"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="872.19,-608.05 879.99,-609.6 874.86,-603.53 872.19,-608.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="616.89,-561.67 616.89,-584.47 804.19,-584.47 804.19,-561.67 616.89,-561.67"/>
+<text xml:space="preserve" text-anchor="start" x="619.89" y="-567.47" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / PRD :40772</text>
 </g>
 <!-- backend&#45;&gt;postgres -->
-<g id="edge6" class="edge">
-<title>backend&#45;&gt;postgres</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M525.27,-369.87C575.09,-416.78 655.3,-486.16 735.7,-530 891.46,-614.93 1099.16,-644.84 1220.63,-655.34"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1220.32,-657.95 1228.01,-655.96 1220.75,-652.72 1220.32,-657.95"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="814.61,-616.66 814.61,-639.46 896.87,-639.46 896.87,-616.66 814.61,-616.66"/>
-<text xml:space="preserve" text-anchor="start" x="817.61" y="-622.46" font-family="Arial" font-size="14.00" fill="#bbfcd3">PostgreSQL</text>
-</g>
-<!-- backend&#45;&gt;tuner_prod -->
 <g id="edge7" class="edge">
-<title>backend&#45;&gt;tuner_prod</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M526.74,-270.03C551.91,-249.04 583.81,-226.79 616.89,-215 935.97,-101.29 1341.88,-122.1 1553.44,-144.25"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1552.93,-146.84 1560.67,-145.02 1553.49,-141.62 1552.93,-146.84"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1003.79,-136.18 1003.79,-158.98 1191.09,-158.98 1191.09,-136.18 1003.79,-136.18"/>
-<text xml:space="preserve" text-anchor="start" x="1006.79" y="-141.98" font-family="Arial" font-size="14.00" fill="#bbfcd3">Service名で接続 / PRD :40772</text>
+<title>backend&#45;&gt;postgres</title>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M491.53,-369.76C513.18,-428.61 555.57,-527 616.89,-594 693.47,-677.66 723.29,-699.29 832.19,-731 969.54,-770.99 1136.58,-753.22 1240.87,-734.74"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1241.18,-737.35 1248.1,-733.43 1240.25,-732.18 1241.18,-737.35"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="928.9,-755.1 928.9,-777.9 1011.16,-777.9 1011.16,-755.1 928.9,-755.1"/>
+<text xml:space="preserve" text-anchor="start" x="931.9" y="-760.9" font-family="Arial" font-size="14.00" fill="#bbfcd3">PostgreSQL</text>
 </g>
 <!-- encode&#45;&gt;postgres -->
 <g id="edge8" class="edge">
 <title>encode&#45;&gt;postgres</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M964.64,-498.6C1030.82,-523.2 1116.82,-556.81 1191.09,-591.2 1202.93,-596.68 1215.2,-602.75 1227.27,-608.96"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1225.89,-611.2 1233.76,-612.32 1228.31,-606.54 1225.89,-611.2"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1059.8,-591.2 1059.8,-614 1135.07,-614 1135.07,-591.2 1059.8,-591.2"/>
-<text xml:space="preserve" text-anchor="start" x="1062.8" y="-597" font-family="Arial" font-size="14.00" fill="#bbfcd3">encode状態</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M1078.75,-498.53C1088.81,-503.31 1098.67,-508.47 1107.87,-514 1173.74,-553.6 1239.49,-611.88 1284.28,-655.14"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1282.18,-656.76 1289.39,-660.11 1285.84,-653 1282.18,-656.76"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1135.87,-587.93 1135.87,-610.73 1211.13,-610.73 1211.13,-587.93 1135.87,-587.93"/>
+<text xml:space="preserve" text-anchor="start" x="1138.87" y="-593.73" font-family="Arial" font-size="14.00" fill="#bbfcd3">encode状態</text>
 </g>
 <!-- streaming&#45;&gt;mediamtx -->
 <g id="edge9" class="edge">
 <title>streaming&#45;&gt;mediamtx</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M975.77,-301.72C985.23,-300.71 994.66,-299.84 1003.79,-299.2 1086.83,-293.36 1107.85,-297.98 1191.09,-299.2 1196.94,-299.29 1202.93,-299.39 1208.99,-299.52"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1208.63,-302.13 1216.19,-299.67 1208.75,-296.89 1208.63,-302.13"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1082.77,-299.2 1082.77,-322 1112.11,-322 1112.11,-299.2 1082.77,-299.2"/>
-<text xml:space="preserve" text-anchor="start" x="1085.77" y="-305" font-family="Arial" font-size="14.00" fill="#bbfcd3">配信</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M1090.06,-293.39C1105.43,-290.39 1120.99,-287.57 1135.87,-285.2 1165.97,-280.4 1198.73,-276.34 1229.05,-273.06"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1229.04,-275.7 1236.22,-272.3 1228.49,-270.48 1229.04,-275.7"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1158.83,-285.2 1158.83,-308 1188.17,-308 1188.17,-285.2 1158.83,-285.2"/>
+<text xml:space="preserve" text-anchor="start" x="1161.83" y="-291" font-family="Arial" font-size="14.00" fill="#bbfcd3">配信</text>
 </g>
 <!-- mediamtx&#45;&gt;nas02 -->
 <g id="edge10" class="edge">
 <title>mediamtx&#45;&gt;nas02</title>
-<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M1464.71,-303C1492.76,-303 1522.26,-303 1550.45,-303"/>
-<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1550.28,-305.63 1557.78,-303 1550.28,-300.38 1550.28,-305.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1336.18,-280.2 1336.18,-303 1512.59,-303 1512.59,-280.2 1336.18,-280.2"/>
-<text xml:space="preserve" text-anchor="start" x="1339.18" y="-286" font-family="Arial" font-size="14.00" fill="#bbfcd3">recorded・tnlastation / NFS</text>
+<path fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,2" d="M1484.75,-263C1510.24,-263 1536.86,-263 1562.46,-263"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2" points="1562.45,-265.63 1569.95,-263 1562.45,-260.38 1562.45,-265.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1352.65,-240.2 1352.65,-263 1529.07,-263 1529.07,-240.2 1352.65,-240.2"/>
+<text xml:space="preserve" text-anchor="start" x="1355.65" y="-246" font-family="Arial" font-size="14.00" fill="#bbfcd3">recorded・tnlastation / NFS</text>
 </g>
 </g>
 </svg>

@@ -248,8 +248,8 @@ graph TB
       end
     end
     subgraph HomeSitePve.Tuners["\`Mirakurun / チューナー\`"]
-      subgraph HomeSitePve.Tuners.Tuner_prod["\`Mirakurun本番 / CT12901・PT3 / VLAN11\`"]
-        HomeSitePve.Tuners.Tuner_prod.App@{ shape: rectangle, label: "Docker / Mirakurun / PT3" }
+      subgraph HomeSitePve.Tuners.Tuner_prod["\`旧Mirakurun / CT12901 / VLAN11\`"]
+        HomeSitePve.Tuners.Tuner_prod.App@{ shape: rectangle, label: "Docker / Mirakurun" }
       end
       subgraph HomeSitePve.Tuners.Tuner_stg["\`Mirakurun STG / CT12904・PX-S1UD / VLAN11\`"]
         HomeSitePve.Tuners.Tuner_stg.App@{ shape: rectangle, label: "Docker / Mirakurun / PX-S1UD" }
@@ -274,6 +274,9 @@ graph TB
 title: "制御・エンコード・配信"
 ---
 graph LR
+  subgraph PremisesPve["\`Proxmox VEクラスタ（2ノード構成）\`"]
+    PremisesPve.Nas02@{ shape: disk, label: "nas-02 / TrueNAS VM69002" }
+  end
   subgraph PremisesHome["\`home-k8s（Talos Linux）\`"]
     subgraph PremisesHome.RecordingTnlastation["\`TNLAStation PRD\`"]
       PremisesHome.RecordingTnlastation.Resources@{ shape: rectangle, label: "リソース定義" }
@@ -284,11 +287,8 @@ graph LR
       PremisesHome.RecordingTnlastation.Streaming@{ shape: rectangle, label: "ffmpeg streaming worker" }
       PremisesHome.RecordingTnlastation.Mediamtx@{ shape: rectangle, label: "MediaMTX / HLS配信" }
     end
+    PremisesHome.RecordingMirakurun@{ shape: rectangle, label: "Mirakurun PRD / Kubernetes" }
     PremisesHome.DatabasesPostgres@{ shape: disk, label: "PostgreSQL PRD" }
-  end
-  subgraph PremisesPve["\`Proxmox VEクラスタ（2ノード構成）\`"]
-    PremisesPve.Nas02@{ shape: disk, label: "nas-02 / TrueNAS VM69002" }
-    PremisesPve.Tuner_prod@{ shape: rectangle, label: "Mirakurun PRD / LXC12901" }
   end
   PremisesHome.RecordingTnlastation.Gateway -. "\`Web\`" .-> PremisesHome.RecordingTnlastation.Frontend
   PremisesHome.RecordingTnlastation.Gateway -. "\`API\`" .-> PremisesHome.RecordingTnlastation.Backend
@@ -296,7 +296,7 @@ graph LR
   PremisesHome.RecordingTnlastation.Backend -. "\`encode制御\`" .-> PremisesHome.RecordingTnlastation.Encode
   PremisesHome.RecordingTnlastation.Backend -. "\`streaming制御\`" .-> PremisesHome.RecordingTnlastation.Streaming
   PremisesHome.RecordingTnlastation.Streaming -. "\`配信\`" .-> PremisesHome.RecordingTnlastation.Mediamtx
-  PremisesHome.RecordingTnlastation.Backend -. "\`Service名で接続 / PRD :40772\`" .-> PremisesPve.Tuner_prod
+  PremisesHome.RecordingTnlastation.Backend -. "\`Service名で接続 / PRD :40772\`" .-> PremisesHome.RecordingMirakurun
   PremisesHome.RecordingTnlastation.Backend -. "\`PostgreSQL\`" .-> PremisesHome.DatabasesPostgres
   PremisesHome.RecordingTnlastation.Encode -. "\`encode状態\`" .-> PremisesHome.DatabasesPostgres
   PremisesHome.RecordingTnlastation -. "\`recorded・tnlastation / NFS\`" .-> PremisesPve.Nas02
@@ -528,14 +528,14 @@ graph LR
       PremisesHome.Recording.Epgstation@{ shape: rectangle, label: "EPGStation" }
       PremisesHome.Recording.Tnlastation@{ shape: rectangle, label: "TNLAStation PRD" }
       PremisesHome.Recording.Tnlastation_staging@{ shape: rectangle, label: "TNLAStation STG" }
+      PremisesHome.Recording.Mirakurun@{ shape: rectangle, label: "Mirakurun PRD / Kubernetes" }
     end
   end
   subgraph PremisesPve["\`Proxmox VEクラスタ（2ノード構成）\`"]
     PremisesPve.Tuner_stg@{ shape: rectangle, label: "Mirakurun STG / LXC12904" }
-    PremisesPve.Tuner_prod@{ shape: rectangle, label: "Mirakurun PRD / LXC12901" }
   end
-  PremisesHome.Recording.Epgstation -. "\`Service名で接続 / PRD :40772\`" .-> PremisesPve.Tuner_prod
-  PremisesHome.Recording.Tnlastation -. "\`Service名で接続 / PRD :40772\`" .-> PremisesPve.Tuner_prod
+  PremisesHome.Recording.Epgstation -. "\`Service名で接続 / PRD :40772\`" .-> PremisesHome.Recording.Mirakurun
+  PremisesHome.Recording.Tnlastation -. "\`Service名で接続 / PRD :40772\`" .-> PremisesHome.Recording.Mirakurun
   PremisesHome.Recording.Tnlastation_staging -. "\`Service名で接続 / STG :40772\`" .-> PremisesPve.Tuner_stg
-  PremisesPve.Tuner_stg -. "\`BS/CS TCP fallback\`" .-> PremisesPve.Tuner_prod
+  PremisesPve.Tuner_stg -. "\`BS/CS TCP fallback\`" .-> PremisesHome.Recording.Mirakurun
 `;case`power`:return'---\ntitle: "UPS・NUTのcross-power"\n---\ngraph LR\n  subgraph PremisesHardware["`物理・ネットワーク`"]\n    subgraph PremisesHardware.Ups["`UPS / NUT`"]\n      PremisesHardware.Ups.Ups_a@{ shape: rectangle, label: "UPS A / APC RS550S 2020" }\n      PremisesHardware.Ups.Ups_b@{ shape: rectangle, label: "UPS B / APC RS550S 2025" }\n      PremisesHardware.Ups.Mains@{ shape: rectangle, label: "商用AC" }\n      PremisesHardware.Ups.Surge_a@{ shape: rectangle, label: "UPS A / サージのみ口・非backup" }\n      PremisesHardware.Ups.Pi_a@{ shape: rectangle, label: "NUT Pi 01 / 192.168.10.112" }\n      PremisesHardware.Ups.Pi_b@{ shape: rectangle, label: "NUT Pi 02 / 192.168.10.113" }\n    end\n    PremisesHardware.Network@{ shape: rectangle, label: "ネットワーク機器" }\n  end\n  PremisesPve@{ shape: rectangle, label: "Proxmox VEクラスタ（2ノード構成）" }\n  PremisesPve -. "`pve-x570 / 残量80%で停止`" .-> PremisesHardware.Ups.Pi_a\n  PremisesPve -. "`pve-b550m / 残量80%で停止`" .-> PremisesHardware.Ups.Pi_b\n  PremisesHardware.Ups.Ups_a -. "`pve-x570へ給電`" .-> PremisesPve\n  PremisesHardware.Ups.Ups_b -. "`pve-b550mへ給電`" .-> PremisesPve\n  PremisesHardware.Ups.Mains -. "`非バックアップ出力`" .-> PremisesHardware.Ups.Surge_a\n  PremisesHardware.Ups.Mains -. "`AC入力`" .-> PremisesHardware.Ups.Ups_a\n  PremisesHardware.Ups.Surge_a -. "`UPS BのAC入力`" .-> PremisesHardware.Ups.Ups_b\n  PremisesHardware.Ups.Ups_a -. "`USB / ups-a`" .-> PremisesHardware.Ups.Pi_a\n  PremisesHardware.Ups.Ups_a -. "`Pi 02へ給電`" .-> PremisesHardware.Ups.Pi_b\n  PremisesHardware.Ups.Ups_b -. "`Pi 01へ給電`" .-> PremisesHardware.Ups.Pi_a\n  PremisesHardware.Ups.Ups_b -. "`USB / ups-b`" .-> PremisesHardware.Ups.Pi_b\n  PremisesHardware.Ups.Pi_a -. "`ups-b@192.168.10.113 / 給電元Bを監視`" .-> PremisesHardware.Ups.Pi_b\n  PremisesHardware.Ups.Pi_b -. "`ups-a@192.168.10.112 / 給電元Aを監視`" .-> PremisesHardware.Ups.Pi_a\n  PremisesHardware.Ups.Ups_b -. "`NW機器へ給電`" .-> PremisesHardware.Network\n';default:throw Error(`Unknown viewId: `+e)}};export{e as mmdSource};

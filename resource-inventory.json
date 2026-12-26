@@ -1409,13 +1409,6 @@
     "file": "k8s/pve/mirakurun/mirakurun-deployment.yaml"
   },
   {
-    "id": "k8s/pve/mirakurun/mirakurun-endpointslice.yaml:EndpointSlice:app-mirakurun:mirakurun-lxc",
-    "type": "EndpointSlice",
-    "name": "mirakurun-lxc",
-    "namespace": "app-mirakurun",
-    "file": "k8s/pve/mirakurun/mirakurun-endpointslice.yaml"
-  },
-  {
     "id": "k8s/pve/mirakurun/mirakurun-ghcr-pull-secret.yaml:ExternalSecret:app-mirakurun:ghcr-pull-secret",
     "type": "ExternalSecret",
     "name": "ghcr-pull-secret",

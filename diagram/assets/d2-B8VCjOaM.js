@@ -514,10 +514,10 @@ HomeSitePve: {
     label: "Mirakurun / チューナー"
 
     Tuner_prod: {
-      label: "Mirakurun本番 / CT12901・PT3 / VLAN11"
+      label: "旧Mirakurun / CT12901 / VLAN11"
 
       App: {
-        label: "Docker / Mirakurun / PT3"
+        label: "Docker / Mirakurun"
       }
     }
     Tuner_stg: {
@@ -563,6 +563,14 @@ HomeSitePve: {
 }
 `;case`recording_prd`:return`direction: right
 
+PremisesPve: {
+  label: "Proxmox VEクラスタ（2ノード構成）"
+
+  Nas02: {
+    label: "nas-02 / TrueNAS VM69002"
+    shape: stored_data
+  }
+}
 PremisesHome: {
   label: "home-k8s（Talos Linux）"
 
@@ -591,20 +599,12 @@ PremisesHome: {
       label: "MediaMTX / HLS配信"
     }
   }
+  RecordingMirakurun: {
+    label: "Mirakurun PRD / Kubernetes"
+  }
   DatabasesPostgres: {
     label: "PostgreSQL PRD"
     shape: stored_data
-  }
-}
-PremisesPve: {
-  label: "Proxmox VEクラスタ（2ノード構成）"
-
-  Nas02: {
-    label: "nas-02 / TrueNAS VM69002"
-    shape: stored_data
-  }
-  Tuner_prod: {
-    label: "Mirakurun PRD / LXC12901"
   }
 }
 
@@ -614,7 +614,7 @@ PremisesHome.RecordingTnlastation.Gateway -> PremisesHome.RecordingTnlastation.M
 PremisesHome.RecordingTnlastation.Backend -> PremisesHome.RecordingTnlastation.Encode: "encode制御"
 PremisesHome.RecordingTnlastation.Backend -> PremisesHome.RecordingTnlastation.Streaming: "streaming制御"
 PremisesHome.RecordingTnlastation.Streaming -> PremisesHome.RecordingTnlastation.Mediamtx: "配信"
-PremisesHome.RecordingTnlastation.Backend -> PremisesPve.Tuner_prod: "Service名で接続 / PRD :40772"
+PremisesHome.RecordingTnlastation.Backend -> PremisesHome.RecordingMirakurun: "Service名で接続 / PRD :40772"
 PremisesHome.RecordingTnlastation.Backend -> PremisesHome.DatabasesPostgres: "PostgreSQL"
 PremisesHome.RecordingTnlastation.Encode -> PremisesHome.DatabasesPostgres: "encode状態"
 PremisesHome.RecordingTnlastation -> PremisesPve.Nas02: "recorded・tnlastation / NFS"
@@ -1071,6 +1071,9 @@ PremisesHome: {
     Tnlastation_staging: {
       label: "TNLAStation STG"
     }
+    Mirakurun: {
+      label: "Mirakurun PRD / Kubernetes"
+    }
   }
 }
 PremisesPve: {
@@ -1079,15 +1082,12 @@ PremisesPve: {
   Tuner_stg: {
     label: "Mirakurun STG / LXC12904"
   }
-  Tuner_prod: {
-    label: "Mirakurun PRD / LXC12901"
-  }
 }
 
-PremisesHome.Recording.Epgstation -> PremisesPve.Tuner_prod: "Service名で接続 / PRD :40772"
-PremisesHome.Recording.Tnlastation -> PremisesPve.Tuner_prod: "Service名で接続 / PRD :40772"
+PremisesHome.Recording.Epgstation -> PremisesHome.Recording.Mirakurun: "Service名で接続 / PRD :40772"
+PremisesHome.Recording.Tnlastation -> PremisesHome.Recording.Mirakurun: "Service名で接続 / PRD :40772"
 PremisesHome.Recording.Tnlastation_staging -> PremisesPve.Tuner_stg: "Service名で接続 / STG :40772"
-PremisesPve.Tuner_stg -> PremisesPve.Tuner_prod: "BS/CS TCP fallback"
+PremisesPve.Tuner_stg -> PremisesHome.Recording.Mirakurun: "BS/CS TCP fallback"
 `;case`power`:return`direction: right
 
 PremisesHardware: {
