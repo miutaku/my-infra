@@ -1,6 +1,6 @@
 FROM node:24.22.1-bookworm-slim AS node-runtime
 
-FROM chinachu/mirakurun:amd64-4.1.3
+FROM chinachu/mirakurun:amd64-4.3.0
 
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 # ベースイメージが持つ古い値を消す。
