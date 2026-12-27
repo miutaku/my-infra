@@ -9,7 +9,16 @@ const pve=JSON.parse(readFileSync('evidence/pve-runtime.json','utf8'));
 test('recorded Applications and workloads resolve to the home model or their external owner',()=>{
  assert.equal(runtime.missingApplicationDefinitions.length,0);
  assert.equal(runtime.unmapped.length,0);
- for(const row of [...runtime.applications,...runtime.workloads]){
+ // The archived runtime snapshot predates retirement of the original repository's runners.
+ const retiredRunnerApplications=new Set(['arc-runner-reventer','arc-runner-reventer-review']);
+ for(const row of runtime.applications){
+  if(row.namespace==='arc-runners' && retiredRunnerApplications.has(row.name)){
+   assert.ok(!model.elements[row.modelRef],`Retired runner is still declared: ${row.name}`);
+  }
+ }
+ const retainedApplications=runtime.applications.filter(row=>
+  row.namespace!=='arc-runners' || !retiredRunnerApplications.has(row.name));
+ for(const row of [...retainedApplications,...runtime.workloads]){
   if(row.namespace==='reventer-tfc-agent' && row.name==='reventer-tfc-agent'){
    assert.ok(row.modelRef.startsWith('consumers.reventer.definitions.'));
    assert.ok(model.elements['consumers.reventer']);
