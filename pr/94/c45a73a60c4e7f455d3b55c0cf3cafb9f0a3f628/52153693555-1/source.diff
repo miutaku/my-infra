@@ -1,0 +1,38 @@
+diff --git a/docs/architecture/tests/model-coverage.test.mjs b/docs/architecture/tests/model-coverage.test.mjs
+index f365a19e..4babee9b 100644
+--- a/docs/architecture/tests/model-coverage.test.mjs
++++ b/docs/architecture/tests/model-coverage.test.mjs
+@@ -79,9 +79,8 @@ test('dedicated resources belong to ReVenter and every curated view shows only i
+  assert.ok(!model.views.delivery.nodes.some(node=>node.modelRef==='consumers.reventer'));
+  const oci=coverage.records.filter(row=>row.file.startsWith('terraform/oci')||row.file.startsWith('k8s/oci'));
+  assert.ok(oci.length>0);assert.ok(oci.every(row=>row.owner==='reventer'));
+- const names=['arc-runner-reventer','arc-runner-reventer-review','architecture-review'];
+- for(const name of names)assert.equal(coverage.records.find(row=>row.type==='Application'&&row.name===name).owner,'reventer',name);
+- for(const old of ['arc-runner-reventer-codex','arc-runner-my-infra-codex'])assert.ok(!coverage.records.some(row=>row.type==='Application'&&row.name===old));
++ assert.equal(coverage.records.find(row=>row.type==='Application'&&row.name==='architecture-review').owner,'reventer');
++ for(const old of ['arc-runner-reventer','arc-runner-reventer-review','arc-runner-reventer-codex','arc-runner-my-infra-codex'])assert.ok(!coverage.records.some(row=>row.type==='Application'&&row.name===old));
+  for(const name of ['arc-runner-architecture-automation','arc-runner-architecture-reader','architecture-automation-config'])assert.equal(coverage.records.find(row=>row.type==='Application'&&row.name===name).owner,'my-infra');
+  const monitoring=coverage.records.filter(row=>row.file.startsWith('terraform/oci-observability'));
+  assert.equal(monitoring.length,0,'Re:Venter monitoring infrastructure is declared in its own repository');
+diff --git a/docs/architecture/tests/runtime-placement.test.mjs b/docs/architecture/tests/runtime-placement.test.mjs
+index 73c22812..510a78a6 100644
+--- a/docs/architecture/tests/runtime-placement.test.mjs
++++ b/docs/architecture/tests/runtime-placement.test.mjs
+@@ -9,7 +9,16 @@ const pve=JSON.parse(readFileSync('evidence/pve-runtime.json','utf8'));
+ test('recorded Applications and workloads resolve to the home model or their external owner',()=>{
+  assert.equal(runtime.missingApplicationDefinitions.length,0);
+  assert.equal(runtime.unmapped.length,0);
+- for(const row of [...runtime.applications,...runtime.workloads]){
++ // The archived runtime snapshot predates retirement of the original repository's runners.
++ const retiredRunnerApplications=new Set(['arc-runner-reventer','arc-runner-reventer-review']);
++ for(const row of runtime.applications){
++  if(row.namespace==='arc-runners' && retiredRunnerApplications.has(row.name)){
++   assert.ok(!model.elements[row.modelRef],`Retired runner is still declared: ${row.name}`);
++  }
++ }
++ const retainedApplications=runtime.applications.filter(row=>
++  row.namespace!=='arc-runners' || !retiredRunnerApplications.has(row.name));
++ for(const row of [...retainedApplications,...runtime.workloads]){
+   if(row.namespace==='reventer-tfc-agent' && row.name==='reventer-tfc-agent'){
+    assert.ok(row.modelRef.startsWith('consumers.reventer.definitions.'));
+    assert.ok(model.elements['consumers.reventer']);
