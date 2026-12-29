@@ -25,7 +25,7 @@ RPiの一律なNoSchedule taintを撤去し、リソース要求に合うworker�
 | WoL | hostNetworkの既存LAN区間（VLAN11）を維持。特定PVEは指定しない。 |
 | home-vip-monitor | control-plane上のVIPを観測するDaemonSetなのでcontrol-planeを指定。 |
 | Mirakurun | PT3を渡したworkerに限定。`hardware.miutaku/dvb`と`hardware.miutaku/pt3`のnode labelで指定する。 |
-| Mirakurun staging / LoockitのLXC | USBチューナー・USB Bluetooth・BlueZへの物理依存。 |
+| LoockitのLXC | USB Bluetooth・BlueZへの物理依存。 |
 
 Kubernetesの配置判定は`requests`を使い、`limits`の値でノードを選別しない。
 [公式のリソース管理仕様](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-pods-with-resource-requests-are-scheduled)を参照。

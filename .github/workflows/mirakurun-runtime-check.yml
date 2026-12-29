@@ -11,19 +11,12 @@ jobs:
     runs-on: talos-infra-admin
     timeout-minutes: 5
     steps:
-      - name: Check production and staging runtime
+      - name: Check production runtime
         shell: bash
         run: |
           set -euo pipefail
-          failed=0
-          for host in 192.168.11.203 192.168.11.142; do
-            echo "Mirakurun host: $host"
-            if ! curl -fsS --connect-timeout 5 --max-time 15 "http://$host:40772/api/status" |
-              jq '{version,process:{arch:.process.arch,platform:.process.platform,versions:.process.versions},errorCount,timerAccuracy}'; then
-              failed=1
-            fi
-          done
-          exit "$failed"
+          curl -fsS --connect-timeout 5 --max-time 15 http://192.168.11.203:40772/api/status |
+            jq '{version,process:{arch:.process.arch,platform:.process.platform,versions:.process.versions},errorCount,timerAccuracy}'
       - name: Check production PT3 tuners
         if: always()
         shell: bash
@@ -37,14 +30,3 @@ jobs:
                   ([.[] | select(.types | index("BS"))] | length) == 2)
               then "2 GR and 2 BS/CS tuners are available"
               else error("expected 2 GR and 2 BS/CS tuners") end'
-      - name: Check staging Ansible SSH access
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          target=root@192.168.0.119
-          echo "Checking existing SSH access: $target"
-          ssh -o BatchMode=yes -o ConnectTimeout=5 -o ConnectionAttempts=1 \
-            -o StrictHostKeyChecking=accept-new \
-            -o UserKnownHostsFile="${RUNNER_TEMP}/mirakurun-known-hosts" \
-            "$target" 'id -un' || true

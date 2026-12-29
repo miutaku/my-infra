@@ -5,8 +5,8 @@ metadata:
   namespace: argocd
 data:
   resource.respectRBAC: strict
-  # EndpointSlice is intentionally not excluded: the selectorless Services for
-  # Mirakurun staging and Loockit use declarative EndpointSlices managed by Argo CD.
+  # EndpointSlice is intentionally not excluded: the selectorless
+  # Loockit Services use declarative EndpointSlices managed by Argo CD.
   resource.exclusions: |
     - apiGroups:
       - coordination.k8s.io

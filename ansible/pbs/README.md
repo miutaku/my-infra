@@ -394,7 +394,7 @@ sudo apt update
 | HDD保持整理 | 毎時45分。最新3世代と保護された同期済み世代を保持し、GCを実行 |
 | IDrive検証 | 毎月1日06:00 JST。保持中の全世代を一つのジョブで再検証 |
 
-PVEの定期バックアップとIDrive同期は `pbs_local.groups` の対象に限る。LB、smart-display、
+IDrive同期は `pbs_local.groups` を対象とする。廃止済みの `pbs_local.retired_groups` は新規PVEバックアップの対象から外し、既存の検証済みバックアップを同期・保持対象に残す。LB、smart-display、
 Talos VMはTerraform、Ansible、Talos設定から再作成する。Kubernetesのetcd状態や
 永続データはVMの定義と別に管理する。
 
