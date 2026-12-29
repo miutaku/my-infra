@@ -80,7 +80,7 @@
 
     - name: Point the existing periodic backup job at the HDD with capacity protection
       ansible.builtin.command:
-        argv: [pvesh, set, /cluster/backup/pbs-home-x570, --storage, pbs-local, --script, /usr/local/sbin/pbs-capacity-hook, --prune-backups, keep-all=1, --vmid, "{{ pbs_local.groups | map('regex_replace', '^(vm|ct)/', '') | join(',') }}"]
+        argv: [pvesh, set, /cluster/backup/pbs-home-x570, --storage, pbs-local, --script, /usr/local/sbin/pbs-capacity-hook, --prune-backups, keep-all=1, --vmid, "{{ pbs_local.groups | reject('in', pbs_local.retired_groups | default([])) | map('regex_replace', '^(vm|ct)/', '') | join(',') }}"]
       changed_when: false
 
     - name: Enable periodic backups after the initial verified archive copy

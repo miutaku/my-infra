@@ -46,14 +46,14 @@ def complete(snapshot):
     return any(f.get('filename') == 'index.json.blob' for f in snapshot.get('files', []))
 
 
-def select_verified(rows, groups, now):
+def select_verified(rows, groups, now, retired_groups=()):
     chosen = []
     missing = []
     for name in groups:
         candidates = [s for s in rows if group(s) == name and complete(s)
                       and (s.get('verification') or {}).get('state') == 'ok']
         latest = max(candidates, key=lambda s: s['backup-time'], default=None)
-        if latest is None or now - latest['backup-time'] > 26 * 3600:
+        if latest is None or (name not in retired_groups and now - latest['backup-time'] > 26 * 3600):
             missing.append(name)
             continue
         chosen.append(latest)
@@ -157,7 +157,8 @@ def daily(config, state):
     manager('verify', config['local'], '--ignore-verified', 'true', '--outdated-after', '7',
             '--read-threads', '1', '--verify-threads', '2')
     rows = snapshots(config['local'])
-    chosen, missing = select_verified(rows, config['groups'], time.time())
+    retired_groups = config.get('retired_groups', [])
+    chosen, missing = select_verified(rows, config['groups'], time.time(), retired_groups)
     if not chosen:
         raise RuntimeError('No recent verified backups; retaining local snapshots')
     print('Synchronizing verified HDD snapshots to IDrive', flush=True)
@@ -171,8 +172,9 @@ def daily(config, state):
     save_state(state)
     print(f'Confirmed {len(chosen)} recent archive copies; recovery pins updated', flush=True)
     housekeeping(config, state)
-    if missing:
-        raise RuntimeError('No recent verified backup for: ' + ', '.join(missing))
+    missing_active = [group for group in missing if group not in retired_groups]
+    if missing_active:
+        raise RuntimeError('No recent verified backup for: ' + ', '.join(missing_active))
 
 
 def main():

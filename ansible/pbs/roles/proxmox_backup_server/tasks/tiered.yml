@@ -23,7 +23,7 @@
       {{ {'local': pbs_local.datastore, 'archive': pbs.datastore_name,
           'mountpoint': pbs_local.mountpoint, 'label': pbs_local.label,
           'sync_job': pbs_local.sync_job, 'prune_job': pbs_local.datastore ~ '-prune',
-          'groups': pbs_local.groups} | to_nice_json }}
+          'groups': pbs_local.groups, 'retired_groups': pbs_local.retired_groups | default([])} | to_nice_json }}
 
 - name: Read sync jobs
   ansible.builtin.command:
