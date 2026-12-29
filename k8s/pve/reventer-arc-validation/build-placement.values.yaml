@@ -1,0 +1,16 @@
+template:
+  metadata:
+    labels:
+      workload.miutaku/reventer-build: "true"
+  spec:
+    nodeSelector:
+      workload.miutaku/reventer-build: "true"
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        nodeAffinityPolicy: Honor
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels:
+            workload.miutaku/reventer-build: "true"

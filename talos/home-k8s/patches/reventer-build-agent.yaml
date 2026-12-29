@@ -1,0 +1,8 @@
+machine:
+  nodeLabels:
+    workload.miutaku/reventer-build: "true"
+---
+apiVersion: v1alpha1
+kind: SysctlConfig
+params:
+  user.max_user_namespaces: "1024"

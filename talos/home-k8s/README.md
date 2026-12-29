@@ -114,6 +114,16 @@ ISOで起動する。すでに稼働しているcluster用の `.generated/worker
 生成先を権限0600の一時ファイルにして、対象VMのmaintenance APIでworkerとして設定する。
 インストール後は起動順をディスク優先へ戻す。
 
-`user.max_user_namespaces` の変更はこのVMに適用する。対象のCI Podは
-`workload.miutaku/reventer-build=true` のラベルを選択し、同じキーと値の
-`NoSchedule` taintを許容する。
+worker-01・02 の node 固有設定には `patches/reventer-build-agent.yaml` も適用する。
+3台とも `user.max_user_namespaces=1024` と `workload.miutaku/reventer-build=true` を持つ。
+worker-01・02 は `node.miutaku/role=agent` の通常 CI の配置先を兼ねる。
+worker-05 の `NoSchedule` taint は build runner の toleration で許容する。
+
+Re:Venter の build runner の Helm 設定は
+[build-placement.values.yaml](../../k8s/pve/reventer-arc-validation/build-placement.values.yaml)
+を最後の values ファイルとして適用する。既存 release の values を使う場合は、
+`template.spec.nodeSelector` から `node.miutaku/role` を削除した上で
+`helm upgrade --reset-values` に values を渡す。この設定の対象は `arc-reventer-validation` の
+`arc-reventer-admin-candidate`、`arc-reventer-backend-candidate`、
+`arc-reventer-backend-oidc`、`arc-reventer-frontend-candidate`、
+`arc-reventer-infrastructure-admission`、`arc-reventer-infrastructure-docker`。
