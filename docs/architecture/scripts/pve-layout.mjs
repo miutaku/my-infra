@@ -1,7 +1,7 @@
 // Use the same role boundaries and order in inventory and network views.
 export function layoutPvePools(view,translate,grid){
  const nodes=new Map(view.nodes.map(n=>[n.id,n])),pve=nodes.get('homeSite.pve');
- const rows=[['controlplanes','workers'],['loadbalancers','storage'],['smartlocks','tuners'],['network_management','development','desktop','display']].map(row=>row.map(id=>nodes.get(`homeSite.pve.${id}`)));
+ const rows=[['controlplanes','workers'],['loadbalancers','storage'],['smartlocks'],['network_management','development','desktop','display']].map(row=>row.map(id=>nodes.get(`homeSite.pve.${id}`)));
  const arranged=new Set(rows.flat().map(n=>n.id)),extra=pve.children.filter(id=>!arranged.has(id)).map(id=>nodes.get(id));
  for(let i=0;i<extra.length;i+=2)rows.push(extra.slice(i,i+2));
  for(const row of rows)for(const pool of row)grid(view,pool,Math.min(3,pool.children.length));
