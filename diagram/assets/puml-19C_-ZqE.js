@@ -885,16 +885,6 @@ skinparam rectangle<<HomeSitePveSmartlocksLoockit2App>>{
   FontColor #f8fafc
   BorderColor #475569
 }
-skinparam rectangle<<HomeSitePveTunersTuner_prodApp>>{
-  BackgroundColor #64748b
-  FontColor #f8fafc
-  BorderColor #475569
-}
-skinparam rectangle<<HomeSitePveTunersTuner_stgApp>>{
-  BackgroundColor #64748b
-  FontColor #f8fafc
-  BorderColor #475569
-}
 skinparam rectangle<<HomeSitePveNetwork_managementUnifiApp>>{
   BackgroundColor #64748b
   FontColor #f8fafc
@@ -994,26 +984,6 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
       skinparam RectangleBorderStyle<<HomeSitePveSmartlocksLoockit2>> dashed
 
       rectangle "==Docker / Loockit REST・gRPC\\n\\n192.168.11.134:8080 / :50051。b550mのUSB Bluetooth・BlueZに接続。Leaseでactiveを選出。" <<HomeSitePveSmartlocksLoockit2App>> as HomeSitePveSmartlocksLoockit2App
-    }
-  }
-  rectangle "Mirakurun / チューナー" <<HomeSitePveTuners>> as HomeSitePveTuners {
-    skinparam RectangleBorderColor<<HomeSitePveTuners>> #3b82f6
-    skinparam RectangleFontColor<<HomeSitePveTuners>> #3b82f6
-    skinparam RectangleBorderStyle<<HomeSitePveTuners>> dashed
-
-    rectangle "旧Mirakurun / CT12901 / VLAN11" <<HomeSitePveTunersTuner_prod>> as HomeSitePveTunersTuner_prod {
-      skinparam RectangleBorderColor<<HomeSitePveTunersTuner_prod>> #64748b
-      skinparam RectangleFontColor<<HomeSitePveTunersTuner_prod>> #64748b
-      skinparam RectangleBorderStyle<<HomeSitePveTunersTuner_prod>> dashed
-
-      rectangle "==Docker / Mirakurun\\n\\n192.168.11.132:40772。" <<HomeSitePveTunersTuner_prodApp>> as HomeSitePveTunersTuner_prodApp
-    }
-    rectangle "Mirakurun STG / CT12904・PX-S1UD / VLAN11" <<HomeSitePveTunersTuner_stg>> as HomeSitePveTunersTuner_stg {
-      skinparam RectangleBorderColor<<HomeSitePveTunersTuner_stg>> #64748b
-      skinparam RectangleFontColor<<HomeSitePveTunersTuner_stg>> #64748b
-      skinparam RectangleBorderStyle<<HomeSitePveTunersTuner_stg>> dashed
-
-      rectangle "==Docker / Mirakurun / PX-S1UD\\n\\n192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<HomeSitePveTunersTuner_stgApp>> as HomeSitePveTunersTuner_stgApp
     }
   }
   rectangle "ネットワーク管理" <<HomeSitePveNetwork_management>> as HomeSitePveNetwork_management {
@@ -1207,6 +1177,11 @@ skinparam rectangle<<PremisesHomeRecordingTnlastation_stagingStreaming>>{
   FontColor #f8fafc
   BorderColor #475569
 }
+skinparam rectangle<<PremisesHomeRecordingMirakurun_staging>>{
+  BackgroundColor #64748b
+  FontColor #f8fafc
+  BorderColor #475569
+}
 skinparam database<<PremisesHomeDatabasesPostgres_staging>>{
   BackgroundColor #A35829
   FontColor #FFE0C2
@@ -1217,10 +1192,12 @@ skinparam rectangle<<PremisesHomeRecordingTnlastation_stagingMediamtx>>{
   FontColor #f8fafc
   BorderColor #475569
 }
-skinparam rectangle<<PremisesPveTuner_stg>>{
-  BackgroundColor #64748b
-  FontColor #f8fafc
-  BorderColor #475569
+rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve {
+  skinparam RectangleBorderColor<<PremisesPve>> #428a4f
+  skinparam RectangleFontColor<<PremisesPve>> #428a4f
+  skinparam RectangleBorderStyle<<PremisesPve>> dashed
+
+  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
 }
 rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
   skinparam RectangleBorderColor<<PremisesHome>> #3b82f6
@@ -1240,15 +1217,8 @@ rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
     rectangle "==ffmpeg streaming worker" <<PremisesHomeRecordingTnlastation_stagingStreaming>> as PremisesHomeRecordingTnlastation_stagingStreaming
     rectangle "==MediaMTX / HLS配信" <<PremisesHomeRecordingTnlastation_stagingMediamtx>> as PremisesHomeRecordingTnlastation_stagingMediamtx
   }
+  rectangle "==Mirakurun STG / Kubernetes Service\\n\\nClusterIP Service。staging Mirakurunを配備するまでendpointなし。" <<PremisesHomeRecordingMirakurun_staging>> as PremisesHomeRecordingMirakurun_staging
   database "==PostgreSQL STG" <<PremisesHomeDatabasesPostgres_staging>> as PremisesHomeDatabasesPostgres_staging
-}
-rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve {
-  skinparam RectangleBorderColor<<PremisesPve>> #428a4f
-  skinparam RectangleFontColor<<PremisesPve>> #428a4f
-  skinparam RectangleBorderStyle<<PremisesPve>> dashed
-
-  database "==nas-02 / TrueNAS VM69002\\n\\npve-b550m。192.168.11.192。録画・Nextcloud・DB・監視のNFS。USB disk passthrough上のZFS。" <<PremisesPveNas02>> as PremisesPveNas02
-  rectangle "==Mirakurun STG / LXC12904\\n\\n192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<PremisesPveTuner_stg>> as PremisesPveTuner_stg
 }
 
 PremisesHomeRecordingTnlastation_stagingGateway .[#15803d,thickness=2].> PremisesHomeRecordingTnlastation_stagingFrontend : <color:#15803d>Web
@@ -1257,7 +1227,7 @@ PremisesHomeRecordingTnlastation_stagingGateway .[#15803d,thickness=2].> Premise
 PremisesHomeRecordingTnlastation_stagingBackend .[#15803d,thickness=2].> PremisesHomeRecordingTnlastation_stagingEncode : <color:#15803d>encode制御
 PremisesHomeRecordingTnlastation_stagingBackend .[#15803d,thickness=2].> PremisesHomeRecordingTnlastation_stagingStreaming : <color:#15803d>streaming制御
 PremisesHomeRecordingTnlastation_stagingStreaming .[#15803d,thickness=2].> PremisesHomeRecordingTnlastation_stagingMediamtx : <color:#15803d>配信
-PremisesHomeRecordingTnlastation_stagingBackend .[#15803d,thickness=2].> PremisesPveTuner_stg : <color:#15803d>Service名で接続 / STG :40772
+PremisesHomeRecordingTnlastation_stagingBackend .[#15803d,thickness=2].> PremisesHomeRecordingMirakurun_staging : <color:#15803d>Service名で接続 / STG :40772
 PremisesHomeRecordingTnlastation_stagingBackend .[#15803d,thickness=2].> PremisesHomeDatabasesPostgres_staging : <color:#15803d>PostgreSQL
 PremisesHomeRecordingTnlastation_stagingEncode .[#15803d,thickness=2].> PremisesHomeDatabasesPostgres_staging : <color:#15803d>encode状態
 PremisesHomeRecordingTnlastation_staging .[#15803d,thickness=2].> PremisesPveNas02 : <color:#15803d>recorded-staging・tnlastation-staging / NFS
@@ -1991,12 +1961,17 @@ skinparam rectangle<<PremisesHomeRecordingTnlastation_staging>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<PremisesPveTuner_stg>>{
+skinparam rectangle<<PremisesHomeRecordingMirakurun>>{
   BackgroundColor #64748b
   FontColor #f8fafc
   BorderColor #475569
 }
-skinparam rectangle<<PremisesHomeRecordingMirakurun>>{
+skinparam rectangle<<PremisesPve>>{
+  BackgroundColor #428a4f
+  FontColor #f8fafc
+  BorderColor #2d5d39
+}
+skinparam rectangle<<PremisesHomeRecordingMirakurun_staging>>{
   BackgroundColor #64748b
   FontColor #f8fafc
   BorderColor #475569
@@ -2015,20 +1990,17 @@ rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
     rectangle "==TNLAStation PRD\\n\\napp-tnlastation。PRDのMirakurun・PostgreSQLと録画領域を使用。" <<PremisesHomeRecordingTnlastation>> as PremisesHomeRecordingTnlastation
     rectangle "==TNLAStation STG\\n\\napp-tnlastation-staging。STGのMirakurun・PostgreSQLと録画領域を使用。" <<PremisesHomeRecordingTnlastation_staging>> as PremisesHomeRecordingTnlastation_staging
     rectangle "==Mirakurun PRD / Kubernetes\\n\\napp-mirakurun。worker-01（VM13004）のPT3を使用。192.168.11.203:40772とmirakurun.app-mirakurun.svc.cluster.local:40772でチューナーAPIを提供。" <<PremisesHomeRecordingMirakurun>> as PremisesHomeRecordingMirakurun
+    rectangle "==Mirakurun STG / Kubernetes Service\\n\\nClusterIP Service。staging Mirakurunを配備するまでendpointなし。" <<PremisesHomeRecordingMirakurun_staging>> as PremisesHomeRecordingMirakurun_staging
   }
 }
-rectangle "Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve {
-  skinparam RectangleBorderColor<<PremisesPve>> #428a4f
-  skinparam RectangleFontColor<<PremisesPve>> #428a4f
-  skinparam RectangleBorderStyle<<PremisesPve>> dashed
+rectangle "==Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve
 
-  rectangle "==Mirakurun STG / LXC12904\\n\\n192.168.11.142:40772 / PX-S1UD。GRはlocal tuner、BS/CSは本番Mirakurunへの低優先度TCP fallback。" <<PremisesPveTuner_stg>> as PremisesPveTuner_stg
-}
-
+PremisesHomeRecordingEpgstation .[#15803d,thickness=2].> PremisesPve : <color:#15803d>recorded・thumbnail・drop / NFS
+PremisesHomeRecordingTnlastation .[#15803d,thickness=2].> PremisesPve : <color:#15803d>recorded・tnlastation / NFS
+PremisesHomeRecordingTnlastation_staging .[#15803d,thickness=2].> PremisesPve : <color:#15803d>recorded-staging・tnlastation-staging / NFS
 PremisesHomeRecordingEpgstation .[#15803d,thickness=2].> PremisesHomeRecordingMirakurun : <color:#15803d>Service名で接続 / PRD :40772
 PremisesHomeRecordingTnlastation .[#15803d,thickness=2].> PremisesHomeRecordingMirakurun : <color:#15803d>Service名で接続 / PRD :40772
-PremisesHomeRecordingTnlastation_staging .[#15803d,thickness=2].> PremisesPveTuner_stg : <color:#15803d>Service名で接続 / STG :40772
-PremisesPveTuner_stg .[#15803d,thickness=2].> PremisesHomeRecordingMirakurun : <color:#15803d>BS/CS TCP fallback
+PremisesHomeRecordingTnlastation_staging .[#15803d,thickness=2].> PremisesHomeRecordingMirakurun_staging : <color:#15803d>Service名で接続 / STG :40772
 @enduml
 `;case`power`:return`@startuml
 title "UPS・NUTのcross-power"

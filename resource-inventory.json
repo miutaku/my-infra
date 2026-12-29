@@ -1374,13 +1374,6 @@
     "file": "k8s/pve/metallb/namespace.yaml"
   },
   {
-    "id": "k8s/pve/mirakurun-staging/endpointslice.yaml:EndpointSlice:app-mirakurun-staging:mirakurun-staging-lxc",
-    "type": "EndpointSlice",
-    "name": "mirakurun-staging-lxc",
-    "namespace": "app-mirakurun-staging",
-    "file": "k8s/pve/mirakurun-staging/endpointslice.yaml"
-  },
-  {
     "id": "k8s/pve/mirakurun-staging/namespace.yaml:Namespace::app-mirakurun-staging",
     "type": "Namespace",
     "name": "app-mirakurun-staging",
@@ -2356,18 +2349,6 @@
     "type": "proxmox_virtual_environment_container",
     "name": "loockit",
     "file": "terraform/loockit-lxc/main.tf"
-  },
-  {
-    "id": "terraform/mirakurun-lxc/main.tf:resource:proxmox_virtual_environment_container:mirakurun",
-    "type": "proxmox_virtual_environment_container",
-    "name": "mirakurun",
-    "file": "terraform/mirakurun-lxc/main.tf"
-  },
-  {
-    "id": "terraform/mirakurun-staging-lxc/main.tf:resource:proxmox_virtual_environment_container:mirakurun_staging",
-    "type": "proxmox_virtual_environment_container",
-    "name": "mirakurun_staging",
-    "file": "terraform/mirakurun-staging-lxc/main.tf"
   },
   {
     "id": "terraform/pve/home-k8s.tf:module:home_k8s:",

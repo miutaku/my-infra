@@ -510,24 +510,6 @@ HomeSitePve: {
       }
     }
   }
-  Tuners: {
-    label: "Mirakurun / チューナー"
-
-    Tuner_prod: {
-      label: "旧Mirakurun / CT12901 / VLAN11"
-
-      App: {
-        label: "Docker / Mirakurun"
-      }
-    }
-    Tuner_stg: {
-      label: "Mirakurun STG / CT12904・PX-S1UD / VLAN11"
-
-      App: {
-        label: "Docker / Mirakurun / PX-S1UD"
-      }
-    }
-  }
   Network_management: {
     label: "ネットワーク管理"
 
@@ -620,6 +602,14 @@ PremisesHome.RecordingTnlastation.Encode -> PremisesHome.DatabasesPostgres: "enc
 PremisesHome.RecordingTnlastation -> PremisesPve.Nas02: "recorded・tnlastation / NFS"
 `;case`recording_stg`:return`direction: right
 
+PremisesPve: {
+  label: "Proxmox VEクラスタ（2ノード構成）"
+
+  Nas02: {
+    label: "nas-02 / TrueNAS VM69002"
+    shape: stored_data
+  }
+}
 PremisesHome: {
   label: "home-k8s（Talos Linux）"
 
@@ -648,20 +638,12 @@ PremisesHome: {
       label: "MediaMTX / HLS配信"
     }
   }
+  RecordingMirakurun_staging: {
+    label: "Mirakurun STG / Kubernetes Service"
+  }
   DatabasesPostgres_staging: {
     label: "PostgreSQL STG"
     shape: stored_data
-  }
-}
-PremisesPve: {
-  label: "Proxmox VEクラスタ（2ノード構成）"
-
-  Nas02: {
-    label: "nas-02 / TrueNAS VM69002"
-    shape: stored_data
-  }
-  Tuner_stg: {
-    label: "Mirakurun STG / LXC12904"
   }
 }
 
@@ -671,7 +653,7 @@ PremisesHome.RecordingTnlastation_staging.Gateway -> PremisesHome.RecordingTnlas
 PremisesHome.RecordingTnlastation_staging.Backend -> PremisesHome.RecordingTnlastation_staging.Encode: "encode制御"
 PremisesHome.RecordingTnlastation_staging.Backend -> PremisesHome.RecordingTnlastation_staging.Streaming: "streaming制御"
 PremisesHome.RecordingTnlastation_staging.Streaming -> PremisesHome.RecordingTnlastation_staging.Mediamtx: "配信"
-PremisesHome.RecordingTnlastation_staging.Backend -> PremisesPve.Tuner_stg: "Service名で接続 / STG :40772"
+PremisesHome.RecordingTnlastation_staging.Backend -> PremisesHome.RecordingMirakurun_staging: "Service名で接続 / STG :40772"
 PremisesHome.RecordingTnlastation_staging.Backend -> PremisesHome.DatabasesPostgres_staging: "PostgreSQL"
 PremisesHome.RecordingTnlastation_staging.Encode -> PremisesHome.DatabasesPostgres_staging: "encode状態"
 PremisesHome.RecordingTnlastation_staging -> PremisesPve.Nas02: "recorded-staging・tnlastation-staging / NFS"
@@ -1074,20 +1056,21 @@ PremisesHome: {
     Mirakurun: {
       label: "Mirakurun PRD / Kubernetes"
     }
+    Mirakurun_staging: {
+      label: "Mirakurun STG / Kubernetes Service"
+    }
   }
 }
 PremisesPve: {
   label: "Proxmox VEクラスタ（2ノード構成）"
-
-  Tuner_stg: {
-    label: "Mirakurun STG / LXC12904"
-  }
 }
 
+PremisesHome.Recording.Epgstation -> PremisesPve: "recorded・thumbnail・drop / NFS"
+PremisesHome.Recording.Tnlastation -> PremisesPve: "recorded・tnlastation / NFS"
+PremisesHome.Recording.Tnlastation_staging -> PremisesPve: "recorded-staging・tnlastation-staging / NFS"
 PremisesHome.Recording.Epgstation -> PremisesHome.Recording.Mirakurun: "Service名で接続 / PRD :40772"
 PremisesHome.Recording.Tnlastation -> PremisesHome.Recording.Mirakurun: "Service名で接続 / PRD :40772"
-PremisesHome.Recording.Tnlastation_staging -> PremisesPve.Tuner_stg: "Service名で接続 / STG :40772"
-PremisesPve.Tuner_stg -> PremisesHome.Recording.Mirakurun: "BS/CS TCP fallback"
+PremisesHome.Recording.Tnlastation_staging -> PremisesHome.Recording.Mirakurun_staging: "Service名で接続 / STG :40772"
 `;case`power`:return`direction: right
 
 PremisesHardware: {
