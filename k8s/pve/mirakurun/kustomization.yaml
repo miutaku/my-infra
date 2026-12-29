@@ -12,4 +12,4 @@ resources:
 images:
 - name: ghcr.io/miutaku/mirakurun
   newName: ghcr.io/miutaku/mirakurun
-  newTag: 2afc718
+  newTag: 66c787a

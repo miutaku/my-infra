@@ -17,7 +17,7 @@ spec:
       releaseName: arc-runner-reventer-review
       values: |
         githubConfigUrl: https://github.com/miutaku/reventer
-        githubConfigSecret: github-token-secret
+        githubConfigSecret: reventer-monorepo-runner-registration
         controllerServiceAccount:
           namespace: arc-systems
           name: arc-systems-gha-rs-controller

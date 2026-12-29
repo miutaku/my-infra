@@ -1,4 +1,4 @@
-FROM node:24.22.1-bookworm-slim AS node-runtime
+FROM node:26.15.1-bookworm-slim AS node-runtime
 
 FROM chinachu/mirakurun:amd64-4.3.0
 
