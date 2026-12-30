@@ -2,11 +2,11 @@
 
 宅内 VLAN、DHCP、DNS、ACL、PBR、DDNS、VPN は [IX2215 の既存定義](../ix2215/group_vars/all.yml) を共用する。
 
-| IX3315 | 接続先 | 設定 |
-| --- | --- | --- |
-| GE0 | UniFi PoE | 1GbE trunk |
-| GE2 | ONU | 10GbE WAN |
-| GE3 | SKS8300-4X4T | 10GbE trunk |
+| IX3315 | 接続先 | コネクタ | 用途 |
+| --- | --- | --- | --- |
+| GE0 | UniFi PoE | RJ45 | 1GbE trunk |
+| GE2 | ONU | RJ45 | 10GbE WAN |
+| GE3 | SKS8300-4X4T | SFP+ | 10GbE trunk |
 
 GE0 と GE3 の trunk は、native LAN と tagged VLAN 10、11、15、20、25、31 を通す。UniFi と SKS8300 では、接続する端末に応じて各ポートに VLAN を割り当てる。
 
@@ -14,7 +14,7 @@ native LAN の gateway IP `192.168.0.254`、DHCP profile `main`、IPv6 は `BVI1
 
 ## 実行
 
-1. 初回は IX3315 を稼働中の宅内 LAN から切り離した状態で設定する。コンソールで SSH を有効にし、GE1 に一時的な管理 IP アドレスを設定する。Ansible を実行する端末から、その IP アドレスに SSH で接続できることを確認する。GE2 または GE3 に RJ45 ケーブルを接続する場合は、該当ポートの `connector-type` が `rj45` であることを確認する。
+1. 初回は IX3315 を稼働中の宅内 LAN から切り離した状態で設定する。コンソールで SSH を有効にし、GE1 に一時的な管理 IP アドレスを設定する。Ansible を実行する端末から、その IP アドレスに SSH で接続できることを確認する。コンソールで `device GigaEthernet2` に `connector-type rj45`、`device GigaEthernet3` に `connector-type sfp` を設定し、保存する。
 2. IX3315 の SSH パスワードを Bitwarden Secrets Manager に登録する。回線、DDNS、VPN の既存シークレットを取得できる `BWS_ACCESS_TOKEN` を環境変数に設定する。
 3. `ansible/ix2215` の Pipenv 環境で Playbook を実行する。初回は `ix3315_host` に GE1 の一時的な管理 IP アドレスを指定する。
 
