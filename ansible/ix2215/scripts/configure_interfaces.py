@@ -2,7 +2,7 @@
 """
 インターフェース設定 (4-over-6 Tunnel0.0 含む)
 環境変数: IX2215_HOST, IX2215_USER, IX2215_PASSWORD, DRY_RUN
-         IX_INTERFACES_JSON, IX_CONNECTOR_TYPES_JSON
+         IX_INTERFACES_JSON
 """
 
 from ipaddress import ip_address, ip_network
@@ -30,20 +30,6 @@ def get_interface_block(running: str, iface_name: str) -> str:
         re.MULTILINE,
     )
     return m.group(0) if m else ""
-
-
-def connector_type(running: str, device: str) -> str:
-    block = re.search(
-        rf"^device {re.escape(device)}[ \t]*\r?\n((?:[ \t]+[^\n]*\n)*)",
-        running,
-        re.MULTILINE,
-    )
-    if block:
-        setting = re.search(r"^[ \t]+connector-type[ \t]+(\S+)", block[1], re.MULTILINE)
-        if setting:
-            return setting[1]
-    # IX3315 omits the default RJ45 setting from running-config.
-    return "rj45"
 
 
 def normalize_ipv6_iid(value: str) -> str:
@@ -149,34 +135,19 @@ def iface_lines(iface: dict) -> list[str]:
 def validate_vlan_layout(ifaces: list[dict], profiles: list[dict]) -> None:
     by_name = {iface["name"]: iface for iface in ifaces}
     dhcp_by_name = {profile["name"]: profile for profile in profiles}
-    lan_trunk = os.environ.get("IX_LAN_TRUNK", "GigaEthernet2")
-    secondary_trunk = os.environ.get("IX_SECONDARY_TRUNK")
-    trunks = [lan_trunk, secondary_trunk] if secondary_trunk else [lan_trunk]
-    if secondary_trunk and (
-        by_name.get("BVI1", {}).get("ip_address") != "192.168.0.254/24"
-        or by_name["BVI1"].get("bridge_group") != 1
-        or by_name["BVI1"].get("ip_dhcp_binding") != "main"
-        or any(by_name.get(f"{trunk}.0", {}).get("bridge_group") != 1 for trunk in trunks)
-    ):
-        raise ValueError("Native LAN must use BVI1 on both trunks")
     for bvi in ifaces:
         if not bvi["name"].startswith("BVI"):
             continue
         number = bvi["bridge_group"]
         name = bvi["description"]
-        if secondary_trunk and bvi["name"] == "BVI1":
-            continue
         network = ip_network(f"192.168.{number}.0/24")
-        ports = [by_name.get(f"{trunk}.{number}", {}) for trunk in trunks]
+        port = by_name.get(f"GigaEthernet2.{number}", {})
         if (
             bvi["name"] != f"BVI{number}"
-            or any(
-                port.get("bridge_group") != number
-                or port.get("description") != name
-                or port.get("encapsulation", "").split()[:2] != ["dot1q", str(number)]
-                for port in ports
-            )
+            or port.get("bridge_group") != number
+            or port.get("description") != name
             or bvi.get("ip_dhcp_binding", name.lower()) != name.lower()
+            or port.get("encapsulation", "").split()[:2] != ["dot1q", str(number)]
             or ip_network(bvi["ip_address"], strict=False) != network
         ):
             raise ValueError(f"{name}: VLAN, IX interface and IPv4 network must use the same number")
@@ -234,12 +205,6 @@ def main() -> None:
     ifaces = json.loads(os.environ.get("IX_INTERFACES_JSON", "[]"))
 
     with connect() as conn:
-        expected_model = os.environ.get("IX_EXPECTED_MODEL")
-        if expected_model:
-            version = conn.send_command("show version")
-            if not re.search(r"\b" + re.escape(expected_model) + r"\b", version, re.IGNORECASE):
-                print(f"Connected router did not identify itself as {expected_model}")
-                sys.exit(1)
         running = get_running_config(conn)
 
     if sys.argv[1:] == ["--check-vlan-cutover"]:
@@ -251,15 +216,8 @@ def main() -> None:
         check_vlan_cutover(running, ifaces)
         return
 
-    connectors = json.loads(os.environ.get("IX_CONNECTOR_TYPES_JSON", "{}"))
     missing_blocks: list[tuple[str, list[str]]] = []
     diff: list[str] = []
-    for device, desired in connectors.items():
-        current = connector_type(running, device)
-        if current != desired:
-            header = f"device {device}"
-            missing_blocks.append((header, [f"  connector-type {desired}"]))
-            diff.extend([f"{header}:", f"  - connector-type {current}", f"  + connector-type {desired}"])
 
     for iface in ifaces:
         lines = iface_lines(iface)
@@ -279,8 +237,7 @@ def main() -> None:
         emit(True, True, f"Would update {len(missing_blocks)} block(s)", diff)
         return
 
-    # device を先に設定し、その後にインターフェースを1つずつ設定する。
-    # 一括送信するとNEC IXがBVI/サブインターフェース
+    # 1インターフェースずつ送信する。一括送信するとNEC IXがBVI/サブインターフェース
     # 作成時に出力するメッセージでNetmikoのプロンプト検出が失敗するため。
     with connect() as conn:
         for name, lines in missing_blocks:
@@ -297,13 +254,6 @@ def main() -> None:
             except Exception as exc:
                 print(f"failed=true msg='{type(exc).__name__} while configuring {name}'")
                 sys.exit(1)
-
-        if connectors:
-            running = get_running_config(conn)
-            for device, desired in connectors.items():
-                if connector_type(running, device) != desired:
-                    print(f"failed=true msg='Unexpected connector-type on {device}'")
-                    sys.exit(1)
 
         conn.save_config()
 

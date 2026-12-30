@@ -18,9 +18,12 @@ env:
 jobs:
   ansible-check:
     name: 'Lint and syntax check'
+    strategy:
+      matrix:
+        router: [ix2215, ix3315]
     defaults:
       run:
-        working-directory: ansible/ix2215
+        working-directory: ansible/${{ matrix.router }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -42,6 +45,3 @@ jobs:
 
       - name: Syntax check
         run: pipenv run ansible-playbook site.yml --syntax-check
-
-      - name: Syntax check IX3315
-        run: pipenv run ansible-playbook -i ../ix3315/hosts/prd ../ix3315/site.yml --syntax-check

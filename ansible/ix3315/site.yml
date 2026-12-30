@@ -1,18 +1,196 @@
 ---
-- name: Apply the existing home network policy to IX3315
-  ansible.builtin.import_playbook: ../ix2215/site.yml
-  vars:
-    ix_inventory_group: ix3315
-    ix_expected_model: IX3315
-    ix2215_host: "{{ ix3315_host }}"
-    ix2215_user: "{{ ix3315_user | default('miutaku') }}"
-    bsm_ix2215_ssh_password_id: "{{ bsm_ix3315_ssh_password_id }}"
-    ix_wan_port: GigaEthernet2
-    ix_lan_trunk: GigaEthernet3
-    ix_secondary_trunk: GigaEthernet0
-    ix_connector_types:
-      GigaEthernet2: rj45
-      GigaEthernet3: sfp
-    ix_native_gateway: BVI1
-    ix_manage_unused_ge1: false
-    ix_vlan_cutover_interfaces: "{{ ix_interfaces | map(attribute='name') | list }}"
+- name: Configure IX3315
+  hosts: ix3315
+  gather_facts: false
+  strategy: linear
+  vars_files:
+    - group_vars/all.yml
+  pre_tasks:
+    - name: Validate IX3315 connection inputs
+      ansible.builtin.assert:
+        that:
+          - ix3315_host | default('') | length > 0
+          - bsm_ix3315_ssh_password_id | default('') is match('^[0-9a-fA-F-]{36}$')
+        fail_msg: Set ix3315_host and bsm_ix3315_ssh_password_id before connecting.
+
+    - name: Get router SSH password from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_ssh_password_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+
+      register: ix3315_ssh_password
+      changed_when: false
+      check_mode: false
+      no_log: true
+
+    - name: Get DDNS query string from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_ddns_query_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+
+      register: ix3315_ddns_query
+      changed_when: false
+      check_mode: false
+      no_log: true
+      when: bsm_ix3315_ddns_query_id | length > 0
+
+    - name: Get native LAN IPv6 interface-identifier from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_ipv6_iid_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+
+      register: ix3315_ipv6_iid
+      changed_when: false
+      check_mode: false
+      no_log: true
+
+    - name: Get Tunnel0.0 destination (IPv6) from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_tunnel_dest_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+
+      register: ix3315_tunnel_dest
+      changed_when: false
+      check_mode: false
+      no_log: true
+
+    - name: Get Tunnel0.0 fixed IPv4 address from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_tunnel_ip_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+
+      register: ix3315_tunnel_ip
+      changed_when: false
+      check_mode: false
+      no_log: true
+
+    - name: Get NM account password from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_nm_account_password_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+
+      register: ix3315_nm_account_password
+      changed_when: false
+      check_mode: false
+      no_log: true
+      when: bsm_ix3315_nm_account_password_id | length > 0
+
+    - name: Get OCI VPN PSK from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_ix3315_vpn_psk_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+      register: ix3315_vpn_psk
+      changed_when: false
+      check_mode: false
+      no_log: true
+      when: bsm_ix3315_vpn_psk_id | length > 0
+
+    - name: Get OCI VPN tunnel IP from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_oci_tunnel_ip_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+      register: _oci_tunnel_ip
+      changed_when: false
+      check_mode: false
+      no_log: true
+      when: bsm_oci_tunnel_ip_id | length > 0
+
+    - name: Get CPE inside IP from BSM
+      ansible.builtin.shell:
+        cmd: "set -o pipefail && bws secret get {{ bsm_cpe_inside_ip_id }} | jq -r '.value'"
+        executable: /bin/bash
+      environment:
+        BWS_ACCESS_TOKEN: "{{ lookup('env', 'BWS_ACCESS_TOKEN') }}"
+        PATH: "{{ lookup('env', 'HOME') }}/bin:/usr/local/bin:/usr/bin:/bin"
+      delegate_to: localhost
+      become: false
+      register: _cpe_inside_ip
+      changed_when: false
+      check_mode: false
+      no_log: true
+      when: bsm_cpe_inside_ip_id | length > 0
+
+    - name: Merge VPN OCI dynamic values into ix_vpn_oci
+      ansible.builtin.set_fact:
+        ix_vpn_oci: >-
+          {{ ix_vpn_oci | combine({
+            'oci_tunnel_ip': _oci_tunnel_ip.stdout | trim,
+            'cpe_inside_ip': _cpe_inside_ip.stdout | trim
+          }) }}
+      when:
+        - bsm_oci_tunnel_ip_id | length > 0
+        - bsm_cpe_inside_ip_id | length > 0
+        - _oci_tunnel_ip.stdout is defined
+        - _cpe_inside_ip.stdout is defined
+
+    - name: Validate VLAN numbering and cutover
+      ansible.builtin.import_tasks: tasks/check_vlan_cutover.yml
+
+  roles:
+    - system_base
+    - dns_config
+    - static_routes
+    - access_lists
+    - dhcp_profiles
+    - interfaces
+    - ddns_config
+    - vpn_oci
+
+  post_tasks:
+    - name: Fetch running-config for verification
+      ansible.builtin.command:
+        cmd: python3 scripts/fetch_running_config.py
+        chdir: "{{ playbook_dir }}"
+      environment:
+        IX3315_HOST: "{{ ix3315_host }}"
+        IX3315_USER: "{{ ix3315_user }}"
+        IX3315_PASSWORD: "{{ ix3315_ssh_password.stdout | trim }}"
+      no_log: true
+      register: running_config
+      changed_when: false
+      check_mode: false
+
+    - name: Show running-config
+      ansible.builtin.debug:
+        msg: "{{ running_config.stdout }}"
+      no_log: true

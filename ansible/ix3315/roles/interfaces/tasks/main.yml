@@ -1,0 +1,26 @@
+---
+- name: Configure connector types and interfaces
+  ansible.builtin.command:
+    cmd: python3 scripts/configure_interfaces.py
+    chdir: "{{ playbook_dir }}"
+  environment:
+    IX3315_HOST: "{{ ix3315_host }}"
+    IX3315_USER: "{{ ix3315_user }}"
+    IX3315_PASSWORD: "{{ ix3315_ssh_password.stdout | trim }}"
+    DRY_RUN: "{{ 'true' if ansible_check_mode else 'false' }}"
+    IX_CONNECTOR_TYPES_JSON: "{{ ix_connector_types | default({}) | to_json }}"
+    IX_INTERFACES_JSON: "{{ ix_interfaces | to_json }}"
+  register: result
+  changed_when: "'changed=true' in result.stdout"
+  failed_when: false
+  check_mode: false
+  no_log: true
+
+- name: Report interface configuration failure
+  ansible.builtin.fail:
+    msg: "{{ result.stdout if 'failed=true' in result.stdout else 'Interface script failed before producing a diagnostic' }}"
+  when: result.rc != 0 or 'failed=true' in result.stdout
+
+- name: Show interface result
+  ansible.builtin.debug:
+    msg: "{{ result.stdout }}"

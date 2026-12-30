@@ -1,20 +1,10 @@
 ---
-- name: Configure NEC IX
-  hosts: "{{ ix_inventory_group | default('ix2215') }}"
+- name: Configure IX2215
+  hosts: ix2215
   gather_facts: false
   strategy: linear
-  vars_files:
-    - group_vars/all.yml
   pre_tasks:
-    - name: Validate IX3315 connection inputs
-      ansible.builtin.assert:
-        that:
-          - ix3315_host | default('') | length > 0
-          - bsm_ix3315_ssh_password_id | default('') is match('^[0-9a-fA-F-]{36}$')
-        fail_msg: Set ix3315_host and bsm_ix3315_ssh_password_id before connecting.
-      when: ix_expected_model == 'IX3315'
-
-    - name: Get router SSH password from BSM
+    - name: Get IX2215 SSH password from BSM
       ansible.builtin.shell:
         cmd: "set -o pipefail && bws secret get {{ bsm_ix2215_ssh_password_id }} | jq -r '.value'"
         executable: /bin/bash
@@ -45,7 +35,7 @@
       no_log: true
       when: bsm_ix2215_ddns_query_id | length > 0
 
-    - name: Get native LAN IPv6 interface-identifier from BSM
+    - name: Get GigaEthernet2.0 IPv6 interface-identifier from BSM
       ansible.builtin.shell:
         cmd: "set -o pipefail && bws secret get {{ bsm_ix2215_ipv6_iid_id }} | jq -r '.value'"
         executable: /bin/bash
@@ -186,7 +176,6 @@
         IX2215_HOST: "{{ ix2215_host }}"
         IX2215_USER: "{{ ix2215_user }}"
         IX2215_PASSWORD: "{{ ix2215_ssh_password.stdout | trim }}"
-      no_log: true
       register: running_config
       changed_when: false
       check_mode: false
