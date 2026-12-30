@@ -150,21 +150,20 @@ def validate_vlan_layout(ifaces: list[dict], profiles: list[dict]) -> None:
     by_name = {iface["name"]: iface for iface in ifaces}
     dhcp_by_name = {profile["name"]: profile for profile in profiles}
     lan_trunk = os.environ.get("IX_LAN_TRUNK", "GigaEthernet2")
-    secondary_trunk = os.environ.get("IX_SECONDARY_TRUNK")
-    trunks = [lan_trunk, secondary_trunk] if secondary_trunk else [lan_trunk]
-    if secondary_trunk and (
+    trunks = [lan_trunk, *json.loads(os.environ.get("IX_ADDITIONAL_TRUNKS_JSON", "[]"))]
+    if (
         by_name.get("BVI1", {}).get("ip_address") != "192.168.0.254/24"
         or by_name["BVI1"].get("bridge_group") != 1
         or by_name["BVI1"].get("ip_dhcp_binding") != "main"
         or any(by_name.get(f"{trunk}.0", {}).get("bridge_group") != 1 for trunk in trunks)
     ):
-        raise ValueError("Native LAN must use BVI1 on both trunks")
+        raise ValueError("Native LAN must use BVI1 on every trunk")
     for bvi in ifaces:
         if not bvi["name"].startswith("BVI"):
             continue
         number = bvi["bridge_group"]
         name = bvi["description"]
-        if secondary_trunk and bvi["name"] == "BVI1":
+        if bvi["name"] == "BVI1":
             continue
         network = ip_network(f"192.168.{number}.0/24")
         ports = [by_name.get(f"{trunk}.{number}", {}) for trunk in trunks]

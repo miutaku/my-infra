@@ -9,7 +9,7 @@
     IX3315_PASSWORD: "{{ ix3315_ssh_password.stdout | trim }}"
     IX_EXPECTED_MODEL: "{{ ix_expected_model | default('') }}"
     IX_LAN_TRUNK: "{{ ix_lan_trunk | default('GigaEthernet2') }}"
-    IX_SECONDARY_TRUNK: "{{ ix_secondary_trunk | default('') }}"
+    IX_ADDITIONAL_TRUNKS_JSON: "{{ ix_additional_trunks | to_json }}"
     IX_INTERFACES_JSON: "{{ ix_interfaces | to_json }}"
     IX_DHCP_PROFILES_JSON: "{{ ix_dhcp_profiles | to_json }}"
     IX_VLAN_LEGACY_DHCP_JSON: "{{ ix_vlan_legacy_dhcp_profiles | to_json }}"

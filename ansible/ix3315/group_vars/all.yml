@@ -3,7 +3,7 @@ ix3315_user: "miutaku"
 ix_wan_port: GigaEthernet2
 ix_lan_trunk: GigaEthernet3
 ix_native_gateway: BVI1
-ix_secondary_trunk: GigaEthernet0
+ix_additional_trunks: [GigaEthernet0, GigaEthernet4, GigaEthernet5]
 ix_expected_model: IX3315
 ix_connector_types:
   GigaEthernet2: rj45
@@ -564,21 +564,22 @@ ix_base_interfaces:
     ikev2_peer: "{{ ix_vpn_oci.oci_tunnel_ip }}"
     shutdown: false
 
-# Both trunks use the same bridge groups and gateways.
+# LAN trunk interfaces share the existing bridge groups and gateways.
 ix_interfaces: >-
   {%- set interfaces = [] -%}
   {%- for iface in ix_base_interfaces -%}
     {%- set _ = interfaces.append(iface) -%}
-    {%- if ix_secondary_trunk and iface.name.startswith(ix_lan_trunk ~ '.') -%}
-      {%- set _ = interfaces.append(iface | combine({
-        'name': iface.name | replace(ix_lan_trunk, ix_secondary_trunk)
-      })) -%}
+    {%- if iface.name.startswith(ix_lan_trunk ~ '.') -%}
+      {%- for trunk in ix_additional_trunks -%}
+        {%- set _ = interfaces.append(iface | combine({
+          'name': trunk ~ '.' ~ iface.name.split('.')[1]
+        })) -%}
+      {%- endfor -%}
     {%- endif -%}
   {%- endfor -%}
-  {%- if ix_secondary_trunk -%}
-    {%- set _ = interfaces.extend([
-      {'name': ix_lan_trunk ~ '.0', 'bridge_group': 1},
-      {'name': ix_secondary_trunk ~ '.0', 'bridge_group': 1}
-    ]) -%}
-  {%- endif -%}
+  {%- for trunk in [ix_lan_trunk] + ix_additional_trunks -%}
+    {%- set _ = interfaces.append({
+      'name': trunk ~ '.0', 'bridge_group': 1, 'shutdown': false
+    }) -%}
+  {%- endfor -%}
   {{ interfaces }}
