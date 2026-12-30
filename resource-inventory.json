@@ -1689,6 +1689,13 @@
     "file": "k8s/pve/pve-exporter/secret.yaml"
   },
   {
+    "id": "k8s/pve/reventer-arc-validation/admission-kvm-device-plugin.yaml:DaemonSet:kube-system:reventer-admission-kvm-device-plugin",
+    "type": "DaemonSet",
+    "name": "reventer-admission-kvm-device-plugin",
+    "namespace": "kube-system",
+    "file": "k8s/pve/reventer-arc-validation/admission-kvm-device-plugin.yaml"
+  },
+  {
     "id": "k8s/pve/shared-state-storage/volumes.yaml:PersistentVolume::home-k8s-mariadb-nfs",
     "type": "PersistentVolume",
     "name": "home-k8s-mariadb-nfs",
