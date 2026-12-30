@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: reventer-admission-kvm-device-plugin
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: reventer-admission-kvm-device-plugin
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: reventer-admission-kvm-device-plugin
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        workload.miutaku/reventer-build: "true"
+      tolerations:
+        - key: workload.miutaku/reventer-build
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      containers:
+        - name: device-plugin
+          image: ghcr.io/squat/generic-device-plugin:0.3.0@sha256:b239e667b965a4dd9f620c0ca816b56950d0b06c59d95f75918f2507b96b1a6a
+          args:
+            - --domain=reventer.miutaku
+            - --device={"name":"kvm","groups":[{"paths":[{"path":"/dev/kvm"}]}]}
+          resources:
+            requests:
+              cpu: 25m
+              memory: 20Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: device-plugins
+              mountPath: /var/lib/kubelet/device-plugins
+            - name: devices
+              mountPath: /dev/kvm
+              readOnly: true
+      volumes:
+        - name: device-plugins
+          hostPath:
+            path: /var/lib/kubelet/device-plugins
+            type: Directory
+        - name: devices
+          hostPath:
+            path: /dev/kvm
+            type: CharDevice

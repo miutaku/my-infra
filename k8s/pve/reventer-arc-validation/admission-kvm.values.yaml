@@ -1,0 +1,60 @@
+minRunners: 0
+maxRunners: 2
+
+template:
+  spec:
+    initContainers:
+      - name: builder
+        image: docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+        command:
+          - /bin/sh
+          - -ec
+          - |
+            source=/etc/reventer-qemu-build/run.sh
+            script=/scratch/run-kvm.sh
+            old='qemu-system-x86_64 -machine q35,accel=tcg -cpu max'
+            new='qemu-system-x86_64 -machine q35,accel=kvm -cpu host'
+            test -c /dev/kvm
+            test "$(grep -Fc "$old" "$source")" -eq 1
+            sed "s/$old/$new/" "$source" > "$script"
+            echo 'Admission builder accelerator: KVM'
+            exec /bin/sh "$script"
+        env:
+          - name: HOME
+            value: /scratch
+          - name: TMPDIR
+            value: /scratch
+          - name: REVENTER_BUILD_SCALE_SET
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.labels['actions.github.com/scale-set-name']
+        resources:
+          requests:
+            cpu: "2"
+            memory: 4600Mi
+            ephemeral-storage: 10Gi
+          limits:
+            cpu: "3"
+            memory: 5500Mi
+            ephemeral-storage: 24Gi
+            reventer.miutaku/kvm: "1"
+        restartPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+          readOnlyRootFilesystem: true
+        startupProbe:
+          exec:
+            command: [/bin/sh, -c, test -f /bridge/ready]
+          failureThreshold: 15
+          periodSeconds: 2
+        volumeMounts:
+          - name: work
+            mountPath: /bridge
+            subPath: qemu-inbox
+          - name: builder-scratch
+            mountPath: /scratch
+          - name: builder-scripts
+            mountPath: /etc/reventer-qemu-build
+            readOnly: true
