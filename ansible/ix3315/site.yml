@@ -1,0 +1,15 @@
+---
+- name: Apply the existing home network policy to IX3315
+  ansible.builtin.import_playbook: ../ix2215/site.yml
+  vars:
+    ix_inventory_group: ix3315
+    ix_expected_model: IX3315
+    ix2215_host: "{{ ix3315_host }}"
+    ix2215_user: "{{ ix3315_user | default('miutaku') }}"
+    bsm_ix2215_ssh_password_id: "{{ bsm_ix3315_ssh_password_id }}"
+    ix_wan_port: GigaEthernet2
+    ix_lan_trunk: GigaEthernet3
+    ix_secondary_trunk: GigaEthernet0
+    ix_native_gateway: BVI1
+    ix_manage_unused_ge1: false
+    ix_vlan_cutover_interfaces: "{{ ix_interfaces | map(attribute='name') | list }}"

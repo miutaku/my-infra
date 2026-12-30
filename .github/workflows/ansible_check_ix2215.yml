@@ -1,14 +1,16 @@
-name: 'Ansible CI for IX2215'
+name: 'Ansible CI for NEC IX'
 
 on:
   push:
     branches: ['**']
     paths:
       - 'ansible/ix2215/**'
+      - 'ansible/ix3315/**'
   pull_request:
     branches: [main]
     paths:
       - 'ansible/ix2215/**'
+      - 'ansible/ix3315/**'
 
 env:
   PYTHON_VERSION: '3.13'
@@ -40,3 +42,6 @@ jobs:
 
       - name: Syntax check
         run: pipenv run ansible-playbook site.yml --syntax-check
+
+      - name: Syntax check IX3315
+        run: pipenv run ansible-playbook -i ../ix3315/hosts/prd ../ix3315/site.yml --syntax-check

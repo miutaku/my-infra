@@ -1,6 +1,12 @@
 ---
 ix2215_host: "192.168.0.254"
 ix2215_user: "miutaku"
+ix_wan_port: GigaEthernet0
+ix_lan_trunk: GigaEthernet2
+ix_native_gateway: "{{ ix_lan_trunk }}.0"
+ix_secondary_trunk: ""
+ix_manage_unused_ge1: true
+ix_expected_model: ""
 
 # BSM シークレット ID (bws secret list で確認)
 bsm_ix2215_ssh_password_id:           "ad6bded6-0308-443e-964e-b43b00fab5d5"
@@ -314,7 +320,7 @@ ix_dhcpv6_client_profiles:
     information_request: false
     option_request: "dns-servers"
     ia_pd_subscribers:
-      - "GigaEthernet2.0 ::/64 eui-64"
+      - "{{ ix_native_gateway }} ::/64 eui-64"
       - "BVI10 0:0:0:10::/64 eui-64"
       - "BVI11 0:0:0:11::/64 eui-64"
       - "BVI15 0:0:0:15::/64 eui-64"
@@ -344,7 +350,7 @@ ix_ddns_profiles:
     url: "http://fcs.enabler.ne.jp/update"
     # query は site.yml の pre_task で BSM から取得した値 (ix2215_ddns_query.stdout) を使用
     transport: "ipv6"
-    source_interface: "GigaEthernet2.0"
+    source_interface: "{{ ix_native_gateway }}"
     update_interval: 10
 
 # ---------------------------------------------------------------------------
@@ -365,25 +371,25 @@ ix_vpn_oci:
 # ---------------------------------------------------------------------------
 # 移行後に残ってはいけない旧ポート・BVIと、新しいゲートウェイIF。
 ix_vlan_legacy_interfaces:
-  - GigaEthernet2.4
-  - GigaEthernet2.30
-  - GigaEthernet2.32
+  - "{{ ix_lan_trunk }}.4"
+  - "{{ ix_lan_trunk }}.30"
+  - "{{ ix_lan_trunk }}.32"
   - BVI4
   - BVI5
   - BVI30
 ix_vlan_legacy_dhcp_profiles: [vlan10, vlan20, vlan30, vlan40]
 ix_vlan_cutover_interfaces:
-  - GigaEthernet2.11
-  - GigaEthernet2.15
-  - GigaEthernet2.20
-  - GigaEthernet2.25
+  - "{{ ix_lan_trunk }}.11"
+  - "{{ ix_lan_trunk }}.15"
+  - "{{ ix_lan_trunk }}.20"
+  - "{{ ix_lan_trunk }}.25"
   - BVI11
   - BVI15
   - BVI20
   - BVI25
 
-ix_interfaces:
-  - name: "GigaEthernet0.0"
+ix_base_interfaces:
+  - name: "{{ ix_wan_port }}.0"
     description: ~
     ip_address: ~
     ipv6_enable: true
@@ -391,7 +397,7 @@ ix_interfaces:
     ipv6_autoselect: true
     ipv6_autoselect_ra_delay: 0
     ipv6_dhcp_client: "dhcpv6-cl"
-    ipv6_nd_proxy: "GigaEthernet2.0"
+    ipv6_nd_proxy: "{{ ix_native_gateway }}"
     ipv6_filters_in:
       - { seq: 1, list: "dhcpv6-list" }
       - { seq: 2, list: "icmpv6-list" }
@@ -407,7 +413,7 @@ ix_interfaces:
   - name: "GigaEthernet1.0"
     shutdown: true
 
-  - name: "GigaEthernet2.0"
+  - name: "{{ ix_native_gateway }}"
     description: "MainLAN_AP_trunk_untag"
     ip_address: "192.168.0.254/24"
     ip_dhcp_binding: "main"
@@ -428,42 +434,42 @@ ix_interfaces:
     bridge_group: 25
     shutdown: false
 
-  - name: "GigaEthernet2.25"
+  - name: "{{ ix_lan_trunk }}.25"
     description: "WORK"
     encapsulation: "dot1q 25 tpid 8100"
     auto_connect: true
     bridge_group: 25
     shutdown: false
 
-  - name: "GigaEthernet2.31"
+  - name: "{{ ix_lan_trunk }}.31"
     description: "GUEST"
     encapsulation: "dot1q 31 tpid 8100"
     auto_connect: true
     bridge_group: 31
     shutdown: false
 
-  - name: "GigaEthernet2.10"
+  - name: "{{ ix_lan_trunk }}.10"
     description: "MGMT"
     encapsulation: "dot1q 10 tpid 8100"
     auto_connect: true
     bridge_group: 10
     shutdown: false
 
-  - name: "GigaEthernet2.11"
+  - name: "{{ ix_lan_trunk }}.11"
     description: "SERVER"
     encapsulation: "dot1q 11 tpid 8100"
     auto_connect: true
     bridge_group: 11
     shutdown: false
 
-  - name: "GigaEthernet2.20"
+  - name: "{{ ix_lan_trunk }}.20"
     description: "CLIENT"
     encapsulation: "dot1q 20 tpid 8100"
     auto_connect: true
     bridge_group: 20
     shutdown: false
 
-  - name: "GigaEthernet2.15"
+  - name: "{{ ix_lan_trunk }}.15"
     description: "IOT"
     encapsulation: "dot1q 15 tpid 8100"
     auto_connect: true
@@ -527,7 +533,7 @@ ix_interfaces:
   - name: "Tunnel0.0"
     tunnel_mode: "4-over-6"
     tunnel_destination: "{{ ix2215_tunnel_dest.stdout | trim }}"
-    tunnel_source: "GigaEthernet2.0"
+    tunnel_source: "{{ ix_native_gateway }}"
     ip_address: "{{ ix2215_tunnel_ip.stdout | trim }}/32"
     ip_tcp_adjust_mss: "auto"
     ip_napt_enable: true
@@ -544,8 +550,8 @@ ix_interfaces:
   - name: "Tunnel1.0"
     tunnel_mode: "4-over-6"
     tunnel_destination: "fqdn wtd01-aftr01-ngnintf.i.open.ad.jp"
-    tunnel_source: "GigaEthernet2.0"
-    ip_unnumbered: "GigaEthernet2.0"
+    tunnel_source: "{{ ix_native_gateway }}"
+    ip_unnumbered: "{{ ix_native_gateway }}"
     ip_tcp_adjust_mss: "auto"
     shutdown: false
 
@@ -568,3 +574,24 @@ ix_interfaces:
     ikev2_outgoing_interface: "{{ ix_vpn_oci.outgoing_interface }}"
     ikev2_peer: "{{ ix_vpn_oci.oci_tunnel_ip }}"
     shutdown: false
+
+# Both trunks use the same bridge groups and gateways.
+ix_interfaces: >-
+  {%- set interfaces = [] -%}
+  {%- for iface in ix_base_interfaces -%}
+    {%- if iface.name != 'GigaEthernet1.0' or ix_manage_unused_ge1 -%}
+      {%- set _ = interfaces.append(iface) -%}
+    {%- endif -%}
+    {%- if ix_secondary_trunk and iface.name.startswith(ix_lan_trunk ~ '.') -%}
+      {%- set _ = interfaces.append(iface | combine({
+        'name': iface.name | replace(ix_lan_trunk, ix_secondary_trunk)
+      })) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if ix_secondary_trunk -%}
+    {%- set _ = interfaces.extend([
+      {'name': ix_lan_trunk ~ '.0', 'bridge_group': 1},
+      {'name': ix_secondary_trunk ~ '.0', 'bridge_group': 1}
+    ]) -%}
+  {%- endif -%}
+  {{ interfaces }}

@@ -135,19 +135,34 @@ def iface_lines(iface: dict) -> list[str]:
 def validate_vlan_layout(ifaces: list[dict], profiles: list[dict]) -> None:
     by_name = {iface["name"]: iface for iface in ifaces}
     dhcp_by_name = {profile["name"]: profile for profile in profiles}
+    lan_trunk = os.environ.get("IX_LAN_TRUNK", "GigaEthernet2")
+    secondary_trunk = os.environ.get("IX_SECONDARY_TRUNK")
+    trunks = [lan_trunk, secondary_trunk] if secondary_trunk else [lan_trunk]
+    if secondary_trunk and (
+        by_name.get("BVI1", {}).get("ip_address") != "192.168.0.254/24"
+        or by_name["BVI1"].get("bridge_group") != 1
+        or by_name["BVI1"].get("ip_dhcp_binding") != "main"
+        or any(by_name.get(f"{trunk}.0", {}).get("bridge_group") != 1 for trunk in trunks)
+    ):
+        raise ValueError("Native LAN must use BVI1 on both trunks")
     for bvi in ifaces:
         if not bvi["name"].startswith("BVI"):
             continue
         number = bvi["bridge_group"]
         name = bvi["description"]
+        if secondary_trunk and bvi["name"] == "BVI1":
+            continue
         network = ip_network(f"192.168.{number}.0/24")
-        port = by_name.get(f"GigaEthernet2.{number}", {})
+        ports = [by_name.get(f"{trunk}.{number}", {}) for trunk in trunks]
         if (
             bvi["name"] != f"BVI{number}"
-            or port.get("bridge_group") != number
-            or port.get("description") != name
+            or any(
+                port.get("bridge_group") != number
+                or port.get("description") != name
+                or port.get("encapsulation", "").split()[:2] != ["dot1q", str(number)]
+                for port in ports
+            )
             or bvi.get("ip_dhcp_binding", name.lower()) != name.lower()
-            or port.get("encapsulation", "").split()[:2] != ["dot1q", str(number)]
             or ip_network(bvi["ip_address"], strict=False) != network
         ):
             raise ValueError(f"{name}: VLAN, IX interface and IPv4 network must use the same number")
@@ -205,6 +220,12 @@ def main() -> None:
     ifaces = json.loads(os.environ.get("IX_INTERFACES_JSON", "[]"))
 
     with connect() as conn:
+        expected_model = os.environ.get("IX_EXPECTED_MODEL")
+        if expected_model:
+            version = conn.send_command("show version")
+            if not re.search(r"\b" + re.escape(expected_model) + r"\b", version, re.IGNORECASE):
+                print(f"Connected router did not identify itself as {expected_model}")
+                sys.exit(1)
         running = get_running_config(conn)
 
     if sys.argv[1:] == ["--check-vlan-cutover"]:
