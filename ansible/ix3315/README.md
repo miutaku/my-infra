@@ -8,13 +8,15 @@
 | GE2 | ONU | 10GbE WAN |
 | GE3 | SKS8300-4X4T | 10GbE trunk |
 
-両 trunk で native LAN と tagged VLAN 10、11、15、20、25、31 を共用する。UniFi と SKS8300 で端末ポートの VLAN を割り当てる。native LAN の gateway `192.168.0.254`、DHCP、IPv6 設定は BVI1 に置く。ND proxy、IPv6 プレフィックス参照、DDNS、Tunnel0.0 と Tunnel1.0 の source も BVI1 を参照する。
+GE0 と GE3 の trunk は、native LAN と tagged VLAN 10、11、15、20、25、31 を通す。UniFi と SKS8300 では、接続する端末に応じて各ポートに VLAN を割り当てる。
+
+native LAN の gateway IP `192.168.0.254`、DHCP profile `main`、IPv6 は `BVI1` に設定する。WAN 側の ND proxy、DHCPv6 の配布プレフィックス、DDNS の送信元インターフェースには `BVI1` を指定する。`Tunnel0.0` と `Tunnel1.0` の `tunnel source`、および `Tunnel1.0` の `ip unnumbered` にも `BVI1` を指定する。
 
 ## 実行
 
-1. コンソールから SSH を有効化する。初回は稼働中の宅内 LAN から隔離し、GE1 に一時管理 IP を設定して操作端末から接続する。ONU・SKS8300 に RJ45 で接続する場合は GE2・GE3 の connector type を確認する。
-2. IX3315 の SSH パスワードを Bitwarden Secrets Manager に登録する。回線、DDNS、VPN の既存シークレットを取得できる `BWS_ACCESS_TOKEN` を実行環境に設定する。
-3. 共通の Pipenv 環境から実行する。初回は `ix3315_host` に一時管理 IP を指定する。
+1. 初回は IX3315 を稼働中の宅内 LAN から切り離した状態で設定する。コンソールで SSH を有効にし、GE1 に一時的な管理 IP アドレスを設定する。Ansible を実行する端末から、その IP アドレスに SSH で接続できることを確認する。GE2 または GE3 に RJ45 ケーブルを接続する場合は、該当ポートの `connector-type` が `rj45` であることを確認する。
+2. IX3315 の SSH パスワードを Bitwarden Secrets Manager に登録する。回線、DDNS、VPN の既存シークレットを取得できる `BWS_ACCESS_TOKEN` を環境変数に設定する。
+3. `ansible/ix2215` の Pipenv 環境で Playbook を実行する。初回は `ix3315_host` に GE1 の一時的な管理 IP アドレスを指定する。
 
 ```bash
 cd ansible/ix2215
@@ -24,4 +26,8 @@ pipenv run ansible-playbook -i ../ix3315/hosts/prd ../ix3315/site.yml \
   -e 'ix3315_host=<管理IP>' -e 'bsm_ix3315_ssh_password_id=<UUID>' --check
 ```
 
-確認後に `--check` を外して実行する。各 role は変更を装置へ保存する。切り替え後に GE2 と GE3 の 10GbE リンク、両 trunk の native LAN と VLAN、DHCP、IPv4/IPv6、トンネルを確認する。BVI1 の管理 IP で接続できることを確認したら、利用元がないことを確認して GE1 の一時管理設定を削除し、running-config と保存済み config から消えたことを確認する。
+`--check` の結果を確認し、適用する場合は `--check` を外して実行する。各 role は変更した設定を IX3315 に保存する。
+
+切り替え後は、GE2 と GE3 が 10GbE でリンクしていることを確認する。両 trunk で native LAN と使用する VLAN の疎通、DHCP によるアドレス取得、IPv4・IPv6 の疎通、トンネル経由の疎通を確認する。
+
+`BVI1` の管理 IP アドレスに SSH で接続でき、GE1 の一時的な管理 IP アドレスを使う端末や処理がなくなったら、GE1 の一時設定を削除する。設定を保存し、running-config と startup-config の両方から一時設定が削除されたことを確認する。
