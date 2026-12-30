@@ -10,7 +10,7 @@
 
 GE0 と GE3 の trunk は、native LAN と tagged VLAN 10、11、15、20、25、31 を通す。UniFi と SKS8300 では、接続する端末に応じて各ポートに VLAN を割り当てる。
 
-native LAN の gateway IP `192.168.0.254`、DHCP profile `main`、IPv6 は `BVI1` に設定する。WAN 側の ND proxy、DHCPv6 の配布プレフィックス、DDNS の送信元インターフェースには `BVI1` を指定する。`Tunnel0.0` と `Tunnel1.0` の `tunnel source`、および `Tunnel1.0` の `ip unnumbered` にも `BVI1` を指定する。
+native LAN の gateway IP `192.168.0.254`、DHCP profile `main`、IPv6 は `BVI1` に設定する。WAN 側の ND proxy の対象と DDNS の送信元インターフェースには `BVI1` を指定する。DHCPv6-PD で取得したプレフィックスから、native LAN 用の /64 を `BVI1` に割り当てる。`Tunnel0.0` と `Tunnel1.0` の `tunnel source`、および `Tunnel1.0` の `ip unnumbered` にも `BVI1` を指定する。
 
 ## 実行
 
