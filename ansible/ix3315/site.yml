@@ -10,6 +10,9 @@
     ix_wan_port: GigaEthernet2
     ix_lan_trunk: GigaEthernet3
     ix_secondary_trunk: GigaEthernet0
+    ix_connector_types:
+      GigaEthernet2: rj45
+      GigaEthernet3: sfp
     ix_native_gateway: BVI1
     ix_manage_unused_ge1: false
     ix_vlan_cutover_interfaces: "{{ ix_interfaces | map(attribute='name') | list }}"

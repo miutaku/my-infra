@@ -1,5 +1,5 @@
 ---
-- name: Configure interfaces (including 4-over-6 Tunnel0.0)
+- name: Configure connector types and interfaces
   ansible.builtin.command:
     cmd: python3 scripts/configure_interfaces.py
     chdir: "{{ playbook_dir }}"
@@ -8,6 +8,7 @@
     IX2215_USER: "{{ ix2215_user }}"
     IX2215_PASSWORD: "{{ ix2215_ssh_password.stdout | trim }}"
     DRY_RUN: "{{ 'true' if ansible_check_mode else 'false' }}"
+    IX_CONNECTOR_TYPES_JSON: "{{ ix_connector_types | default({}) | to_json }}"
     IX_INTERFACES_JSON: "{{ ix_interfaces | to_json }}"
   register: result
   changed_when: "'changed=true' in result.stdout"

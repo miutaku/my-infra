@@ -2,7 +2,7 @@
 """
 インターフェース設定 (4-over-6 Tunnel0.0 含む)
 環境変数: IX2215_HOST, IX2215_USER, IX2215_PASSWORD, DRY_RUN
-         IX_INTERFACES_JSON
+         IX_INTERFACES_JSON, IX_CONNECTOR_TYPES_JSON
 """
 
 from ipaddress import ip_address, ip_network
@@ -30,6 +30,20 @@ def get_interface_block(running: str, iface_name: str) -> str:
         re.MULTILINE,
     )
     return m.group(0) if m else ""
+
+
+def connector_type(running: str, device: str) -> str:
+    block = re.search(
+        rf"^device {re.escape(device)}[ \t]*\r?\n((?:[ \t]+[^\n]*\n)*)",
+        running,
+        re.MULTILINE,
+    )
+    if block:
+        setting = re.search(r"^[ \t]+connector-type[ \t]+(\S+)", block[1], re.MULTILINE)
+        if setting:
+            return setting[1]
+    # IX3315 omits the default RJ45 setting from running-config.
+    return "rj45"
 
 
 def normalize_ipv6_iid(value: str) -> str:
@@ -237,8 +251,15 @@ def main() -> None:
         check_vlan_cutover(running, ifaces)
         return
 
+    connectors = json.loads(os.environ.get("IX_CONNECTOR_TYPES_JSON", "{}"))
     missing_blocks: list[tuple[str, list[str]]] = []
     diff: list[str] = []
+    for device, desired in connectors.items():
+        current = connector_type(running, device)
+        if current != desired:
+            header = f"device {device}"
+            missing_blocks.append((header, [f"  connector-type {desired}"]))
+            diff.extend([f"{header}:", f"  - connector-type {current}", f"  + connector-type {desired}"])
 
     for iface in ifaces:
         lines = iface_lines(iface)
@@ -258,7 +279,8 @@ def main() -> None:
         emit(True, True, f"Would update {len(missing_blocks)} block(s)", diff)
         return
 
-    # 1インターフェースずつ送信する。一括送信するとNEC IXがBVI/サブインターフェース
+    # device を先に設定し、その後にインターフェースを1つずつ設定する。
+    # 一括送信するとNEC IXがBVI/サブインターフェース
     # 作成時に出力するメッセージでNetmikoのプロンプト検出が失敗するため。
     with connect() as conn:
         for name, lines in missing_blocks:
@@ -275,6 +297,13 @@ def main() -> None:
             except Exception as exc:
                 print(f"failed=true msg='{type(exc).__name__} while configuring {name}'")
                 sys.exit(1)
+
+        if connectors:
+            running = get_running_config(conn)
+            for device, desired in connectors.items():
+                if connector_type(running, device) != desired:
+                    print(f"failed=true msg='Unexpected connector-type on {device}'")
+                    sys.exit(1)
 
         conn.save_config()
 

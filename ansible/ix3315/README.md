@@ -14,9 +14,9 @@ native LAN の gateway IP `192.168.0.254`、DHCP profile `main`、IPv6 は `BVI1
 
 ## 実行
 
-1. 初回は IX3315 を稼働中の宅内 LAN から切り離した状態で設定する。コンソールで SSH を有効にし、GE1 に一時的な管理 IP アドレスを設定する。Ansible を実行する端末から、その IP アドレスに SSH で接続できることを確認する。コンソールで `device GigaEthernet2` に `connector-type rj45`、`device GigaEthernet3` に `connector-type sfp` を設定し、保存する。
+1. 初回は IX3315 を稼働中の宅内 LAN から切り離した状態で設定する。コンソールで SSH を有効にし、GE1 に一時的な管理 IP アドレスを設定する。Ansible を実行する端末から、その IP アドレスに SSH で接続できることを確認する。
 2. IX3315 の SSH パスワードを Bitwarden Secrets Manager に登録する。回線、DDNS、VPN の既存シークレットを取得できる `BWS_ACCESS_TOKEN` を環境変数に設定する。
-3. `ansible/ix2215` の Pipenv 環境で Playbook を実行する。初回は `ix3315_host` に GE1 の一時的な管理 IP アドレスを指定する。
+3. `ansible/ix2215` の Pipenv 環境で Playbook を実行する。初回は `ix3315_host` に GE1 の一時的な管理 IP アドレスを指定する。Playbook は GE2 を `connector-type rj45`、GE3 を `connector-type sfp` に設定する。
 
 ```bash
 cd ansible/ix2215
