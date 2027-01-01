@@ -2418,6 +2418,36 @@
     "file": "terraform/pve/modules/proxmox_vm/main.tf"
   },
   {
+    "id": "terraform/pve/pci-mappings.tf:resource:proxmox_hardware_mapping_pci:earthsoft_pt3",
+    "type": "proxmox_hardware_mapping_pci",
+    "name": "earthsoft_pt3",
+    "file": "terraform/pve/pci-mappings.tf"
+  },
+  {
+    "id": "terraform/pve/pci-mappings.tf:resource:proxmox_hardware_mapping_pci:gt1030",
+    "type": "proxmox_hardware_mapping_pci",
+    "name": "gt1030",
+    "file": "terraform/pve/pci-mappings.tf"
+  },
+  {
+    "id": "terraform/pve/pci-mappings.tf:resource:proxmox_hardware_mapping_pci:gt710",
+    "type": "proxmox_hardware_mapping_pci",
+    "name": "gt710",
+    "file": "terraform/pve/pci-mappings.tf"
+  },
+  {
+    "id": "terraform/pve/pci-mappings.tf:resource:proxmox_hardware_mapping_pci:jmicron_scsi_controller",
+    "type": "proxmox_hardware_mapping_pci",
+    "name": "jmicron_scsi_controller",
+    "file": "terraform/pve/pci-mappings.tf"
+  },
+  {
+    "id": "terraform/pve/windows.tf:resource:proxmox_virtual_environment_vm:work_windows",
+    "type": "proxmox_virtual_environment_vm",
+    "name": "work_windows",
+    "file": "terraform/pve/windows.tf"
+  },
+  {
     "id": "hostname:architecture-review",
     "type": "Tunnel hostname",
     "name": "architecture-review",

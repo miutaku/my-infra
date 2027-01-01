@@ -103,7 +103,7 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
     database "==nas-02 / TrueNAS VM69002 / VLAN11\\n\\nアプリ・DB・録画データ用NFS / pve-b550m" <<HomeSitePveStorageNas2>> as HomeSitePveStorageNas2
     database "==PBS VM14001 / VLAN11\\n\\npve-x570" <<HomeSitePveStoragePbs>> as HomeSitePveStoragePbs
   }
-  rectangle "==ネットワーク機器 / IX2215・SW・AP\\n\\nIX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<HomeSiteNetwork>> as HomeSiteNetwork
+  rectangle "==ネットワーク機器 / IX3315・IX2215・SW・AP\\n\\nIX3315・IX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<HomeSiteNetwork>> as HomeSiteNetwork
   rectangle "==Raspberry Pi / home-k8s worker03・04 / VLAN10\\n\\nTalos Linux（arm64）/ 2台" <<HomeSiteWorkers>> as HomeSiteWorkers
 }
 rectangle "外部サービス" <<Providers>> as Providers {
@@ -352,7 +352,7 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleFontColor<<PremisesManagement>> #A35829
     skinparam RectangleBorderStyle<<PremisesManagement>> dashed
 
-    rectangle "==Ansible\\n\\nIX2215・NAS・VM・LXC・UPSなどを構成する。" <<PremisesManagementAnsible>> as PremisesManagementAnsible
+    rectangle "==Ansible\\n\\nIX3315・IX2215・NAS・VM・LXC・UPSなどを構成する。" <<PremisesManagementAnsible>> as PremisesManagementAnsible
     rectangle "==Packer / VM template" <<PremisesManagementPacker>> as PremisesManagementPacker
   }
   rectangle "物理・ネットワーク" <<PremisesHardware>> as PremisesHardware {
@@ -360,7 +360,7 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleFontColor<<PremisesHardware>> #3b82f6
     skinparam RectangleBorderStyle<<PremisesHardware>> dashed
 
-    rectangle "==ネットワーク機器\\n\\nIX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<PremisesHardwareNetwork>> as PremisesHardwareNetwork
+    rectangle "==ネットワーク機器\\n\\nIX3315・IX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<PremisesHardwareNetwork>> as PremisesHardwareNetwork
   }
   rectangle "==Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve
 }
@@ -446,7 +446,7 @@ rectangle "自宅" <<Premises>> as Premises {
   skinparam RectangleBorderStyle<<Premises>> dashed
 
   rectangle "==External Secrets Operator\\n\\nClusterSecretStoreを通してBWSからSecretを注入する。秘密値は図・生成一覧へ含めない。" <<PremisesHomeEso>> as PremisesHomeEso
-  rectangle "==Ansible\\n\\nIX2215・NAS・VM・LXC・UPSなどを構成する。" <<PremisesManagementAnsible>> as PremisesManagementAnsible
+  rectangle "==Ansible\\n\\nIX3315・IX2215・NAS・VM・LXC・UPSなどを構成する。" <<PremisesManagementAnsible>> as PremisesManagementAnsible
   rectangle "==バックアップ処理" <<PremisesHomeBackups>> as PremisesHomeBackups
 }
 
@@ -1011,7 +1011,7 @@ rectangle "Proxmox VEクラスタ（2ノード構成）" <<HomeSitePve>> as Home
     skinparam RectangleFontColor<<HomeSitePveDesktop>> #3b82f6
     skinparam RectangleBorderStyle<<HomeSitePveDesktop>> dashed
 
-    rectangle "==Windows / VM60000 / VLAN20\\n\\npve-x570" <<HomeSitePveDesktopWindows>> as HomeSitePveDesktopWindows
+    rectangle "==Windows / VM60000 / VLAN11\\n\\npve-x570" <<HomeSitePveDesktopWindows>> as HomeSitePveDesktopWindows
   }
   rectangle "表示端末" <<HomeSitePveDisplay>> as HomeSitePveDisplay {
     skinparam RectangleBorderColor<<HomeSitePveDisplay>> #3b82f6
@@ -1112,7 +1112,7 @@ rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
     rectangle "==ffmpeg streaming worker" <<PremisesHomeRecordingTnlastationStreaming>> as PremisesHomeRecordingTnlastationStreaming
     rectangle "==MediaMTX / HLS配信" <<PremisesHomeRecordingTnlastationMediamtx>> as PremisesHomeRecordingTnlastationMediamtx
   }
-  rectangle "==Mirakurun PRD / Kubernetes\\n\\napp-mirakurun。worker-01（VM13004）のPT3を使用。192.168.11.203:40772とmirakurun.app-mirakurun.svc.cluster.local:40772でチューナーAPIを提供。" <<PremisesHomeRecordingMirakurun>> as PremisesHomeRecordingMirakurun
+  rectangle "==Mirakurun PRD / Kubernetes\\n\\napp-mirakurun。PT3を認識したTalos workerに配置。192.168.11.203:40772とmirakurun.app-mirakurun.svc.cluster.local:40772でチューナーAPIを提供。" <<PremisesHomeRecordingMirakurun>> as PremisesHomeRecordingMirakurun
   database "==PostgreSQL PRD" <<PremisesHomeDatabasesPostgres>> as PremisesHomeDatabasesPostgres
 }
 
@@ -1302,11 +1302,6 @@ skinparam rectangle<<HomeSiteLanServerVips>>{
   FontColor #fafafa
   BorderColor #525252
 }
-skinparam rectangle<<HomeSiteLanClientPve>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<HomeSiteLanClientPhysical_clients>>{
   BackgroundColor #737373
   FontColor #fafafa
@@ -1396,7 +1391,6 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
       skinparam RectangleFontColor<<HomeSiteLanClient>> #3b82f6
       skinparam RectangleBorderStyle<<HomeSiteLanClient>> dashed
 
-      rectangle "==Windows / 作業環境\\n\\nデスクトップ" <<HomeSiteLanClientPve>> as HomeSiteLanClientPve
       rectangle "==PC・クライアント端末\\n\\n192.168.20.210 / 192.168.20.222 / 192.168.20.223 / 192.168.20.224" <<HomeSiteLanClientPhysical_clients>> as HomeSiteLanClientPhysical_clients
       rectangle "==WoL relay / Raspberry Pi\\n\\n192.168.20.250" <<HomeSiteLanClientWol>> as HomeSiteLanClientWol
     }
@@ -1418,7 +1412,7 @@ rectangle "自宅" <<HomeSite>> as HomeSite {
     }
     rectangle "==VLAN25 / 192.168.25.0/24\\n\\nIPv4 のインターネット向け通信は Tunnel3.0 を使う。" <<HomeSiteLanWork>> as HomeSiteLanWork
   }
-  rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUEST と WORK の他 VLAN 横断は拒否。" <<HomeSiteIx2215>> as HomeSiteIx2215
+  rectangle "==IX3315・IX2215 / VRRP\\n\\n主系はIX3315、モバイル回線のバックアップはIX2215。GUESTはIX3315でルーティングする。" <<HomeSiteIx2215>> as HomeSiteIx2215
 }
 rectangle "外部サービス" <<Providers>> as Providers {
   skinparam RectangleBorderColor<<Providers>> #737373
@@ -1431,9 +1425,9 @@ rectangle "外部サービス" <<Providers>> as Providers {
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanWork : <color:#8D8D8D>BVI25
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanServer : <color:#8D8D8D>BVI11
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanNative : <color:#8D8D8D>native IF
-HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanClient : <color:#8D8D8D>BVI20
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanIot : <color:#8D8D8D>BVI15
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanManagement : <color:#8D8D8D>BVI10
+HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanClient : <color:#8D8D8D>BVI20
 HomeSiteIx2215 .[#8D8D8D,thickness=2].> HomeSiteLanGuest : <color:#8D8D8D>BVI31
 ProvidersWarp .[#8D8D8D,thickness=2].> HomeSiteLanServer : <color:#8D8D8D>WARP / private CIDR routes・policy
 @enduml
@@ -1650,7 +1644,7 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleFontColor<<PremisesHardwareNetwork>> #64748b
     skinparam RectangleBorderStyle<<PremisesHardwareNetwork>> dashed
 
-    rectangle "==IX2215 / ルーター・VLAN間ACL\\n\\nGigaEthernet2: native1、tagged10/11/15/20/25/31。GUEST と WORK の他 VLAN 横断は拒否。" <<PremisesHardwareNetworkRouter>> as PremisesHardwareNetworkRouter
+    rectangle "==IX3315・IX2215 / VRRP\\n\\n主系はIX3315、モバイル回線のバックアップはIX2215。GUESTはIX3315でルーティングする。" <<PremisesHardwareNetworkRouter>> as PremisesHardwareNetworkRouter
     rectangle "==宅内Ethernet / VLAN trunk\\n\\nnative VLAN1と802.1QタグVLANを運ぶ宅内LAN。" <<PremisesHardwareNetworkEthernet>> as PremisesHardwareNetworkEthernet
     rectangle "==US-8-60W / 管理スイッチ\\n\\nPort4はnative VLAN20、Port5/6/7はnative VLAN10でtaggedを遮断。uplinkはnative1とtagged VLANを運ぶ。管理IPは192.168.0.252。" <<PremisesHardwareNetworkSwitch>> as PremisesHardwareNetworkSwitch
     rectangle "==FS Wi-Fi AP\\n\\n管理はnative VLAN1 / 192.168.0.253。" <<PremisesHardwareNetworkAp>> as PremisesHardwareNetworkAp
@@ -1915,7 +1909,7 @@ rectangle "自宅" <<Premises>> as Premises {
     skinparam RectangleFontColor<<PremisesHardware>> #3b82f6
     skinparam RectangleBorderStyle<<PremisesHardware>> dashed
 
-    rectangle "==ネットワーク機器\\n\\nIX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<PremisesHardwareNetwork>> as PremisesHardwareNetwork
+    rectangle "==ネットワーク機器\\n\\nIX3315・IX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<PremisesHardwareNetwork>> as PremisesHardwareNetwork
   }
   rectangle "==Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve
 }
@@ -1989,7 +1983,7 @@ rectangle "home-k8s（Talos Linux）" <<PremisesHome>> as PremisesHome {
     rectangle "==EPGStation" <<PremisesHomeRecordingEpgstation>> as PremisesHomeRecordingEpgstation
     rectangle "==TNLAStation PRD\\n\\napp-tnlastation。PRDのMirakurun・PostgreSQLと録画領域を使用。" <<PremisesHomeRecordingTnlastation>> as PremisesHomeRecordingTnlastation
     rectangle "==TNLAStation STG\\n\\napp-tnlastation-staging。STGのMirakurun・PostgreSQLと録画領域を使用。" <<PremisesHomeRecordingTnlastation_staging>> as PremisesHomeRecordingTnlastation_staging
-    rectangle "==Mirakurun PRD / Kubernetes\\n\\napp-mirakurun。worker-01（VM13004）のPT3を使用。192.168.11.203:40772とmirakurun.app-mirakurun.svc.cluster.local:40772でチューナーAPIを提供。" <<PremisesHomeRecordingMirakurun>> as PremisesHomeRecordingMirakurun
+    rectangle "==Mirakurun PRD / Kubernetes\\n\\napp-mirakurun。PT3を認識したTalos workerに配置。192.168.11.203:40772とmirakurun.app-mirakurun.svc.cluster.local:40772でチューナーAPIを提供。" <<PremisesHomeRecordingMirakurun>> as PremisesHomeRecordingMirakurun
     rectangle "==Mirakurun STG / Kubernetes Service\\n\\nClusterIP Service。staging Mirakurunを配備するまでendpointなし。" <<PremisesHomeRecordingMirakurun_staging>> as PremisesHomeRecordingMirakurun_staging
   }
 }
@@ -2074,7 +2068,7 @@ rectangle "物理・ネットワーク" <<PremisesHardware>> as PremisesHardware
     rectangle "==NUT Pi 01 / 192.168.10.112\\n\\nupsd・usbhid-ups・upsmon。USB接続のUPS Aをprimary監視し、給電元UPS B（ups-b@192.168.10.113）をsecondary監視。UPS Bの残量10%で停止。" <<PremisesHardwareUpsPi_a>> as PremisesHardwareUpsPi_a
     rectangle "==NUT Pi 02 / 192.168.10.113\\n\\nupsd・usbhid-ups・upsmon。USB接続のUPS Bをprimary監視し、給電元UPS A（ups-a@192.168.10.112）をsecondary監視。UPS Aの残量10%で停止。" <<PremisesHardwareUpsPi_b>> as PremisesHardwareUpsPi_b
   }
-  rectangle "==ネットワーク機器\\n\\nIX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<PremisesHardwareNetwork>> as PremisesHardwareNetwork
+  rectangle "==ネットワーク機器\\n\\nIX3315・IX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。" <<PremisesHardwareNetwork>> as PremisesHardwareNetwork
 }
 rectangle "==Proxmox VEクラスタ（2ノード構成）" <<PremisesPve>> as PremisesPve
 

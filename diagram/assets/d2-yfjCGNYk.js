@@ -38,7 +38,7 @@ HomeSite: {
     }
   }
   Network: {
-    label: "ネットワーク機器 / IX2215・SW・AP"
+    label: "ネットワーク機器 / IX3315・IX2215・SW・AP"
   }
   Workers: {
     label: "Raspberry Pi / home-k8s worker03・04 / VLAN10"
@@ -532,7 +532,7 @@ HomeSitePve: {
     label: "デスクトップ"
 
     Windows: {
-      label: "Windows / VM60000 / VLAN20"
+      label: "Windows / VM60000 / VLAN11"
     }
   }
   Display: {
@@ -713,9 +713,6 @@ HomeSite: {
     Client: {
       label: "VLAN20 / 192.168.20.0/24"
 
-      Pve: {
-        label: "Windows / 作業環境"
-      }
       Physical_clients: {
         label: "PC・クライアント端末"
       }
@@ -748,7 +745,7 @@ HomeSite: {
     }
   }
   Ix2215: {
-    label: "IX2215 / ルーター・VLAN間ACL"
+    label: "IX3315・IX2215 / VRRP"
   }
 }
 Providers: {
@@ -762,9 +759,9 @@ Providers: {
 HomeSite.Ix2215 -> HomeSite.Lan.Work: "BVI25"
 HomeSite.Ix2215 -> HomeSite.Lan.Server: "BVI11"
 HomeSite.Ix2215 -> HomeSite.Lan.Native: "native IF"
-HomeSite.Ix2215 -> HomeSite.Lan.Client: "BVI20"
 HomeSite.Ix2215 -> HomeSite.Lan.Iot: "BVI15"
 HomeSite.Ix2215 -> HomeSite.Lan.Management: "BVI10"
+HomeSite.Ix2215 -> HomeSite.Lan.Client: "BVI20"
 HomeSite.Ix2215 -> HomeSite.Lan.Guest: "BVI31"
 Providers.Warp -> HomeSite.Lan.Server: "WARP / private CIDR routes・policy"
 `;case`platform`:return`direction: right
@@ -865,7 +862,7 @@ Premises: {
     label: "ネットワーク機器"
 
     Router: {
-      label: "IX2215 / ルーター・VLAN間ACL"
+      label: "IX3315・IX2215 / VRRP"
     }
     Ethernet: {
       label: "宅内Ethernet / VLAN trunk"

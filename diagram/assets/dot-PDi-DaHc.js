@@ -165,7 +165,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
   "network" [
     likec4_id = "homeSite.network";
     likec4_level = 1;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">ネットワーク機器 / IX2215・SW・AP</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#d4d4d4">IX2215・US-8-60W・FS<BR/>AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">ネットワーク機器 / IX3315・IX2215・SW・AP</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#d4d4d4">IX3315・IX2215・US-8-60W・FS<BR/>AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1568,7 +1568,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
   "windows" [
     likec4_id = "homeSite.pve.desktop.windows";
     likec4_level = 2;
-    label = <<FONT POINT-SIZE="20">Windows / VM60000 / VLAN20</FONT>>;
+    label = <<FONT POINT-SIZE="20">Windows / VM60000 / VLAN11</FONT>>;
     margin = "0.139,0.139";
     width = 2.5;
     height = 1.389;
@@ -1989,7 +1989,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
                 fontcolor="#f8fafc",
                 group="premises.hardware.network",
                 height=1.389,
-                label=<<FONT POINT-SIZE="20">IX2215 / ルーター・VLAN間ACL</FONT>>,
+                label=<<FONT POINT-SIZE="20">IX3315・IX2215 / VRRP</FONT>>,
                 likec4_id="premises.hardware.network.router",
                 likec4_level=2,
                 margin="0.139,0.139",
@@ -2226,17 +2226,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
     fontcolor = "#fafafa";
     color = "#525252";
   ];
-  "pve_2" [
-    likec4_id = "homeSite.lan.client.pve";
-    likec4_level = 3;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Windows / 作業環境</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">デスクトップ</FONT></TD></TR></TABLE>>;
-    margin = "0.223,0.223";
-    width = 4.445;
-    height = 2.5;
-    fillcolor = "#3b82f6";
-    fontcolor = "#eff6ff";
-    color = "#2563eb";
-  ];
   "physical_clients" [
     likec4_id = "homeSite.lan.client.physical_clients";
     likec4_level = 3;
@@ -2270,7 +2259,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
     fontcolor = "#fafafa";
     color = "#525252";
   ];
-  "pve_3" [
+  "pve_2" [
     likec4_id = "homeSite.lan.iot.pve";
     likec4_level = 3;
     label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">MagicMirror / 表示端末</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">表示端末</FONT></TD></TR></TABLE>>;
@@ -2317,7 +2306,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
   "ix2215" [
     likec4_id = "homeSite.ix2215";
     likec4_level = 1;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">IX2215 / ルーター・VLAN間ACL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#cbd5e1">GigaEthernet2:<BR/>native1、tagged10/11/15/20/25/31。GUEST と WORK<BR/>の他 VLAN 横断は拒否。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">IX3315・IX2215 / VRRP</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#cbd5e1">主系はIX3315、モバイル回線のバックアップはIX2215。GUESTはIX3315でルーティングする。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2406,7 +2395,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style = "filled";
         margin = 50;
         label = <<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>VLAN20 / 192.168.20.0/24</B></FONT>>;
-        "pve_2";
         "physical_clients";
         "wol";
       }
@@ -2430,7 +2418,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style = "filled";
         margin = 50;
         label = <<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>VLAN15 / 192.168.15.0/24</B></FONT>>;
-        "pve_3";
+        "pve_2";
         "av";
         "smart_home";
       }
@@ -2453,7 +2441,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
     "pve_management";
     "pve_1";
     "pve_2";
-    "pve_3";
   }
   "ix2215" -> "work" [
     likec4_id = "1uxv46d";
@@ -2477,13 +2464,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
     arrowhead = "normal";
   ];
   "ix2215" -> "pve_2" [
-    likec4_id = "cv09st";
-    style = "dotted";
-    lhead = "cluster_client";
-    xlabel = <<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">BVI20</FONT></TD></TR></TABLE>>;
-    arrowhead = "normal";
-  ];
-  "ix2215" -> "pve_3" [
     likec4_id = "6c0192";
     style = "dotted";
     lhead = "cluster_iot";
@@ -2495,6 +2475,13 @@ var e=e=>{switch(e){case`index`:return`digraph {
     style = "dotted";
     lhead = "cluster_management";
     xlabel = <<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">BVI10</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "ix2215" -> "physical_clients" [
+    likec4_id = "cv09st";
+    style = "dotted";
+    lhead = "cluster_client";
+    xlabel = <<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">BVI20</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "ix2215" -> "clients" [
@@ -4566,8 +4553,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node12" class="node">
 <title>network</title>
 <polygon fill="#737373" stroke="#525252" stroke-width="0" points="506.58,-1234 58,-1234 58,-1054 506.58,-1054 506.58,-1234"/>
-<text xml:space="preserve" text-anchor="start" x="129.46" y="-1156" font-family="Arial" font-size="20.00" fill="#fafafa">ネットワーク機器 / IX2215・SW・AP</text>
-<text xml:space="preserve" text-anchor="start" x="201.43" y="-1133" font-family="Arial" font-size="15.00" fill="#d4d4d4">IX2215・US&#45;8&#45;60W・FS</text>
+<text xml:space="preserve" text-anchor="start" x="89.43" y="-1156" font-family="Arial" font-size="20.00" fill="#fafafa">ネットワーク機器 / IX3315・IX2215・SW・AP</text>
+<text xml:space="preserve" text-anchor="start" x="171.4" y="-1133" font-family="Arial" font-size="15.00" fill="#d4d4d4">IX3315・IX2215・US&#45;8&#45;60W・FS</text>
 <text xml:space="preserve" text-anchor="start" x="78.06" y="-1115" font-family="Arial" font-size="15.00" fill="#d4d4d4">AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。</text>
 </g>
 <!-- idrive -->
@@ -5544,7 +5531,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>windows</title>
 <polygon fill="#64748b" stroke="#475569" stroke-width="0" points="6044.3,-240.01 5749.7,-240.01 5749.7,-140 6044.3,-140 6044.3,-240.01"/>
-<text xml:space="preserve" text-anchor="start" x="5759.71" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Windows / VM60000 / VLAN20</text>
+<text xml:space="preserve" text-anchor="start" x="5759.71" y="-182" font-family="Arial" font-size="20.00" fill="#f8fafc">Windows / VM60000 / VLAN11</text>
 </g>
 <!-- kiosk -->
 <g id="node8" class="node">
@@ -5641,14 +5628,14 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- router -->
 <g id="node2" class="node">
 <title>router</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="379.62,-652.82 88.38,-652.82 88.38,-552.82 379.62,-552.82 379.62,-652.82"/>
-<text xml:space="preserve" text-anchor="start" x="98.38" y="-594.82" font-family="Arial" font-size="20.00" fill="#f8fafc">IX2215 / ルーター・VLAN間ACL</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="329.85,-652.82 94.15,-652.82 94.15,-552.82 329.85,-552.82 329.85,-652.82"/>
+<text xml:space="preserve" text-anchor="start" x="104.16" y="-594.82" font-family="Arial" font-size="20.00" fill="#f8fafc">IX3315・IX2215 / VRRP</text>
 </g>
 <!-- ethernet -->
 <g id="node3" class="node">
 <title>ethernet</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="357.95,-433.22 110.05,-433.22 110.05,-333.21 357.95,-333.21 357.95,-433.22"/>
-<text xml:space="preserve" text-anchor="start" x="120.06" y="-375.21" font-family="Arial" font-size="20.00" fill="#f8fafc">宅内Ethernet / VLAN trunk</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="335.95,-433.22 88.05,-433.22 88.05,-333.21 335.95,-333.21 335.95,-433.22"/>
+<text xml:space="preserve" text-anchor="start" x="98.06" y="-375.21" font-family="Arial" font-size="20.00" fill="#f8fafc">宅内Ethernet / VLAN trunk</text>
 </g>
 <!-- switch -->
 <g id="node4" class="node">
@@ -5665,8 +5652,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- internet -->
 <g id="node6" class="node">
 <title>internet</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="324,-967.23 144,-967.23 144,-867.22 324,-867.22 324,-967.23"/>
-<text xml:space="preserve" text-anchor="start" x="200.09" y="-909.23" font-family="Arial" font-size="20.00" fill="#f8fafc">Internet</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="302,-967.23 122,-967.23 122,-867.22 302,-867.22 302,-967.23"/>
+<text xml:space="preserve" text-anchor="start" x="178.09" y="-909.23" font-family="Arial" font-size="20.00" fill="#f8fafc">Internet</text>
 </g>
 <!-- unifi&#45;&gt;switch -->
 <g id="edge2" class="edge">
@@ -5679,43 +5666,43 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- router&#45;&gt;ethernet -->
 <g id="edge3" class="edge">
 <title>router&#45;&gt;ethernet</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M234,-552.98C234,-520.51 234,-477.66 234,-443.27"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="236.63,-443.41 234,-435.91 231.38,-443.41 236.63,-443.41"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="234,-473.22 234,-512.82 399.16,-512.82 399.16,-473.22 234,-473.22"/>
-<text xml:space="preserve" text-anchor="start" x="237" y="-495.82" font-family="Arial" font-size="14.00" fill="#c9c9c9">GigaEthernet2 / native1 +</text>
-<text xml:space="preserve" text-anchor="start" x="237" y="-479.02" font-family="Arial" font-size="14.00" fill="#c9c9c9">tag10,20,30,31,40</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M212,-552.98C212,-520.51 212,-477.66 212,-443.27"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="214.63,-443.41 212,-435.91 209.38,-443.41 214.63,-443.41"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="212,-473.22 212,-512.82 377.16,-512.82 377.16,-473.22 212,-473.22"/>
+<text xml:space="preserve" text-anchor="start" x="215" y="-495.82" font-family="Arial" font-size="14.00" fill="#c9c9c9">GigaEthernet2 / native1 +</text>
+<text xml:space="preserve" text-anchor="start" x="215" y="-479.02" font-family="Arial" font-size="14.00" fill="#c9c9c9">tag10,20,30,31,40</text>
 </g>
 <!-- ethernet&#45;&gt;unifi -->
 <g id="edge4" class="edge">
 <title>ethernet&#45;&gt;unifi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M357.74,-363.44C451.82,-345.93 582.58,-314.51 688,-262.41 693.37,-259.76 698.73,-256.9 704.06,-253.89"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="705.23,-256.25 710.39,-250.21 702.59,-251.72 705.23,-256.25"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="387.27,-319.69 387.27,-342.49 539.6,-342.49 539.6,-319.69 387.27,-319.69"/>
-<text xml:space="preserve" text-anchor="start" x="390.27" y="-325.49" font-family="Arial" font-size="14.00" fill="#c9c9c9">native1 / tag20・30・40</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M335.81,-365.8C434.93,-349.25 575.49,-317.97 688,-262.41 693.37,-259.76 698.73,-256.91 704.06,-253.9"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="705.22,-256.26 710.38,-250.22 702.58,-251.72 705.22,-256.26"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="376.62,-322.51 376.62,-345.31 528.95,-345.31 528.95,-322.51 376.62,-322.51"/>
+<text xml:space="preserve" text-anchor="start" x="379.62" y="-328.31" font-family="Arial" font-size="14.00" fill="#c9c9c9">native1 / tag20・30・40</text>
 </g>
 <!-- ethernet&#45;&gt;switch -->
 <g id="edge5" class="edge">
 <title>ethernet&#45;&gt;switch</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M227.76,-333.29C222.79,-294.29 215.81,-239.53 210.53,-198.08"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="213.16,-197.96 209.61,-190.85 207.95,-198.62 213.16,-197.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="222.19,-270.41 222.19,-293.21 322.36,-293.21 322.36,-270.41 222.19,-270.41"/>
-<text xml:space="preserve" text-anchor="start" x="225.19" y="-276.21" font-family="Arial" font-size="14.00" fill="#c9c9c9">802.1Q / uplink</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M210.19,-333.29C208.75,-294.37 206.73,-239.76 205.2,-198.35"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="207.82,-198.27 204.92,-190.88 202.57,-198.47 207.82,-198.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="208.57,-270.41 208.57,-293.21 308.74,-293.21 308.74,-270.41 208.57,-270.41"/>
+<text xml:space="preserve" text-anchor="start" x="211.57" y="-276.21" font-family="Arial" font-size="14.00" fill="#c9c9c9">802.1Q / uplink</text>
 </g>
 <!-- ethernet&#45;&gt;ap -->
 <g id="edge6" class="edge">
 <title>ethernet&#45;&gt;ap</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M357.72,-358.77C400.41,-345.51 445.8,-324.95 479,-293.21 505.56,-267.81 521.51,-229.75 530.85,-197.8"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="533.37,-198.51 532.84,-190.58 528.31,-197.11 533.37,-198.51"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="496.5,-270.41 496.5,-293.21 556.19,-293.21 556.19,-270.41 496.5,-270.41"/>
-<text xml:space="preserve" text-anchor="start" x="499.5" y="-276.21" font-family="Arial" font-size="14.00" fill="#c9c9c9">AP trunk</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M335.76,-363.94C385.33,-351.21 439.84,-329.66 479,-293.21 506.01,-268.06 521.99,-229.78 531.22,-197.66"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="533.64,-198.75 533.08,-190.82 528.58,-197.37 533.64,-198.75"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="496.69,-270.41 496.69,-293.21 556.38,-293.21 556.38,-270.41 496.69,-270.41"/>
+<text xml:space="preserve" text-anchor="start" x="499.69" y="-276.21" font-family="Arial" font-size="14.00" fill="#c9c9c9">AP trunk</text>
 </g>
 <!-- internet&#45;&gt;router -->
 <g id="edge1" class="edge">
 <title>internet&#45;&gt;router</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M234,-867.41C234,-812.21 234,-722.32 234,-663.12"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="236.63,-663.33 234,-655.83 231.38,-663.33 236.63,-663.33"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="234,-804.42 234,-827.22 374.61,-827.22 374.61,-804.42 234,-804.42"/>
-<text xml:space="preserve" text-anchor="start" x="237" y="-810.22" font-family="Arial" font-size="14.00" fill="#c9c9c9">WAN / GigaEthernet0</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M212,-867.41C212,-812.21 212,-722.32 212,-663.12"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="214.63,-663.33 212,-655.83 209.38,-663.33 214.63,-663.33"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="212,-804.42 212,-827.22 352.61,-827.22 352.61,-804.42 212,-804.42"/>
+<text xml:space="preserve" text-anchor="start" x="215" y="-810.22" font-family="Arial" font-size="14.00" fill="#c9c9c9">WAN / GigaEthernet0</text>
 </g>
 </g>
 </svg>
@@ -5725,17 +5712,17 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="5862pt" height="871pt"
- viewBox="0.00 0.00 5862.00 871.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="5782pt" height="871pt"
+ viewBox="0.00 0.00 5782.00 871.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 856.15)">
 <g id="clust1" class="cluster">
 <title>cluster_homesite</title>
-<polygon fill="#393939" stroke="#292929" points="8,-8 8,-833.1 5388,-833.1 5388,-8 8,-8"/>
+<polygon fill="#393939" stroke="#292929" points="8,-8 8,-833.1 5308,-833.1 5308,-8 8,-8"/>
 <text xml:space="preserve" text-anchor="start" x="16" y="-820.2" font-family="Arial" font-weight="bold" font-size="11.00" fill="#d4d4d4" fill-opacity="0.701961">自宅</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_lan</title>
-<polygon fill="#1a468d" stroke="#1c3979" points="58,-58 58,-761.9 4888,-761.9 4888,-58 58,-58"/>
+<polygon fill="#1a468d" stroke="#1c3979" points="58,-58 58,-761.9 4598,-761.9 4598,-58 58,-58"/>
 <text xml:space="preserve" text-anchor="start" x="66" y="-749" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLANセグメント</text>
 </g>
 <g id="clust3" class="cluster">
@@ -5750,28 +5737,28 @@ var e=e=>{switch(e){case`index`:return`digraph {
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_server</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="2694,-108 2694,-690.7 3402,-690.7 3402,-108 2694,-108"/>
-<text xml:space="preserve" text-anchor="start" x="2702" y="-677.8" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN11 / 192.168.11.0/24</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="2404,-108 2404,-690.7 3112,-690.7 3112,-108 2404,-108"/>
+<text xml:space="preserve" text-anchor="start" x="2412" y="-677.8" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN11 / 192.168.11.0/24</text>
 </g>
 <g id="clust6" class="cluster">
 <title>cluster_client</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1996,-108 1996,-668.2 2644,-668.2 2644,-108 1996,-108"/>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1996,-130.5 1996,-668.2 2354,-668.2 2354,-130.5 1996,-130.5"/>
 <text xml:space="preserve" text-anchor="start" x="2004" y="-655.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN20 / 192.168.20.0/24</text>
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_guest</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="4140,-148.5 4140,-368.7 4444,-368.7 4444,-148.5 4140,-148.5"/>
-<text xml:space="preserve" text-anchor="start" x="4148" y="-355.8" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN31 / 192.168.31.0/24</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="3850,-148.5 3850,-368.7 4154,-368.7 4154,-148.5 3850,-148.5"/>
+<text xml:space="preserve" text-anchor="start" x="3858" y="-355.8" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN31 / 192.168.31.0/24</text>
 </g>
 <g id="clust8" class="cluster">
 <title>cluster_iot</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="3452,-108 3452,-668.2 4090,-668.2 4090,-108 3452,-108"/>
-<text xml:space="preserve" text-anchor="start" x="3460" y="-655.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN15 / 192.168.15.0/24</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="3162,-108 3162,-668.2 3800,-668.2 3800,-108 3162,-108"/>
+<text xml:space="preserve" text-anchor="start" x="3170" y="-655.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">VLAN15 / 192.168.15.0/24</text>
 </g>
 <g id="clust9" class="cluster">
 <title>cluster_providers</title>
-<polygon fill="#454545" stroke="#313131" points="5406,-407.5 5406,-672.7 5824,-672.7 5824,-407.5 5406,-407.5"/>
-<text xml:space="preserve" text-anchor="start" x="5414" y="-659.8" font-family="Arial" font-weight="bold" font-size="11.00" fill="#d4d4d4" fill-opacity="0.701961">外部サービス</text>
+<polygon fill="#454545" stroke="#313131" points="5326,-407.5 5326,-672.7 5744,-672.7 5744,-407.5 5326,-407.5"/>
+<text xml:space="preserve" text-anchor="start" x="5334" y="-659.8" font-family="Arial" font-weight="bold" font-size="11.00" fill="#d4d4d4" fill-opacity="0.701961">外部サービス</text>
 </g>
 <!-- pve -->
 <g id="node1" class="node">
@@ -5833,165 +5820,156 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- pve_1 -->
 <g id="node9" class="node">
 <title>pve_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3352.02,-338 3031.98,-338 3031.98,-158 3352.02,-158 3352.02,-338"/>
-<text xml:space="preserve" text-anchor="start" x="3102.54" y="-260" font-family="Arial" font-size="20.00" fill="#eff6ff">Proxmox / サーバ基盤</text>
-<text xml:space="preserve" text-anchor="start" x="3100.71" y="-237" font-family="Arial" font-size="15.00" fill="#bfdbfe">home&#45;k8s・LB・NAS・PBS</text>
-<text xml:space="preserve" text-anchor="start" x="3109.89" y="-219" font-family="Arial" font-size="15.00" fill="#bfdbfe">Loockit・Mirakurun・開発</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3062.02,-338 2741.98,-338 2741.98,-158 3062.02,-158 3062.02,-338"/>
+<text xml:space="preserve" text-anchor="start" x="2812.54" y="-260" font-family="Arial" font-size="20.00" fill="#eff6ff">Proxmox / サーバ基盤</text>
+<text xml:space="preserve" text-anchor="start" x="2810.71" y="-237" font-family="Arial" font-size="15.00" fill="#bfdbfe">home&#45;k8s・LB・NAS・PBS</text>
+<text xml:space="preserve" text-anchor="start" x="2819.89" y="-219" font-family="Arial" font-size="15.00" fill="#bfdbfe">Loockit・Mirakurun・開発</text>
 </g>
 <!-- service_ips -->
 <g id="node10" class="node">
 <title>service_ips</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="3064.02,-619.5 2743.98,-619.5 2743.98,-439.5 3064.02,-439.5 3064.02,-619.5"/>
-<text xml:space="preserve" text-anchor="start" x="2813.41" y="-532.5" font-family="Arial" font-size="20.00" fill="#f8fafc">MetalLB / Service IP</text>
-<text xml:space="preserve" text-anchor="start" x="2797.23" y="-509.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">192.168.11.200&#45;192.168.11.226</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="2774.02,-619.5 2453.98,-619.5 2453.98,-439.5 2774.02,-439.5 2774.02,-619.5"/>
+<text xml:space="preserve" text-anchor="start" x="2523.41" y="-532.5" font-family="Arial" font-size="20.00" fill="#f8fafc">MetalLB / Service IP</text>
+<text xml:space="preserve" text-anchor="start" x="2507.23" y="-509.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">192.168.11.200&#45;192.168.11.226</text>
 </g>
 <!-- vips -->
 <g id="node11" class="node">
 <title>vips</title>
-<polygon fill="#737373" stroke="#525252" stroke-width="0" points="3352.04,-597 3103.96,-597 3103.96,-462 3352.04,-462 3352.04,-597"/>
-<text xml:space="preserve" text-anchor="start" x="3117.97" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">API・ロードバランサー VIP</text>
-<text xml:space="preserve" text-anchor="start" x="3119.17" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">Kubernetes API: 192.168.11.228</text>
-<text xml:space="preserve" text-anchor="start" x="3142.11" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">HAProxy: 192.168.11.227</text>
-</g>
-<!-- pve_2 -->
-<g id="node12" class="node">
-<title>pve_2</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2594.02,-338 2273.98,-338 2273.98,-158 2594.02,-158 2594.02,-338"/>
-<text xml:space="preserve" text-anchor="start" x="2351.76" y="-251" font-family="Arial" font-size="20.00" fill="#eff6ff">Windows / 作業環境</text>
-<text xml:space="preserve" text-anchor="start" x="2396.49" y="-228" font-family="Arial" font-size="15.00" fill="#bfdbfe">デスクトップ</text>
+<polygon fill="#737373" stroke="#525252" stroke-width="0" points="3062.04,-597 2813.96,-597 2813.96,-462 3062.04,-462 3062.04,-597"/>
+<text xml:space="preserve" text-anchor="start" x="2827.97" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">API・ロードバランサー VIP</text>
+<text xml:space="preserve" text-anchor="start" x="2829.17" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">Kubernetes API: 192.168.11.228</text>
+<text xml:space="preserve" text-anchor="start" x="2852.11" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">HAProxy: 192.168.11.227</text>
 </g>
 <!-- physical_clients -->
-<g id="node13" class="node">
+<g id="node12" class="node">
 <title>physical_clients</title>
-<polygon fill="#737373" stroke="#525252" stroke-width="0" points="2303.69,-597 2046.31,-597 2046.31,-462 2303.69,-462 2303.69,-597"/>
-<text xml:space="preserve" text-anchor="start" x="2086.09" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">PC・クライアント端末</text>
-<text xml:space="preserve" text-anchor="start" x="2060.31" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.210 / 192.168.20.222 /</text>
-<text xml:space="preserve" text-anchor="start" x="2064.48" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.223 / 192.168.20.224</text>
+<polygon fill="#737373" stroke="#525252" stroke-width="0" points="2303.69,-315.5 2046.31,-315.5 2046.31,-180.5 2303.69,-180.5 2303.69,-315.5"/>
+<text xml:space="preserve" text-anchor="start" x="2086.09" y="-260" font-family="Arial" font-size="20.00" fill="#fafafa">PC・クライアント端末</text>
+<text xml:space="preserve" text-anchor="start" x="2060.31" y="-237" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.210 / 192.168.20.222 /</text>
+<text xml:space="preserve" text-anchor="start" x="2064.48" y="-219" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.223 / 192.168.20.224</text>
 </g>
 <!-- wol -->
-<g id="node14" class="node">
+<g id="node13" class="node">
 <title>wol</title>
-<polygon fill="#737373" stroke="#525252" stroke-width="0" points="2594.16,-597 2343.84,-597 2343.84,-462 2594.16,-462 2594.16,-597"/>
-<text xml:space="preserve" text-anchor="start" x="2357.85" y="-532.5" font-family="Arial" font-size="20.00" fill="#fafafa">WoL relay / Raspberry Pi</text>
-<text xml:space="preserve" text-anchor="start" x="2416.87" y="-509.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.250</text>
+<polygon fill="#737373" stroke="#525252" stroke-width="0" points="2300.16,-597 2049.84,-597 2049.84,-462 2300.16,-462 2300.16,-597"/>
+<text xml:space="preserve" text-anchor="start" x="2063.85" y="-532.5" font-family="Arial" font-size="20.00" fill="#fafafa">WoL relay / Raspberry Pi</text>
+<text xml:space="preserve" text-anchor="start" x="2122.87" y="-509.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.20.250</text>
 </g>
 <!-- clients -->
-<g id="node15" class="node">
+<g id="node14" class="node">
 <title>clients</title>
-<polygon fill="#737373" stroke="#525252" stroke-width="0" points="4412.02,-315.5 4171.98,-315.5 4171.98,-180.5 4412.02,-180.5 4412.02,-315.5"/>
-<text xml:space="preserve" text-anchor="start" x="4221.99" y="-251" font-family="Arial" font-size="20.00" fill="#fafafa">来客端末 / DHCP</text>
-<text xml:space="preserve" text-anchor="start" x="4222.4" y="-228" font-family="Arial" font-size="15.00" fill="#d4d4d4">他VLANへの横断を拒否</text>
+<polygon fill="#737373" stroke="#525252" stroke-width="0" points="4122.02,-315.5 3881.98,-315.5 3881.98,-180.5 4122.02,-180.5 4122.02,-315.5"/>
+<text xml:space="preserve" text-anchor="start" x="3931.99" y="-251" font-family="Arial" font-size="20.00" fill="#fafafa">来客端末 / DHCP</text>
+<text xml:space="preserve" text-anchor="start" x="3932.4" y="-228" font-family="Arial" font-size="15.00" fill="#d4d4d4">他VLANへの横断を拒否</text>
 </g>
-<!-- pve_3 -->
-<g id="node16" class="node">
-<title>pve_3</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4040.02,-338 3719.98,-338 3719.98,-158 4040.02,-158 4040.02,-338"/>
-<text xml:space="preserve" text-anchor="start" x="3785.55" y="-251" font-family="Arial" font-size="20.00" fill="#eff6ff">MagicMirror / 表示端末</text>
-<text xml:space="preserve" text-anchor="start" x="3855" y="-228" font-family="Arial" font-size="15.00" fill="#bfdbfe">表示端末</text>
+<!-- pve_2 -->
+<g id="node15" class="node">
+<title>pve_2</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3750.02,-338 3429.98,-338 3429.98,-158 3750.02,-158 3750.02,-338"/>
+<text xml:space="preserve" text-anchor="start" x="3495.55" y="-251" font-family="Arial" font-size="20.00" fill="#eff6ff">MagicMirror / 表示端末</text>
+<text xml:space="preserve" text-anchor="start" x="3565" y="-228" font-family="Arial" font-size="15.00" fill="#bfdbfe">表示端末</text>
 </g>
 <!-- av -->
-<g id="node17" class="node">
+<g id="node16" class="node">
 <title>av</title>
-<polygon fill="#737373" stroke="#525252" stroke-width="0" points="3759.69,-597 3502.31,-597 3502.31,-462 3759.69,-462 3759.69,-597"/>
-<text xml:space="preserve" text-anchor="start" x="3576.55" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">TV・ゲーム機</text>
-<text xml:space="preserve" text-anchor="start" x="3516.31" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.15.111 / 192.168.15.120 /</text>
-<text xml:space="preserve" text-anchor="start" x="3520.48" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.15.121 / 192.168.15.141</text>
+<polygon fill="#737373" stroke="#525252" stroke-width="0" points="3469.69,-597 3212.31,-597 3212.31,-462 3469.69,-462 3469.69,-597"/>
+<text xml:space="preserve" text-anchor="start" x="3286.55" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">TV・ゲーム機</text>
+<text xml:space="preserve" text-anchor="start" x="3226.31" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.15.111 / 192.168.15.120 /</text>
+<text xml:space="preserve" text-anchor="start" x="3230.48" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">192.168.15.121 / 192.168.15.141</text>
 </g>
 <!-- smart_home -->
-<g id="node18" class="node">
+<g id="node17" class="node">
 <title>smart_home</title>
-<polygon fill="#737373" stroke="#525252" stroke-width="0" points="4040.02,-597 3799.98,-597 3799.98,-462 4040.02,-462 4040.02,-597"/>
-<text xml:space="preserve" text-anchor="start" x="3861.66" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">スマートホーム</text>
-<text xml:space="preserve" text-anchor="start" x="3851.24" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">照明・リモコン・カメラ</text>
-<text xml:space="preserve" text-anchor="start" x="3832.48" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">SESAME・プラグ・センサー</text>
+<polygon fill="#737373" stroke="#525252" stroke-width="0" points="3750.02,-597 3509.98,-597 3509.98,-462 3750.02,-462 3750.02,-597"/>
+<text xml:space="preserve" text-anchor="start" x="3571.66" y="-541.5" font-family="Arial" font-size="20.00" fill="#fafafa">スマートホーム</text>
+<text xml:space="preserve" text-anchor="start" x="3561.24" y="-518.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">照明・リモコン・カメラ</text>
+<text xml:space="preserve" text-anchor="start" x="3542.48" y="-500.5" font-family="Arial" font-size="15.00" fill="#d4d4d4">SESAME・プラグ・センサー</text>
 </g>
 <!-- warp -->
-<g id="node19" class="node">
+<g id="node18" class="node">
 <title>warp</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5791.78,-619.5 5438.22,-619.5 5438.22,-439.5 5791.78,-439.5 5791.78,-619.5"/>
-<text xml:space="preserve" text-anchor="start" x="5536.64" y="-541.5" font-family="Arial" font-size="20.00" fill="#f8fafc">Cloudflare WARP</text>
-<text xml:space="preserve" text-anchor="start" x="5508.28" y="-518.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">Cloudflare One Clientからprivate</text>
-<text xml:space="preserve" text-anchor="start" x="5458.28" y="-500.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">CIDRへ。公開hostnameのTunnel/Accessとは別。</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5711.78,-619.5 5358.22,-619.5 5358.22,-439.5 5711.78,-439.5 5711.78,-619.5"/>
+<text xml:space="preserve" text-anchor="start" x="5456.64" y="-541.5" font-family="Arial" font-size="20.00" fill="#f8fafc">Cloudflare WARP</text>
+<text xml:space="preserve" text-anchor="start" x="5428.28" y="-518.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">Cloudflare One Clientからprivate</text>
+<text xml:space="preserve" text-anchor="start" x="5378.28" y="-500.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">CIDRへ。公開hostnameのTunnel/Accessとは別。</text>
 </g>
 <!-- ix2215 -->
-<g id="node20" class="node">
+<g id="node19" class="node">
 <title>ix2215</title>
-<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5337.74,-619.5 4938.26,-619.5 4938.26,-439.5 5337.74,-439.5 5337.74,-619.5"/>
-<text xml:space="preserve" text-anchor="start" x="5002.38" y="-550.5" font-family="Arial" font-size="20.00" fill="#f8fafc">IX2215 / ルーター・VLAN間ACL</text>
-<text xml:space="preserve" text-anchor="start" x="5087.55" y="-527.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">GigaEthernet2:</text>
-<text xml:space="preserve" text-anchor="start" x="4958.31" y="-509.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">native1、tagged10/11/15/20/25/31。GUEST と WORK</text>
-<text xml:space="preserve" text-anchor="start" x="5064.23" y="-491.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">の他 VLAN 横断は拒否。</text>
+<polygon fill="#64748b" stroke="#475569" stroke-width="0" points="5257.74,-619.5 4648.26,-619.5 4648.26,-439.5 5257.74,-439.5 5257.74,-619.5"/>
+<text xml:space="preserve" text-anchor="start" x="4845.16" y="-532.5" font-family="Arial" font-size="20.00" fill="#f8fafc">IX3315・IX2215 / VRRP</text>
+<text xml:space="preserve" text-anchor="start" x="4668.31" y="-509.5" font-family="Arial" font-size="15.00" fill="#cbd5e1">主系はIX3315、モバイル回線のバックアップはIX2215。GUESTはIX3315でルーティングする。</text>
 </g>
 <!-- work -->
-<g id="node21" class="node">
+<g id="node20" class="node">
 <title>work</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4837.94,-338 4476.06,-338 4476.06,-158 4837.94,-158 4837.94,-338"/>
-<text xml:space="preserve" text-anchor="start" x="4539.13" y="-251" font-family="Arial" font-size="20.00" fill="#eff6ff">VLAN25 / 192.168.25.0/24</text>
-<text xml:space="preserve" text-anchor="start" x="4496.11" y="-228" font-family="Arial" font-size="15.00" fill="#bfdbfe">IPv4 のインターネット向け通信は Tunnel3.0 を使う。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4547.94,-338 4186.06,-338 4186.06,-158 4547.94,-158 4547.94,-338"/>
+<text xml:space="preserve" text-anchor="start" x="4249.13" y="-251" font-family="Arial" font-size="20.00" fill="#eff6ff">VLAN25 / 192.168.25.0/24</text>
+<text xml:space="preserve" text-anchor="start" x="4206.11" y="-228" font-family="Arial" font-size="15.00" fill="#bfdbfe">IPv4 のインターネット向け通信は Tunnel3.0 を使う。</text>
 </g>
 <!-- warp&#45;&gt;pve_1 -->
 <g id="edge8" class="edge">
 <title>warp&#45;&gt;pve_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M5478.95,-439.62C5453,-426.49 5425.38,-414.91 5398,-407.5 5188.17,-350.72 3653.49,-418.93 3442,-368.7 3432.05,-366.34 3422.02,-363.54 3412.01,-360.4"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3412.82,-357.9 3404.88,-358.08 3411.2,-362.89 3412.82,-357.9"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4210.37,-385.48 4210.37,-408.28 4440.44,-408.28 4440.44,-385.48 4210.37,-385.48"/>
-<text xml:space="preserve" text-anchor="start" x="4213.37" y="-391.28" font-family="Arial" font-size="14.00" fill="#c9c9c9">WARP / private CIDR routes・policy</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M5398.96,-439.57C5373.02,-426.45 5345.38,-414.88 5318,-407.5 5085.59,-344.86 3386.24,-424.1 3152,-368.7 3142.05,-366.35 3132.02,-363.56 3122.01,-360.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3122.82,-357.93 3114.88,-358.11 3121.2,-362.92 3122.82,-357.93"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4025.09,-385.18 4025.09,-407.98 4255.15,-407.98 4255.15,-385.18 4025.09,-385.18"/>
+<text xml:space="preserve" text-anchor="start" x="4028.09" y="-390.98" font-family="Arial" font-size="14.00" fill="#c9c9c9">WARP / private CIDR routes・policy</text>
 </g>
 <!-- ix2215&#45;&gt;pve -->
 <g id="edge3" class="edge">
 <title>ix2215&#45;&gt;pve</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4938.6,-485.95C4753.42,-448.73 4469.52,-397.46 4220,-376.7 4199.44,-374.99 1855.97,-375.69 898.5,-372.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="898.54,-369.61 891.03,-372.2 898.52,-374.86 898.54,-369.61"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2853.5,-375.12 2853.5,-397.92 2913.19,-397.92 2913.19,-375.12 2853.5,-375.12"/>
-<text xml:space="preserve" text-anchor="start" x="2856.5" y="-380.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">native IF</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4648.47,-472.56C4440.9,-437.31 4159.36,-395.1 3909,-376.7 3871.67,-373.96 1791.99,-379.14 898.45,-374.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="898.54,-372.03 891.02,-374.62 898.51,-377.28 898.54,-372.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2708.75,-376.3 2708.75,-399.1 2768.43,-399.1 2768.43,-376.3 2708.75,-376.3"/>
+<text xml:space="preserve" text-anchor="start" x="2711.75" y="-382.1" font-family="Arial" font-size="14.00" fill="#c9c9c9">native IF</text>
 </g>
 <!-- ix2215&#45;&gt;rpi_workers -->
-<g id="edge6" class="edge">
+<g id="edge5" class="edge">
 <title>ix2215&#45;&gt;rpi_workers</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4938.47,-516.12C4742.17,-500.26 4459.79,-466.4 4374,-399.5 4365.27,-392.7 4373.25,-382.77 4364,-376.7 4350.19,-367.64 2002.1,-372.38 1986,-368.7 1976.04,-366.42 1966.02,-363.7 1956.01,-360.62"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1956.83,-358.13 1948.88,-358.34 1955.23,-363.13 1956.83,-358.13"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3398.37,-370.93 3398.37,-393.73 3442.5,-393.73 3442.5,-370.93 3398.37,-370.93"/>
-<text xml:space="preserve" text-anchor="start" x="3401.37" y="-376.73" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI10</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4648.53,-514.23C4434.39,-498.54 4171.11,-466.05 4084,-399.5 4075.21,-392.78 4083.25,-382.77 4074,-376.7 4049.75,-360.79 2014.27,-375.18 1986,-368.7 1976.04,-366.42 1966.02,-363.69 1956,-360.61"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1956.82,-358.12 1948.88,-358.34 1955.23,-363.12 1956.82,-358.12"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3253.11,-368.89 3253.11,-391.69 3297.25,-391.69 3297.25,-368.89 3253.11,-368.89"/>
+<text xml:space="preserve" text-anchor="start" x="3256.11" y="-374.69" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI10</text>
 </g>
 <!-- ix2215&#45;&gt;pve_1 -->
 <g id="edge2" class="edge">
 <title>ix2215&#45;&gt;pve_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4938.46,-475.02C4795.57,-439.49 4597.93,-395.96 4421,-376.7 4366.93,-370.82 3494.99,-380.96 3442,-368.7 3432.04,-366.4 3422.02,-363.65 3412,-360.55"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3412.82,-358.06 3404.88,-358.27 3411.22,-363.06 3412.82,-358.06"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4126.36,-374.72 4126.36,-397.52 4170.49,-397.52 4170.49,-374.72 4126.36,-374.72"/>
-<text xml:space="preserve" text-anchor="start" x="4129.36" y="-380.52" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI11</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4648.36,-459.14C4494.21,-427.39 4303.63,-393.22 4131,-376.7 4076.86,-371.52 3204.99,-380.96 3152,-368.7 3142.04,-366.4 3132.02,-363.65 3122,-360.55"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3122.82,-358.06 3114.88,-358.27 3121.22,-363.06 3122.82,-358.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3836.32,-375.03 3836.32,-397.83 3880.46,-397.83 3880.46,-375.03 3836.32,-375.03"/>
+<text xml:space="preserve" text-anchor="start" x="3839.32" y="-380.83" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI11</text>
 </g>
-<!-- ix2215&#45;&gt;pve_2 -->
-<g id="edge4" class="edge">
-<title>ix2215&#45;&gt;pve_2</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4938.43,-476.26C4790.88,-440.38 4584.42,-395.9 4400,-376.7 4352.59,-371.76 2730.46,-379.36 2684,-368.7 2674.04,-366.41 2664.02,-363.69 2654.01,-360.6"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2654.83,-358.11 2646.88,-358.32 2653.23,-363.11 2654.83,-358.11"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3746.73,-374.82 3746.73,-397.62 3790.87,-397.62 3790.87,-374.82 3746.73,-374.82"/>
-<text xml:space="preserve" text-anchor="start" x="3749.73" y="-380.62" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI20</text>
+<!-- ix2215&#45;&gt;physical_clients -->
+<g id="edge6" class="edge">
+<title>ix2215&#45;&gt;physical_clients</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4648.42,-460.48C4488.95,-428.22 4289.93,-393.19 4110,-376.7 4062.53,-372.35 2440.16,-380.61 2394,-368.7 2383.89,-366.09 2373.74,-362.91 2363.65,-359.3"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2364.78,-356.92 2356.83,-356.76 2362.95,-361.84 2364.78,-356.92"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3457.2,-375.43 3457.2,-398.23 3501.34,-398.23 3501.34,-375.43 3457.2,-375.43"/>
+<text xml:space="preserve" text-anchor="start" x="3460.2" y="-381.23" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI20</text>
 </g>
 <!-- ix2215&#45;&gt;clients -->
 <g id="edge7" class="edge">
 <title>ix2215&#45;&gt;clients</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4938.64,-513.82C4790.48,-496.26 4586.87,-457.77 4425.13,-373.53"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4426.53,-371.3 4418.68,-370.12 4424.08,-375.94 4426.53,-371.3"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4627.07,-464.66 4627.07,-487.46 4671.21,-487.46 4671.21,-464.66 4627.07,-464.66"/>
-<text xml:space="preserve" text-anchor="start" x="4630.07" y="-470.46" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI31</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4648.45,-511.55C4488.97,-492.78 4294.27,-453.8 4134.99,-373.31"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4136.57,-371.17 4128.69,-370.08 4134.17,-375.84 4136.57,-371.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4337.13,-462.95 4337.13,-485.75 4381.27,-485.75 4381.27,-462.95 4337.13,-462.95"/>
+<text xml:space="preserve" text-anchor="start" x="4340.13" y="-468.75" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI31</text>
 </g>
-<!-- ix2215&#45;&gt;pve_3 -->
-<g id="edge5" class="edge">
-<title>ix2215&#45;&gt;pve_3</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4938.55,-513.99C4732.37,-495.05 4403,-453.71 4130,-368.7 4119.98,-365.58 4109.86,-362.13 4099.72,-358.41"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4100.78,-356.01 4092.83,-355.84 4098.94,-360.92 4100.78,-356.01"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4466.14,-457.8 4466.14,-480.6 4510.28,-480.6 4510.28,-457.8 4466.14,-457.8"/>
-<text xml:space="preserve" text-anchor="start" x="4469.14" y="-463.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI15</text>
+<!-- ix2215&#45;&gt;pve_2 -->
+<g id="edge4" class="edge">
+<title>ix2215&#45;&gt;pve_2</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4648.53,-509.82C4421.73,-489.93 4106.54,-449.57 3840,-368.7 3829.98,-365.66 3819.85,-362.27 3809.72,-358.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3810.78,-356.21 3802.84,-356.08 3808.97,-361.14 3810.78,-356.21"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4176.24,-455.69 4176.24,-478.49 4220.37,-478.49 4220.37,-455.69 4176.24,-455.69"/>
+<text xml:space="preserve" text-anchor="start" x="4179.24" y="-461.49" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI15</text>
 </g>
 <!-- ix2215&#45;&gt;work -->
 <g id="edge1" class="edge">
 <title>ix2215&#45;&gt;work</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4985.15,-439.68C4932.12,-408.87 4872.51,-374.23 4818.78,-343.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4820.29,-340.85 4812.48,-339.35 4817.65,-345.39 4820.29,-340.85"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4911.92,-376.7 4911.92,-399.5 4956.06,-399.5 4956.06,-376.7 4911.92,-376.7"/>
-<text xml:space="preserve" text-anchor="start" x="4914.92" y="-382.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI25</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="1,5" d="M4766.78,-439.68C4699.88,-407.77 4624.38,-371.76 4557.16,-339.7"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4558.36,-337.36 4550.46,-336.5 4556.1,-342.1 4558.36,-337.36"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4677.57,-376.7 4677.57,-399.5 4721.71,-399.5 4721.71,-376.7 4677.57,-376.7"/>
+<text xml:space="preserve" text-anchor="start" x="4680.57" y="-382.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">BVI25</text>
 </g>
 </g>
 </svg>

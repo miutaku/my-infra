@@ -14,7 +14,7 @@ graph LR
       HomeSite.Pve.StorageNas2@{ shape: disk, label: "nas-02 / TrueNAS VM69002 / VLAN11" }
       HomeSite.Pve.StoragePbs@{ shape: disk, label: "PBS VM14001 / VLAN11" }
     end
-    HomeSite.Network@{ shape: rectangle, label: "ネットワーク機器 / IX2215・SW・AP" }
+    HomeSite.Network@{ shape: rectangle, label: "ネットワーク機器 / IX3315・IX2215・SW・AP" }
     HomeSite.Workers@{ shape: rectangle, label: "Raspberry Pi / home-k8s worker03・04 / VLAN10" }
   end
   subgraph Providers["\`外部サービス\`"]
@@ -256,7 +256,7 @@ graph TB
       HomeSitePve.Development.Dev@{ shape: rectangle, label: "開発用Docker / VM40000 / VLAN11" }
     end
     subgraph HomeSitePve.Desktop["\`デスクトップ\`"]
-      HomeSitePve.Desktop.Windows@{ shape: rectangle, label: "Windows / VM60000 / VLAN20" }
+      HomeSitePve.Desktop.Windows@{ shape: rectangle, label: "Windows / VM60000 / VLAN11" }
     end
     subgraph HomeSitePve.Display["\`表示端末\`"]
       HomeSitePve.Display.Kiosk@{ shape: rectangle, label: "MagicMirror表示 / VM5000 / VLAN15" }
@@ -346,7 +346,6 @@ graph TB
         HomeSite.Lan.Server.Vips@{ shape: rectangle, label: "API・ロードバランサー VIP" }
       end
       subgraph HomeSite.Lan.Client["\`VLAN20 / 192.168.20.0/24\`"]
-        HomeSite.Lan.Client.Pve@{ shape: rectangle, label: "Windows / 作業環境" }
         HomeSite.Lan.Client.Physical_clients@{ shape: rectangle, label: "PC・クライアント端末" }
         HomeSite.Lan.Client.Wol@{ shape: rectangle, label: "WoL relay / Raspberry Pi" }
       end
@@ -360,7 +359,7 @@ graph TB
       end
       HomeSite.Lan.Work@{ shape: rectangle, label: "VLAN25 / 192.168.25.0/24" }
     end
-    HomeSite.Ix2215@{ shape: rectangle, label: "IX2215 / ルーター・VLAN間ACL" }
+    HomeSite.Ix2215@{ shape: rectangle, label: "IX3315・IX2215 / VRRP" }
   end
   subgraph Providers["\`外部サービス\`"]
     Providers.Warp@{ shape: rectangle, label: "Cloudflare WARP" }
@@ -368,9 +367,9 @@ graph TB
   HomeSite.Ix2215 -. "\`BVI25\`" .-> HomeSite.Lan.Work
   HomeSite.Ix2215 -. "\`BVI11\`" .-> HomeSite.Lan.Server
   HomeSite.Ix2215 -. "\`native IF\`" .-> HomeSite.Lan.Native
-  HomeSite.Ix2215 -. "\`BVI20\`" .-> HomeSite.Lan.Client
   HomeSite.Ix2215 -. "\`BVI15\`" .-> HomeSite.Lan.Iot
   HomeSite.Ix2215 -. "\`BVI10\`" .-> HomeSite.Lan.Management
+  HomeSite.Ix2215 -. "\`BVI20\`" .-> HomeSite.Lan.Client
   HomeSite.Ix2215 -. "\`BVI31\`" .-> HomeSite.Lan.Guest
   Providers.Warp -. "\`WARP / private CIDR routes・policy\`" .-> HomeSite.Lan.Server
 `;case`platform`:return`---
@@ -425,7 +424,7 @@ graph TB
       Premises.Pve.Unifi@{ shape: rectangle, label: "UniFi OS / VM13201" }
     end
     subgraph Premises.HardwareNetwork["\`ネットワーク機器\`"]
-      Premises.HardwareNetwork.Router@{ shape: rectangle, label: "IX2215 / ルーター・VLAN間ACL" }
+      Premises.HardwareNetwork.Router@{ shape: rectangle, label: "IX3315・IX2215 / VRRP" }
       Premises.HardwareNetwork.Ethernet@{ shape: rectangle, label: "宅内Ethernet / VLAN trunk" }
       Premises.HardwareNetwork.Switch@{ shape: rectangle, label: "US-8-60W / 管理スイッチ" }
       Premises.HardwareNetwork.Ap@{ shape: rectangle, label: "FS Wi-Fi AP" }
