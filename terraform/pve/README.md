@@ -180,6 +180,6 @@ Error: ... clone: template "template-ubuntu-26-04-home-amd64" not found
 
 ### PCI passthrough エラー (home-k8s worker-01)
 
-`worker-01`（VM 13004）は `pve-x570` に固定で、PCI mapping `earthsoft_pt3`（PT3 チューナー）をパススルーしている。
-PCI passthrough には IOMMU の設定が必要。設定済みでない場合は `pve-x570` の BIOS で  
-VT-d または AMD-V + IOMMU を有効にし、カーネルパラメータを設定する。
+`earthsoft_pt3` は `pve-b550m` のPT3を指す。`worker-01`（VM 13004）で使うには、PT3を稼働中のホストNICと別のIOMMU groupに分離し、VMを `pve-b550m` に配置する必要がある。
+
+`gt710` は `pve-x570` のGeForce GT 710を指し、Windows VM（60000）の `hostpci0` で使用する。TerraformはPCI mappingを管理する。Windows VMの設定はProxmoxで管理する。
