@@ -127,13 +127,15 @@ test('VLAN membership includes physical devices, clients and virtual service add
  assert.equal(elements['homeSite.lan.native.switch'].metadata.addresses,'192.168.0.252');
  assert.equal(elements['homeSite.lan.management.rpi_workers'].metadata.addresses,'192.168.10.107,192.168.10.109');
  assert.equal(elements['homeSite.lan.management.nut'].metadata.addresses,'192.168.10.112,192.168.10.113');
- const config=parse(readFileSync('../../ansible/ix2215/group_vars/all.yml','utf8'));
+ const config=parse(readFileSync('../../ansible/ix3315/group_vars/all.yml','utf8'));
  const names={main:'native',mgmt:'management',server:'server',client:'client',work:'work',guest:'guest',iot:'iot'};
  for(const profile of config.ix_dhcp_profiles){
   const metadata=elements[`homeSite.lan.${names[profile.name]}`].metadata;
   assert.deepEqual(JSON.parse(metadata.dhcpReservations).map(r=>r.ip),(profile.fixed_assignments??[]).map(r=>r.ip));
   assert.equal(metadata.dhcpRange,profile.assignable_range);
-  assert.ok(config.ix_interfaces.some(i=>i.name===metadata.routeInterface&&i.ip_address===metadata.gateway));
+  assert.equal(metadata.gateway,profile.default_gateway);
+  const intf=config.ix_base_interfaces.find(i=>i.name===metadata.routeInterface || (i.name==='{{ ix_native_gateway }}'&&metadata.routeInterface===config.ix_native_gateway));
+  assert.equal(intf.vrrp?.vip??intf.ip_address.split('/')[0],metadata.gateway);
   assert.doesNotMatch(JSON.stringify(metadata),/\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b/i);
  }
  for(const node of view.nodes){

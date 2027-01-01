@@ -6,7 +6,7 @@ const segments={main:'native',mgmt:'management',server:'server',client:'client',
 // Project NIC memberships from canonical placement into a network perspective.
 // DHCP reservations describe configured assignments, never observed liveness.
 export function networkMemberships(root,guests){
- const read=file=>readFileSync(resolve(root,file),'utf8'),sourceFile='ansible/ix2215/group_vars/all.yml',source=read(sourceFile);
+ const read=file=>readFileSync(resolve(root,file),'utf8'),sourceFile='ansible/ix3315/group_vars/all.yml',source=read(sourceFile);
  const config=parseAllDocuments(source)[0].toJS(),names=new Map([...source.matchAll(/^\s*-\s*\{ ip: "([^"]+)"[^}\n]*\}\s*#\s*(.+)$/gm)].map(m=>[m[1],m[2]]));
  const profiles=new Map(config.ix_dhcp_profiles.map(p=>[segments[p.name],p])),blocks=[];
  const metadata=values=>'metadata { '+Object.entries(values).map(([key,value])=>`${key} ${q(value)}`).join(' ')+' }';
@@ -16,9 +16,9 @@ export function networkMemberships(root,guests){
  for(const [segment,profile]of profiles){
   const reservations=(profile.fixed_assignments??[]).map(row=>({ip:row.ip}));
   const prefix=profile.assignable_range.split(' ')[0].split('.').slice(0,3).join('.')+'.';
-  const gateway=config.ix_interfaces.find(i=>i.ip_address?.startsWith(prefix));
+  const gateway=config.ix_base_interfaces.find(i=>i.ip_address?.startsWith(prefix));
   if(!gateway)throw new Error(`Missing VLAN gateway: ${segment}`);
-  blocks.push(`extend homeSite.lan.${segment} { ${metadata({sourceFile,gateway:gateway.ip_address,routeInterface:gateway.name,dhcpRange:profile.assignable_range,dhcpReservations:JSON.stringify(reservations)})} }`);
+  blocks.push(`extend homeSite.lan.${segment} { ${metadata({sourceFile,gateway:profile.default_gateway,routeInterface:prefix==='192.168.0.'?config.ix_native_gateway:gateway.name,dhcpRange:profile.assignable_range,dhcpReservations:JSON.stringify(reservations)})} }`);
   const members=guests.filter(g=>g.segment===segment);
   if(members.length){
    const roles=[...new Set(members.map(g=>g.poolTitle))];

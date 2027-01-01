@@ -1,0 +1,25 @@
+---
+- name: Set VRRP WAN monitor configuration
+  ansible.builtin.command:
+    cmd: python3 ../ix-common/configure_network_monitor.py
+    chdir: "{{ playbook_dir }}"
+  environment:
+    IX_EXPECTED_MODEL: "{{ ix_expected_model }}"
+    IX_MONITORS_JSON: "{{ ix_network_monitors | to_json }}"
+    DRY_RUN: "{{ 'true' if ansible_check_mode else 'false' }}"
+    IX3315_HOST: "{{ ix3315_host | default('') }}"
+    IX3315_USER: "{{ ix3315_user | default('') }}"
+    IX3315_PASSWORD: "{{ ix3315_ssh_password.stdout | default('') | trim }}"
+    IX2215_HOST: "{{ ix2215_host | default('') }}"
+    IX2215_USER: "{{ ix2215_user | default('') }}"
+    IX2215_PASSWORD: "{{ ix2215_ssh_password.stdout | default('') | trim }}"
+  register: ix_monitor_result
+  changed_when: "'changed=true' in ix_monitor_result.stdout"
+  failed_when: false
+  check_mode: false
+  no_log: true
+
+- name: Report WAN monitor result
+  ansible.builtin.debug:
+    msg: "{{ ix_monitor_result.stdout | default('WAN monitor script failed', true) }}"
+  failed_when: ix_monitor_result.rc != 0

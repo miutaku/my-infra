@@ -21,7 +21,7 @@ VM 自体は `terraform/pve` で作成します。
 ## 前提
 
 - `terraform/pve` で VM が作成済みであること
-- `ansible/ix2215` で DHCP 静的リースが反映済みであること
+- `ansible/ix3315` で DHCP 静的リースが反映済みであること
 - VM が `192.168.0.132` で SSH 可能であること
 - UniFi OS Server Linux x64 installer をダウンロードできること
 

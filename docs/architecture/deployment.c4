@@ -60,7 +60,7 @@ deployment {
       cluster guest 'VLAN31 / 192.168.31.0/24' { instanceOf premises.lan.guest }
       cluster iot 'VLAN15 / 192.168.15.0/24' { instanceOf premises.lan.iot }
     }
-    physical network 'ネットワーク機器 / IX2215・SW・AP' { instanceOf premises.hardware.network }
+    physical network 'ネットワーク機器 / IX3315・IX2215・SW・AP' { instanceOf premises.hardware.network }
     instanceOf premises.hardware.kvm
     cluster talos 'home-k8s' {
       description 'Talos Linuxの7ノード。namespace単位でサービスを配置。'

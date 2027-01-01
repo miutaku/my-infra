@@ -74,6 +74,13 @@ def iface_lines(iface: dict) -> list[str]:
         lines.append(f"  ikev2 peer {peer} authentication psk id ipv4 {peer}")
     if iface.get("ip_address"):
         lines.append(f"  ip address {iface['ip_address']}")
+    if vrrp := iface.get("vrrp"):
+        group = f"vrrp {vrrp['id']}"
+        lines.extend([
+            f"  {group} ip {vrrp['vip']}",
+            f"  {group} ip virtual-host",
+            f"  {group} priority {vrrp['priority']}",
+        ])
     if iface.get("ip_unnumbered"):
         lines.append(f"  ip unnumbered {iface['ip_unnumbered']}")
     if iface.get("ip_policy_route_map"):
@@ -135,6 +142,8 @@ def iface_lines(iface: dict) -> list[str]:
 def validate_vlan_layout(ifaces: list[dict], profiles: list[dict]) -> None:
     by_name = {iface["name"]: iface for iface in ifaces}
     dhcp_by_name = {profile["name"]: profile for profile in profiles}
+    native = by_name["GigaEthernet2.0"]
+    validate_gateway(native, ip_network("192.168.0.0/24"), 1, dhcp_by_name.get("main"))
     for bvi in ifaces:
         if not bvi["name"].startswith("BVI"):
             continue
@@ -152,15 +161,27 @@ def validate_vlan_layout(ifaces: list[dict], profiles: list[dict]) -> None:
         ):
             raise ValueError(f"{name}: VLAN, IX interface and IPv4 network must use the same number")
 
-        profile = dhcp_by_name[name.lower()]
-        addresses = profile["assignable_range"].split()
-        addresses.extend(entry["ip"] for entry in profile.get("fixed_assignments", []))
-        if profile.get("default_gateway") and ip_address(profile["default_gateway"]) != ip_address(
-            bvi["ip_address"].split("/")[0]
-        ):
-            raise ValueError(f"{name}: DHCP gateway must match the BVI address")
-        if any(ip_address(address) not in network for address in addresses):
-            raise ValueError(f"{name}: DHCP assignments must be in {network}")
+        validate_gateway(bvi, network, number, dhcp_by_name.get(name.lower()))
+
+
+def validate_gateway(iface, network, number, profile):
+    real = ip_address(iface["ip_address"].split("/")[0])
+    if ip_network(iface["ip_address"], strict=False) != network:
+        raise ValueError(f"{iface['name']}: real IP is outside {network}")
+    vrrp = iface.get("vrrp")
+    gateway = ip_address(vrrp["vip"]) if vrrp else real
+    if vrrp and (vrrp["id"] != number or gateway not in network or gateway == real):
+        raise ValueError(f"{iface['name']}: invalid VRRP group or VIP")
+    if profile is None:
+        return
+    if profile.get("default_gateway") != str(gateway):
+        raise ValueError(f"{iface['name']}: DHCP must advertise {gateway}")
+    first, last = map(ip_address, profile["assignable_range"].split())
+    fixed = {ip_address(entry["ip"]) for entry in profile.get("fixed_assignments", [])}
+    if first > last or any(address not in network for address in {first, last, *fixed}):
+        raise ValueError(f"{iface['name']}: DHCP assignments must be in {network}")
+    if any(first <= address <= last or address in fixed for address in {real, gateway}):
+        raise ValueError(f"{iface['name']}: DHCP pool overlaps its gateway or real IP")
 
 
 def check_vlan_cutover(running: str, ifaces: list[dict]) -> None:
@@ -168,6 +189,16 @@ def check_vlan_cutover(running: str, ifaces: list[dict]) -> None:
     cutover = set(json.loads(os.environ["IX_VLAN_CUTOVER_JSON"]))
     identity = ("encapsulation ", "bridge-group ", "ip address ", "ip dhcp binding ")
     blockers = []
+    obsolete = re.compile(
+        r"(?m)^\s*(?:ddns (?:enable|profile )|ipv6 (?:enable|dhcp |nd |autoselect)"
+        r"|ip route (?:default Tunnel0\.0|10\.0\.0\.0/16 Tunnel2\.0)"
+        r"|ip policy route-map (?:work|guest)-route|interface Tunnel[0-3]\.0)"
+    )
+    if obsolete.search(running):
+        blockers.append("Remove legacy IPoE, DDNS, tunnels and PBR before configuring IX2215")
+    bindings = set(re.findall(r"(?m)^[ \t]*ip dhcp binding (\S+)", running))
+    if bindings - {"work"}:
+        blockers.append("Remove IX2215 DHCP bindings other than work")
     legacy_profiles = set(json.loads(os.environ["IX_VLAN_LEGACY_DHCP_JSON"]))
     configured_profiles = set(re.findall(r"^ip dhcp profile (\S+)", running, re.MULTILINE))
     configured_bindings = set(re.findall(r"^\s*ip dhcp binding (\S+)", running, re.MULTILINE))
@@ -189,6 +220,9 @@ def check_vlan_cutover(running: str, ifaces: list[dict]) -> None:
             continue
         intended = {line.strip() for line in iface_lines(iface)}
         configured = get_interface_block(running, name).splitlines()[1:]
+        if vrrp := iface.get("vrrp"):
+            old = f"ip address {vrrp['vip']}/24"
+            configured = [line for line in configured if line.strip() != old]
         if any(
             line.strip().startswith((*identity, "description ")) and line.strip() not in intended
             for line in configured
@@ -205,6 +239,11 @@ def main() -> None:
     ifaces = json.loads(os.environ.get("IX_INTERFACES_JSON", "[]"))
 
     with connect() as conn:
+        expected_model = os.environ["IX_EXPECTED_MODEL"]
+        version = conn.send_command("show version")
+        if not re.search(r"\b" + re.escape(expected_model) + r"\b", version, re.IGNORECASE):
+            print(f"Connected router did not identify itself as {expected_model}")
+            sys.exit(1)
         running = get_running_config(conn)
 
     if sys.argv[1:] == ["--check-vlan-cutover"]:
@@ -224,6 +263,11 @@ def main() -> None:
         iface_block = get_interface_block(running, iface["name"])
         configured = {line.strip() for line in iface_block.splitlines()}
         missing = [line for line in lines if line.strip() not in configured]
+        if (vrrp := iface.get("vrrp")) and f"ip address {vrrp['vip']}/24" in configured:
+            missing.insert(0, f"  no ip address {vrrp['vip']}/24")
+            desired = f"  ip address {iface['ip_address']}"
+            if desired not in missing:
+                missing.insert(1, desired)
         if missing:
             name = f"interface {iface['name']}"
             missing_blocks.append((name, missing))
@@ -254,6 +298,15 @@ def main() -> None:
             except Exception as exc:
                 print(f"failed=true msg='{type(exc).__name__} while configuring {name}'")
                 sys.exit(1)
+
+        running = get_running_config(conn)
+        for iface in ifaces:
+            if vrrp := iface.get("vrrp"):
+                configured = {line.strip() for line in get_interface_block(running, iface["name"]).splitlines()}
+                expected = {line.strip() for line in iface_lines(iface) if line.strip().startswith(("ip address ", "vrrp "))}
+                if not expected <= configured or f"ip address {vrrp['vip']}/24" in configured:
+                    print(f"failed=true msg='Unexpected VRRP configuration on {iface['name']}'")
+                    sys.exit(1)
 
         conn.save_config()
 

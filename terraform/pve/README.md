@@ -50,7 +50,7 @@ VM は DHCP で IP を取得する (cloud-init による静的 IP 設定はし�
 flowchart LR
   Apply[terraform apply<br/>VM作成 / MAC確定]
   Output[terraform output<br/>MAC確認]
-  IX[ansible/ix2215<br/>DHCP静的リース反映]
+  IX[ansible/ix3315<br/>DHCP静的リース反映]
   Reboot[VM再起動<br/>固定IP取得]
 
   Apply --> Output --> IX --> Reboot
@@ -108,7 +108,7 @@ flowchart LR
   Vars[TFC workspace<br/>Variables登録]
   Terraform[terraform init / plan / apply]
   Outputs[terraform output<br/>MAC確認]
-  IX[ansible/ix2215<br/>DHCP静的リース]
+  IX[ansible/ix3315<br/>DHCP静的リース]
   HomeK8s[terraform/pve + talos/home-k8s<br/>home-k8s構成]
   UOS[ansible/uos<br/>UniFi OS Server構成]
 
@@ -150,7 +150,7 @@ terraform -chdir=../home-k8s output -json nodes
 terraform output -json unifi_os_server_mac_addresses
 ```
 
-出力された MAC アドレスを `ansible/ix2215/group_vars/all.yml` の
+出力された MAC アドレスを `ansible/ix3315/group_vars/all.yml` の
 `ix_dhcp_profiles[].fixed_assignments` に記載する。
 
 ## VM を追加・変更したいとき
@@ -159,7 +159,7 @@ terraform output -json unifi_os_server_mac_addresses
 2. `main.tf` でモジュール設定を変更する
 3. `terraform plan` で差分を確認してから `terraform apply`
 
-新しい VM 用の DHCP 静的リースも `ansible/ix2215/group_vars/all.yml` に追加すること。
+新しい VM 用の DHCP 静的リースも `ansible/ix3315/group_vars/all.yml` に追加すること。
 
 ## トラブルシューティング
 
@@ -174,7 +174,7 @@ Error: ... clone: template "template-ubuntu-26-04-home-amd64" not found
 
 ### VM が起動しない / IP が取得できない
 
-1. `ansible/ix2215/` の DHCP 静的リースが正しく設定されているか確認
+1. `ansible/ix3315/` の DHCP 静的リースが正しく設定されているか確認
 2. IX2215 コンソールで `show ip dhcp binding` を実行してリースが有効か確認
 3. PVE Web UI でコンソール接続し、DHCP リクエストのログを確認
 

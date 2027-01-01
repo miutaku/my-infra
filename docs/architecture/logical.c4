@@ -10,7 +10,7 @@ model {
       component agent '自宅監視基盤' { description 'vmagent・exporter・自宅VictoriaMetrics・PDC agent。OCI監視VMとは独立。' link https://github.com/miutaku/my-infra/tree/main/k8s/pve/vmagent '定義' }
     }
     system hardware '物理・ネットワーク' {
-      component network 'ネットワーク機器' { description 'IX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。' }
+      component network 'ネットワーク機器' { description 'IX3315・IX2215・US-8-60W・FS AP。機器を開くとEthernet・VLAN・PVEのトランクを確認できる。' }
       component ups 'UPS / NUT' { description '電源断を検知してVM・NAS・物理ホストを順序制御する。RPi workerとは別のNUT機器を利用。' link https://github.com/miutaku/my-infra/blob/main/docs/ups-shutdown.md '手順' }
     }
     system pve 'Proxmox VEクラスタ（2ノード構成）' {
@@ -25,7 +25,7 @@ model {
   extend premises {
     system management '自宅基盤の構成管理' {
 
-      component ansible 'Ansible' { description 'IX2215・NAS・VM・LXC・UPSなどを構成する。' link https://github.com/miutaku/my-infra/tree/main/ansible 'Playbooks' }
+      component ansible 'Ansible' { description 'IX3315・IX2215・NAS・VM・LXC・UPSなどを構成する。' link https://github.com/miutaku/my-infra/tree/main/ansible 'Playbooks' }
     }
   }
   extend premises.home { component management 'クラスタ運用' {

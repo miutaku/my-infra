@@ -14,7 +14,6 @@ bsm_ix3315_ipv6_iid_id:              "24501c2d-377c-4b1e-a440-b444009d4216" # BV
 bsm_ix3315_tunnel_dest_id:           "4885fba3-09a3-4e3c-b82e-b444009ed122" # Tunnel0.0 tunnel destination (IPv6)
 bsm_ix3315_tunnel_ip_id:             "50e7e234-91ee-41e9-a205-b444009f0d6f" # Tunnel0.0 ip address (固定IPv4) / OCI CPE IP と同値
 bsm_ix3315_nm_account_password_id:   "8f60d05d-b913-46c2-b591-b44c00885135"
-bsm_ix3315_vpn_psk_id:               "cc057694-c97f-4433-ab95-b452016b6f9e"  # BSM: VPN_OCI_PSK
 
 # ---------------------------------------------------------------------------
 # System
@@ -108,9 +107,6 @@ ix_ipv6_ufs_cache:
 ix_static_routes_v4:
   - dest: "default"
     gw: "Tunnel0.0"
-  # OCI VCN → Tunnel2.0 (IPSec VPN) 経由でルーティング
-  - dest: "10.0.0.0/16"
-    gw: "Tunnel2.0"
 
 ix_ip_prefix_lists:
   - "as-path-in 10 permit any"
@@ -187,6 +183,7 @@ ix_dhcp_profiles:
   # ------------------------------------------------------------------
   - name: "main"
     assignable_range: "192.168.0.1 192.168.0.50"
+    default_gateway: "192.168.0.254"
     domain_name: "miutaku.internal"
     dns_server:
       - "192.168.11.201"  # CoreDNS (primary)
@@ -208,7 +205,7 @@ ix_dhcp_profiles:
   # BVI31 に guest-acl (in) を適用し他 VLAN への横断を遮断
   # ------------------------------------------------------------------
   - name: "guest"
-    assignable_range: "192.168.31.1 192.168.31.254"
+    assignable_range: "192.168.31.1 192.168.31.253"
     default_gateway: "192.168.31.254"
     dns_server:
       - "1.1.1.1"
@@ -220,6 +217,7 @@ ix_dhcp_profiles:
   # ------------------------------------------------------------------
   - name: "mgmt"
     assignable_range: "192.168.10.1 192.168.10.50"
+    default_gateway: "192.168.10.254"
     domain_name: "miutaku.internal"
     dns_server:
       - "192.168.11.201"  # CoreDNS (primary)
@@ -246,6 +244,7 @@ ix_dhcp_profiles:
   # ------------------------------------------------------------------
   - name: "server"
     assignable_range: "192.168.11.1 192.168.11.50"
+    default_gateway: "192.168.11.254"
     domain_name: "miutaku.internal"
     dns_server:
       - "192.168.11.201"  # CoreDNS (primary)
@@ -272,6 +271,7 @@ ix_dhcp_profiles:
   # ------------------------------------------------------------------
   - name: "client"
     assignable_range: "192.168.20.1 192.168.20.200"
+    default_gateway: "192.168.20.254"
     domain_name: "miutaku.internal"
     dns_server:
       - "192.168.11.201"  # CoreDNS (primary)
@@ -354,19 +354,6 @@ ix_ddns_profiles:
     update_interval: 10
 
 # ---------------------------------------------------------------------------
-# OCI Site-to-Site VPN (IKEv2 IPSec)
-# ---------------------------------------------------------------------------
-# oci_tunnel_ip と cpe_inside_ip は BSM から取得し、site.yml の pre_task で
-# ix_vpn_oci_dynamic として set_fact する。IP アドレスは公開リポジトリに書かない。
-bsm_oci_tunnel_ip_id:  "45f64523-0ffa-4ae8-b8fe-b453006fb8a3"  # BSM: OCI_VPN_TUNNEL1_IP
-bsm_cpe_inside_ip_id:  "35157db9-7b9c-4296-9505-b453007385bb"  # BSM: CPE_INSIDE_IP
-
-ix_vpn_oci:
-  outgoing_interface: "Tunnel0.0"   # IX3315 の WAN (v6plus MAP-E トンネル)
-  oci_vcn_cidr: "10.0.0.0/16"
-  # oci_tunnel_ip / cpe_inside_ip / psk は site.yml の pre_task で BSM から注入される
-
-# ---------------------------------------------------------------------------
 # Interfaces
 # ---------------------------------------------------------------------------
 # 移行後に残ってはいけない旧ポート・BVIと、新しいゲートウェイIF。
@@ -404,7 +391,8 @@ ix_base_interfaces:
 
   - name: "{{ ix_native_gateway }}"
     description: "MainLAN_AP_trunk_untag"
-    ip_address: "192.168.0.254/24"
+    ip_address: "192.168.0.248/24"
+    vrrp: { id: 1, vip: "192.168.0.254", priority: 130 }
     ip_dhcp_binding: "main"
     ipv6_enable: true
     ipv6_interface_identifier: "{{ ix3315_ipv6_iid.stdout | trim }}"
@@ -417,7 +405,8 @@ ix_base_interfaces:
 
   - name: "BVI25"
     description: "WORK"
-    ip_address: "192.168.25.254/24"
+    ip_address: "192.168.25.248/24"
+    vrrp: { id: 25, vip: "192.168.25.254", priority: 130 }
     ip_policy_route_map: "work-route"
     ip_filter_in: { seq: 1, list: "work-acl" }
     bridge_group: 25
@@ -476,7 +465,8 @@ ix_base_interfaces:
 
   - name: "BVI10"
     description: "MGMT"
-    ip_address: "192.168.10.254/24"
+    ip_address: "192.168.10.248/24"
+    vrrp: { id: 10, vip: "192.168.10.254", priority: 130 }
     ipv6_enable: true
     ipv6_dhcp_server: "dhcpv6-sv-10"
     ipv6_nd_ra: true
@@ -488,7 +478,8 @@ ix_base_interfaces:
 
   - name: "BVI11"
     description: "SERVER"
-    ip_address: "192.168.11.254/24"
+    ip_address: "192.168.11.248/24"
+    vrrp: { id: 11, vip: "192.168.11.254", priority: 130 }
     ipv6_enable: true
     ipv6_dhcp_server: "dhcpv6-sv-11"
     ipv6_nd_ra: true
@@ -499,7 +490,8 @@ ix_base_interfaces:
 
   - name: "BVI20"
     description: "CLIENT"
-    ip_address: "192.168.20.254/24"
+    ip_address: "192.168.20.248/24"
+    vrrp: { id: 20, vip: "192.168.20.254", priority: 130 }
     ipv6_enable: true
     ipv6_dhcp_server: "dhcpv6-sv-20"
     ipv6_nd_ra: true
@@ -510,7 +502,8 @@ ix_base_interfaces:
 
   - name: "BVI15"
     description: "IOT"
-    ip_address: "192.168.15.254/24"
+    ip_address: "192.168.15.248/24"
+    vrrp: { id: 15, vip: "192.168.15.254", priority: 130 }
     ipv6_enable: true
     ipv6_dhcp_server: "dhcpv6-sv-15"
     ipv6_nd_ra: true
@@ -544,25 +537,6 @@ ix_base_interfaces:
     ip_tcp_adjust_mss: "auto"
     shutdown: false
 
-  # OCI Site-to-Site VPN (IKEv2 IPSec)
-  # terraform apply 後に ix_vpn_oci の oci_tunnel_ip と cpe_inside_ip を確定させてから実行すること
-  - name: "Tunnel2.0"
-    tunnel_mode: "ipsec-ikev2"
-    ip_address: "{{ ix_vpn_oci.cpe_inside_ip }}"
-    ip_tcp_adjust_mss: "auto"
-    ikev2_child_pfs: "1536-bit"
-    ikev2_child_proposals:
-      - "enc aes-cbc-256"
-      - "integrity sha2-256"
-    ikev2_sa_proposals:
-      - "enc aes-cbc-256"
-      - "integrity sha2-384"
-      - "dh 1536-bit"
-    ikev2_connect_type: "auto"
-    ikev2_ipsec_pre_fragment: true
-    ikev2_outgoing_interface: "{{ ix_vpn_oci.outgoing_interface }}"
-    ikev2_peer: "{{ ix_vpn_oci.oci_tunnel_ip }}"
-    shutdown: false
 
 # LAN trunk interfaces share the existing bridge groups and gateways.
 ix_interfaces: >-
@@ -583,3 +557,15 @@ ix_interfaces: >-
     }) -%}
   {%- endfor -%}
   {{ interfaces }}
+
+ix_network_monitors:
+  - name: primary-internet
+    interface: Tunnel0.0
+    host: "1.1.1.1"
+    vrids: [1, 10, 11, 15, 20]
+    decrement: 30
+  - name: primary-work
+    interface: Tunnel3.0
+    host: "8.8.8.8"
+    vrids: [25]
+    decrement: 30

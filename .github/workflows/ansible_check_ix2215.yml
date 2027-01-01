@@ -6,11 +6,15 @@ on:
     paths:
       - 'ansible/ix2215/**'
       - 'ansible/ix3315/**'
+      - 'ansible/ix-common/**'
+      - '.github/workflows/ansible_check_ix2215.yml'
   pull_request:
     branches: [main]
     paths:
       - 'ansible/ix2215/**'
       - 'ansible/ix3315/**'
+      - 'ansible/ix-common/**'
+      - '.github/workflows/ansible_check_ix2215.yml'
 
 env:
   PYTHON_VERSION: '3.13'
@@ -41,7 +45,19 @@ jobs:
         run: pipenv run ansible-galaxy collection install -r requirements.yml
 
       - name: Lint
-        run: pipenv run ansible-lint site.yml
+        run: |
+          pipenv run ansible-lint site.yml
+          if [ "${{ matrix.router }}" = "ix2215" ]; then
+            pipenv run ansible-lint dhcp-only.yml
+          fi
+
+      - name: Test VRRP configuration
+        if: matrix.router == 'ix2215'
+        run: pipenv run python ../ix-common/test_failover.py
 
       - name: Syntax check
-        run: pipenv run ansible-playbook site.yml --syntax-check
+        run: |
+          pipenv run ansible-playbook site.yml --syntax-check
+          if [ "${{ matrix.router }}" = "ix2215" ]; then
+            pipenv run ansible-playbook dhcp-only.yml --syntax-check
+          fi

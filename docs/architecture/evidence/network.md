@@ -4,10 +4,10 @@
 
 | 対象 | 構成 |
 | --- | --- |
-| IX2215 Ansible `ansible/ix2215/group_vars/all.yml` | GigaEthernet2.0はnative、dot1q 10/20/30/31/40。IoTはGigaEthernet2.4/BVI4でタグ40。guest ACLで他VLAN横断を拒否 |
+| IX3315 / IX2215 Ansible | native LANとVLAN 10、11、15、20、25にIPv4 VRRPを設定する。IX3315のGUESTはVLAN 31。WORKとGUESTはACLで他VLANへのアクセスを制限する。 |
 | UniFi OS VM内のNetwork DB | US-8-60W、管理IP 192.168.0.252。VLAN10/20/30/31/40のnetwork定義。Port4 native30 / tagged auto。Port5/6/7 native10 / tagged block_all |
 | PVE interfaces / bridge vlan / ゲストconfig | 管理はnative 192.168.0.115 / .119。vmbr0とvmbr0v20/v30/v40、物理NICのVLAN subinterface。`bridge-vlan-aware yes` の構成ではない |
-| IX2215 DHCP宣言 | FS AP管理 192.168.0.253、native VLAN1。SWのVLAN10向け予約も存在するが、それを実際の管理IPと断定しない |
+| IX3315 DHCP宣言 | FS AP管理 192.168.0.253、native VLAN1。SWのVLAN10向け予約も存在するが、それを実際の管理IPと断定しない |
 
 図の「宅内Ethernet」は共有LAN接続を表す。SWとAPの線は共有LANへの参加を表し、SWとAPが直接結線されているとは断定しない。ケーブルポートは未確認としている。
 
@@ -15,7 +15,7 @@
 
 ## VLANビューの所属情報
 
-所属はVLAN枠への包含で表す。PVEゲストは`deployment.c4`のNICメタデータからVLAN別に集約し、元のVM/LXC IDへ対応付ける。VMの配置階層は変更しない。物理端末・IoT機器はIX2215の固定割当から機能別に要約し、予約の全IPを各セグメントのmetadataに残す。DHCP予約の存在は現在の接続・稼働を保証しない。
+所属はVLAN枠への包含で表す。PVEゲストは`deployment.c4`のNICメタデータからVLAN別に集約し、元のVM/LXC IDへ対応付ける。VMの配置階層は変更しない。物理端末・IoT機器はIX3315の固定割当から機能別に要約し、予約の全IPを各セグメントのmetadataに残す。DHCP予約の存在は現在の接続・稼働を保証しない。
 
 - VLAN10: home-k8s RPi worker03/04、NUT Pi、NanoKVM、NUCBox等の管理端末。RPiの`.107/.109`はTalos設定と既存のTalos設定を優先し、DHCPコメントのretired表記を図へ転記しない。
 - VLAN30: 物理PC・クライアントNIC、WoL用Pi、Windows作業環境。

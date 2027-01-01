@@ -1,0 +1,6 @@
+---
+- name: Require a direct IX2215 management address
+  ansible.builtin.assert:
+    that:
+      - ix2215_host is not match('^192[.]168[.][0-9]+[.]254$')
+    fail_msg: Connect to IX2215 using its real IP address.

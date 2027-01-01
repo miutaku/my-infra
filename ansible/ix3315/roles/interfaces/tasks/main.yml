@@ -9,6 +9,7 @@
     IX3315_PASSWORD: "{{ ix3315_ssh_password.stdout | trim }}"
     DRY_RUN: "{{ 'true' if ansible_check_mode else 'false' }}"
     IX_CONNECTOR_TYPES_JSON: "{{ ix_connector_types | default({}) | to_json }}"
+    IX_EXPECTED_MODEL: "{{ ix_expected_model }}"
     IX_INTERFACES_JSON: "{{ ix_interfaces | to_json }}"
   register: result
   changed_when: "'changed=true' in result.stdout"
