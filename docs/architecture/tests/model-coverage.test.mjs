@@ -79,9 +79,8 @@ test('dedicated resources belong to ReVenter and every curated view shows only i
  assert.ok(!model.views.delivery.nodes.some(node=>node.modelRef==='consumers.reventer'));
  const oci=coverage.records.filter(row=>row.file.startsWith('terraform/oci')||row.file.startsWith('k8s/oci'));
  assert.ok(oci.length>0);assert.ok(oci.every(row=>row.owner==='reventer'));
- const names=['arc-runner-reventer','arc-runner-reventer-review','architecture-review'];
- for(const name of names)assert.equal(coverage.records.find(row=>row.type==='Application'&&row.name===name).owner,'reventer',name);
- for(const old of ['arc-runner-reventer-codex','arc-runner-my-infra-codex'])assert.ok(!coverage.records.some(row=>row.type==='Application'&&row.name===old));
+ assert.equal(coverage.records.find(row=>row.type==='Application'&&row.name==='architecture-review').owner,'reventer');
+ for(const old of ['arc-runner-reventer','arc-runner-reventer-review','arc-runner-reventer-codex','arc-runner-my-infra-codex'])assert.ok(!coverage.records.some(row=>row.type==='Application'&&row.name===old));
  for(const name of ['arc-runner-architecture-automation','arc-runner-architecture-reader','architecture-automation-config'])assert.equal(coverage.records.find(row=>row.type==='Application'&&row.name===name).owner,'my-infra');
  const monitoring=coverage.records.filter(row=>row.file.startsWith('terraform/oci-observability'));
  assert.equal(monitoring.length,0,'Re:Venter monitoring infrastructure is declared in its own repository');
