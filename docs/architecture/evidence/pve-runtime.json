@@ -65,7 +65,7 @@
             {
               "interface": "net0",
               "bridge": "vmbr0",
-              "tag": 30
+              "tag": 11
             }
           ]
         },

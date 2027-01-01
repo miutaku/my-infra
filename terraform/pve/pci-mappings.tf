@@ -33,3 +33,39 @@ import {
   to = proxmox_hardware_mapping_pci.earthsoft_pt3
   id = "earthsoft_pt3"
 }
+
+resource "proxmox_hardware_mapping_pci" "gt1030" {
+  provider = bpg
+  name     = "gt1030"
+
+  map = [{
+    node         = "pve-b550m"
+    path         = "0000:07:00"
+    id           = "10de:1d01"
+    subsystem_id = "1462:8c98"
+    iommu_group  = 2
+  }]
+}
+
+import {
+  to = proxmox_hardware_mapping_pci.gt1030
+  id = "gt1030"
+}
+
+resource "proxmox_hardware_mapping_pci" "jmicron_scsi_controller" {
+  provider = bpg
+  name     = "jmicron_scsi_controller"
+
+  map = [{
+    node         = "pve-x570"
+    path         = "0000:06:00.0"
+    id           = "197b:0585"
+    subsystem_id = "197b:0000"
+    iommu_group  = 26
+  }]
+}
+
+import {
+  to = proxmox_hardware_mapping_pci.jmicron_scsi_controller
+  id = "jmicron_scsi_controller"
+}

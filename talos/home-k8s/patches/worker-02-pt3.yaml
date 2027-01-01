@@ -5,6 +5,3 @@ machine:
     modules:
       # 拡張が自動ロードを抑止するため明示する。
       - name: earth-pt3
-  nodeLabels:
-    hardware.miutaku/dvb: "true"
-    hardware.miutaku/pt3: "true"

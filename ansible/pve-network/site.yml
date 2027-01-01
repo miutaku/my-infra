@@ -1,0 +1,32 @@
+---
+- name: Configure the persistent pve-x570 management bridge
+  hosts: pve_x570
+  become: true
+  gather_facts: false
+  vars:
+    interfaces_path: /etc/network/interfaces
+    bridge_config: |
+      iface vmbr0 inet static
+          address 192.168.0.115/24
+          gateway 192.168.0.254
+          bridge-ports enp12s0
+          hwaddress 70:85:c2:da:b6:e1
+          bridge-stp off
+          bridge-fd 0
+  tasks:
+    - name: Read the current Proxmox bridge configuration
+      ansible.builtin.slurp:
+        src: "{{ interfaces_path }}"
+      register: interfaces
+
+    - name: Check the managed bridge exists once
+      ansible.builtin.assert:
+        that:
+          - (interfaces.content | b64decode | regex_findall('(?m)^iface vmbr0 inet static$') | length) == 1
+
+    - name: Set the persistent bridge configuration
+      ansible.builtin.replace:
+        path: "{{ interfaces_path }}"
+        regexp: '(?m)^iface vmbr0 inet static\n(?:[ \t]+[^\n]*\n)*'
+        replace: "{{ bridge_config | replace('    ', '\t') }}"
+      diff: true

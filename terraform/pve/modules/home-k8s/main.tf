@@ -25,7 +25,7 @@ locals {
       name        = "worker-01-talos-home-pve-amd64", node_name = "pve-x570", vm_id = 13004
       mac_address = "02:54:00:13:00:04", ipv4_address = "192.168.11.140"
       cpu_cores   = 16, memory_mb = 20480, disk_gb = 96
-      pci_mapping = "earthsoft_pt3"
+      autostart   = false
     }
     worker_02 = {
       name        = "worker-02-talos-home-pve-amd64", node_name = "pve-b550m", vm_id = 13005
@@ -80,8 +80,8 @@ resource "proxmox_virtual_environment_vm" "talos" {
   node_name   = each.value.node_name
   vm_id       = each.value.vm_id
 
-  started                              = true
-  on_boot                              = true
+  started                              = lookup(each.value, "autostart", true)
+  on_boot                              = lookup(each.value, "autostart", true)
   protection                           = true
   stop_on_destroy                      = true
   reboot_after_update                  = false

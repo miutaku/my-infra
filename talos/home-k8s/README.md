@@ -5,8 +5,8 @@ home-k8sの本番クラスタ。API endpointはTalos内蔵L2 VIP
 ビルド用worker 1台（`.143`）を置く。VLAN 10にはRaspberry Pi 4 worker 2台（`.107`、`.109`）を置く。machine config、PKI、kubeconfigは
 `.generated`だけへ生成し、GitやBSMへ平文保存しない。
 installerはv1.15.0 amd64 manifestのdigestを`cluster.env`で固定し、version更新時は
-Image Factory registryから新digestを再取得する。PT3を載せる`worker-01`とRaspberry Piはschematicが
-異なるため、`patches/worker-01-pt3.yaml`と`patches/worker-rpi4.yaml`のdigestも同時に更新する。
+Image Factory registryから新digestを再取得する。PT3対応のinstallerとRaspberry Piはschematicが
+異なるため、`patches/worker-02-pt3.yaml`と`patches/worker-rpi4.yaml`のdigestも同時に更新する。
 
 1. ProxmoxのVM ID、IX2215の固定IP、MACアドレスの重複がないことを確認する。
 2. IX2215の固定DHCP 5件を反映する。
@@ -49,13 +49,13 @@ HAのreplicaは物理failure domain単位に分散する。schedulerがresource 
 
 ## PT3 worker
 
-`worker-01-talos-home-pve-amd64`（`192.168.11.140`、VM `13004`、`pve-x570`）はEarthsoft PT3を使う。
-`schematic-pt3.yaml`は公式の`siderolabs/dvb-pt3`拡張を加えたamd64専用のschematicで、他のnodeには使わない。
-`patches/worker-01-hostname.yaml`に加えて`patches/worker-01-pt3.yaml`を適用し、installer image、
-`earth-pt3` module、`hardware.miutaku/dvb=true`と`hardware.miutaku/pt3=true`のnode labelを設定する。
-汎用workerを兼ねるためtaintは付けない。
+PT3の検証先は `worker-02-talos-home-pve-amd64`（`192.168.11.141`、VM `13005`、`pve-b550m`）。
+PT3をホストのNIC・NVMeと別のIOMMU groupに分離した後、Proxmoxの `earthsoft_pt3` mappingを装着先に合わせて更新し、
+VMの停止中にPCI passthroughを設定する。
 
-PT3はProxmoxのPCI mapping `earthsoft_pt3`でVMへ渡す。割り当ての変更はVMを停止・起動すると有効になる。
+`schematic-pt3.yaml` は公式の `siderolabs/dvb-pt3` extensionを含む。 `patches/worker-02-pt3.yaml` を適用して
+installer imageと `earth-pt3` moduleを設定する。Talosの `/dev/dvb` でチューナーの認識を確認してから、
+`hardware.miutaku/dvb=true` と `hardware.miutaku/pt3=true` のnode labelを付与する。
 
 ## Talosのversion更新
 
@@ -65,8 +65,8 @@ image参照はnodeの種類ごとに異なる。
 
 | node | image |
 |---|---|
-| control plane 3台、`worker-02`、`worker-05` | `cluster.env`の`SCHEMATIC_ID`と`INSTALLER_DIGEST` |
-| `worker-01` | `patches/worker-01-pt3.yaml` |
+| control plane 3台、PT3未割り当てのamd64 worker | `cluster.env`の`SCHEMATIC_ID`と`INSTALLER_DIGEST` |
+| PT3を割り当てた `worker-02` | `patches/worker-02-pt3.yaml` |
 | `worker-03`、`worker-04` | `patches/worker-rpi4.yaml` |
 
 ```bash

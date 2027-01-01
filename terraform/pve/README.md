@@ -178,8 +178,10 @@ Error: ... clone: template "template-ubuntu-26-04-home-amd64" not found
 2. IX2215 コンソールで `show ip dhcp binding` を実行してリースが有効か確認
 3. PVE Web UI でコンソール接続し、DHCP リクエストのログを確認
 
-### PCI passthrough エラー (home-k8s worker-01)
+### PCI passthrough
 
-`earthsoft_pt3` は `pve-b550m` のPT3を指す。`worker-01`（VM 13004）で使うには、PT3を稼働中のホストNICと別のIOMMU groupに分離し、VMを `pve-b550m` に配置する必要がある。
+`earthsoft_pt3` は `pve-b550m` のPT3を指す。既存の `worker-02`（VM 13005）に割り当てるには、PT3をホストのNIC・NVMeと別のIOMMU groupに分離する必要がある。VM 13004はPT3を割り当てず、停止状態で管理する。
 
-`gt710` は `pve-x570` のGeForce GT 710を指し、Windows VM（60000）の `hostpci0` で使用する。TerraformはPCI mappingを管理する。Windows VMの設定はProxmoxで管理する。
+`gt710` は `pve-x570` のGeForce GT 710を指し、Windows VM（60000）の `hostpci0` で使用する。Windows VMとPCI mappingはTerraformで管理する。virtio IOMMU付きmachine設定、audio driver、SMBIOSの既存値はProxmox側で管理する。VM設定を変更する場合は、Terraform planで再起動の影響を確認する。
+
+物理uplinkは [PVEホストネットワーク](../../ansible/pve-network/README.md)、対向スイッチは [SKS8300の設定](../../ansible/sks8300/README.md) を参照。
